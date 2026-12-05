@@ -96,6 +96,16 @@ costumes:[],relationships:[],gallery:[],secret:'',world:'',
     status:{STR:21,CON:16,POW:16,DEX:4,APP:12,SIZ:18,INT:12,EDU:12},
     ,expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
   },
+  {
+    first:'RAIKOU',last:'UTHUNOMIYA',name:'宇都宮 頼功',
+    quote:'「待たせたなァ！！！こっから行くッスよ！！！」',
+    description:'高い視座から仲間を鼓舞する、雷をまとったオールラウンダー',
+    image:'raikou.png',thumbnail:'',color:'#7fff00',
+    profile:{'職業':'怪事庁所属職員','シナリオ':'東京ゴーストマティカ','HO':'HO1 雷'},
+    personality:{},
+    status:{STR:15,CON:19,POW:19,DEX:19,APP:13,SIZ:14,INT:15,EDU:16},
+    ,expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
+  },
 ];
 // HO は profile 内の「HO」に公開可能なハンドアウト名を入力。
 // status は CoC 7版なら 0〜100 の数値、6版なら statusMax:20 を追加。
