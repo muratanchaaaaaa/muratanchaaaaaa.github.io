@@ -86,6 +86,14 @@ costumes:[],relationships:[],gallery:[],secret:'',world:'',
     profile:{'職業':'白バイ隊員','シナリオ':'火車×ドライブ','HO':'HO1 白バイ隊員'},
     personality:{},status:{},expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
   },
+　{
+    first:'ARUTO',last:'HITOTONOYA',name:'神鳥谷 亜琉斗',
+    quote:'「待たせたなァ！！！こっから行くッスよ！！！」',
+    description:'約2mの身体で大太刀を振り回す刑事部捜査第一課の新人刑事。',
+    image:'TSUBASA.png',thumbnail:'',color:'#efd18b',
+    profile:{'職業':'刑事部捜査第一課刑事','シナリオ':'快刀乱魔','HO':'HO2 鳥'},
+    personality:{},status:{},expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
+  },
 ];
 // HO は profile 内の「HO」に公開可能なハンドアウト名を入力。
 // status は CoC 7版なら 0〜100 の数値、6版なら statusMax:20 を追加。
