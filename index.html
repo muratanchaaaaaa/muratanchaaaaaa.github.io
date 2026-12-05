@@ -271,12 +271,72 @@ body{background:#101116;color:#f5f4ef}header{background:#111217;border-bottom:1p
 }
 
 
-/* SPARKS / artwork rights */
-img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
-.rights-strip{display:flex;align-items:center;gap:14px;padding:12px 4%;background:#111217;color:#d7d9df;border-top:1px solid #ffffff20;font:10px/1.6 monospace;letter-spacing:.09em;flex-wrap:wrap}
-.rights-mark{border:1px solid #ffffff55;width:32px;height:32px;display:grid;place-items:center;font-size:21px;color:var(--accent);flex:none}
-.rights-copy{flex:1;min-width:200px}.rights-copy strong{display:block;font:italic 900 15px/1.2 Arial,sans-serif;letter-spacing:.03em;color:#fff}.rights-copy small{display:block;font-size:9px;color:#aeb2bc}.rights-rules{border-left:3px solid var(--accent);padding-left:12px;line-height:1.7}.rights-rules b{display:block;color:#fff;font-size:10px}.rights-rules span{font:10px/1.6 sans-serif;color:#bfc3cd;letter-spacing:.04em}.rights-barcode{width:72px;height:20px;background:repeating-linear-gradient(90deg,#bfc3cd 0 1px,transparent 1px 3px,#bfc3cd 3px 5px,transparent 5px 8px);opacity:.55}
-@media(max-width:950px){.rights-strip{gap:9px;padding:12px 4%}.rights-rules{flex-basis:100%;margin-left:0}.rights-barcode{display:none}}
+
+/* SPARKS / thumbnail sparkle cut */
+.stage .rail .thumb {
+  clip-path: polygon(
+    0 0,
+    85% 0,
+    89% 8%,
+    94% 14%,
+    100% 19%,
+    100% 100%,
+    15% 100%,
+    11% 92%,
+    6% 86%,
+    0 81%
+  );
+  transition: transform .25s ease,
+              opacity .25s ease,
+              filter .25s ease;
+  transform-origin: center;
+}
+
+.stage .rail .thumb.selected {
+  transform: scale(1.06);
+  border: 2px solid #fff;
+  box-shadow: inset 5px 0 var(--accent);
+  opacity: 1;
+  z-index: 3;
+}
+
+/* Sparkle corner accent */
+.stage .rail .thumb.selected::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  clip-path: polygon(
+    85% 0,
+    89% 8%,
+    94% 14%,
+    100% 19%,
+    94% 9%,
+    91% 0
+  );
+  opacity: .85;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Space for selected thumbnail */
+.stage .rail .thumbs {
+  padding: 10px 9px;
+  gap: 12px;
+}
+
+/* Mobile adjustment */
+@media(max-width:650px) {
+  .stage .rail .thumb.selected {
+    transform: scale(1.03);
+  }
+
+  .stage .rail .thumbs {
+    padding: 7px 5px;
+    gap: 10px;
+  }
+}
+
 </style></head><body><header><div class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></div><nav><button class="active" id="selectNav">キャラ選択<small>SELECT</small></button><button id="allNav">キャラ一覧<small>ALL CAST</small></button><button id="aboutNav">サイト案内<small>ABOUT</small></button></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE</span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all">VIEW ALL CHARACTERS ↗</button></aside><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● SYSTEM READY</span></footer><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
 for(const type of ['contextmenu','dragstart']) document.addEventListener(type,e=>{if(e.target instanceof Element && e.target.closest('img')) e.preventDefault();},true);
 </script><script src="characters.js"></script>
