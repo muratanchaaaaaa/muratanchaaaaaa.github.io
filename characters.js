@@ -92,7 +92,9 @@ costumes:[],relationships:[],gallery:[],secret:'',world:'',
     description:'約2mの身体で大太刀を振り回す刑事部捜査第一課の新人刑事。',
     image:'aruto.png',thumbnail:'',color:'#EFD18B',
     profile:{'職業':'刑事部捜査第一課刑事','シナリオ':'快刀乱魔','HO':'HO2 鳥'},
-    personality:{},status:{},expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
+    personality:{},
+    status:{STR:21,CON:16,POW:16,DEX:4,APP:12,SIZ:18,INT:12,EDU:12},
+    ,expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
   },
 ];
 // HO は profile 内の「HO」に公開可能なハンドアウト名を入力。
