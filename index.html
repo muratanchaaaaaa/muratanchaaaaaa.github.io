@@ -308,7 +308,7 @@ function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb
  };
  const sections=[
  ['PROFILE','基本情報',()=>{panel.append(el('p',c.description));fields(c.profile)}],
- ['INVESTIGATORLITY','性格分析',()=>fields(c.personality)],
+ ['PERSONALITY','性格分析',()=>fields(c.personality)],
  ['STATUS','能力値',()=>{const data=Object.entries(c.status||{});if(!data.some(([k,v])=>typeof v==='number')){empty();return}const max=c.statusMax||100;panel.append(el('p','SCALE / '+max,'micro'));for(const [k,v] of data){const row=el('div',undefined,'statrow'),track=el('div',undefined,'stattrack'),fill=el('div');fill.style.width=(typeof v==='number'?Math.max(0,Math.min(100,v/max*100)):0)+'%';track.append(fill);row.append(el('strong',k),track,el('span',v==null?'—':v));panel.append(row)}}],
  ['COSTUME','衣装',()=>arts(c.costumes,true)],
  ['RELATIONSHIP','関係性',()=>{if(!c.relationships?.length){empty();return}for(const r of c.relationships){const card=el('article',undefined,'relationcard');if(r.image)card.append(picture(r.image,r.name,()=>placeholder(c)));const text=el('div');text.append(el('div',r.role||'RELATIONSHIP','label'),el('h3',r.name),el('p',r.description||''));card.append(text);panel.append(card)}}],
