@@ -110,7 +110,7 @@ costumes:[],relationships:[],gallery:[],secret:'',world:'',
   },
   {
     first:'RAIKOU',last:'UTHUNOMIYA',name:'宇都宮 頼功',
-    quote:'「待たせたなァ！！！こっから行くッスよ！！！」',
+    quote:'「ばーっちりよ、こいつらならなんも心配ないね」',
     description:'高い視座から仲間を鼓舞する、雷をまとったオールラウンダー',
     image:'raikou.png',thumbnail:'',color:'#7fff00',
     profile:{'職業':'怪事庁所属職員','シナリオ':'東京ゴーストマティカ','HO':'HO1 雷'},
