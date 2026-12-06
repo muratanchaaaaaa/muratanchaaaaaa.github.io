@@ -133,6 +133,28 @@ thumbTop:16,
     status:{STR:15,CON:19,POW:19,DEX:19,APP:13,SIZ:14,INT:15,EDU:16},
     expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
   },
+　{
+    first:'Matthias',last:' von Alten',name:'マティアス・フォン・アルテン',
+    quote:'「じゃあ一緒に考えていこうか」',
+    description:'大きな体に優しさと包容力を持つ、ドーナツと妻を愛するFBI捜査官',
+    image:'masyu.png',thumbnail:'',color:'#e6bd45',
+    profile:{'職業':'FBI職員','シナリオ':'Paranormal Crime','HO':'HO5 信頼のおける人'},
+    personality:{},
+    statusMax:20,
+    status:{STR:13,CON:16,POW:14,DEX:8,APP:13,SIZ:15,INT:16,EDU:17},
+    expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
+  },
+　 {
+    first:'KANMA',last:'KANADE',name:'閑馬 奏',
+    quote:'「」',
+    description:'穏やかな笑みを称える、拝掌教の信者',
+    image:'raikou.png',thumbnail:'',color:'#522886',
+    profile:{'職業':'拝掌教信者','シナリオ':'鰯と柊','HO':'HO2 柊'},
+    personality:{},
+    statusMax:20,
+    status:{STR:15,CON:14,POW:16,DEX:12,APP:12,SIZ:14,INT:14,EDU:13},
+    expressions:[],costumes:[],relationships:[],gallery:[],secret:'',world:'',
+  },
 ];
 // HO は profile 内の「HO」に公開可能なハンドアウト名を入力。
 // status は CoC 7版なら 0〜100 の数値、6版なら statusMax:20 を追加。
