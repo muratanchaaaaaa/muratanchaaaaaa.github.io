@@ -146,7 +146,7 @@ thumbTop:16,
   },
 　 {
     first:'KANMA',last:'KANADE',name:'閑馬 奏',
-    quote:'「」',
+    quote:'「だって宗真、思い切りが良い所あるから…心配だよ…」',
     description:'穏やかな笑みを称える、拝掌教の信者',
     image:'raikou.png',thumbnail:'',color:'#522886',
     profile:{'職業':'拝掌教信者','シナリオ':'鰯と柊','HO':'HO2 柊'},
