@@ -614,4 +614,30 @@ function all(){
 (()=>{const stage=document.getElementById('stage');if(!stage)return;const sync=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(h>0)stage.style.setProperty('--band-skew',(-Math.atan(.23*w/h)*180/Math.PI)+'deg');};sync();if(typeof ResizeObserver!=='undefined')new ResizeObserver(sync).observe(stage);else window.addEventListener('resize',sync);})();
 </script><script>
 (()=>{const dock=document.getElementById('siteBottomDock'),header=document.querySelector('header');const sync=()=>{document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px');document.documentElement.style.setProperty('--header-height',header.offsetHeight+'px');};sync();window.addEventListener('resize',sync);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(sync);observer.observe(dock);observer.observe(header);}})();
+</script><style>
+#hero .art-main[data-art-cycle] > img{cursor:pointer;pointer-events:auto}
+#hero .art-cycle-label{position:absolute;right:3%;bottom:3%;z-index:5;background:#151519d9;color:#f1efe7;border:1px solid #ffffff55;border-left:3px solid var(--accent);padding:7px 10px;font:11px/1.3 monospace;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+#hero .art-cycle-label:hover{border-color:var(--accent)}
+#hero .art-main[data-art-cycle] > img:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+@media(max-width:950px),(max-aspect-ratio:1/1){#hero .art-cycle-label{right:4%;bottom:3%;font-size:9px;padding:5px 7px}}
+</style>
+<script>
+/* SPARKS / standing art cycle */
+(()=>{
+ const hero=document.getElementById('hero'); if(!hero)return;
+ function setup(){
+  const art=hero.querySelector('.art-main');if(!art||art.dataset.cycleReady)return;
+  art.dataset.cycleReady='1';
+  const c=typeof characters!=='undefined'&&typeof current!=='undefined'?characters[current]:null;if(!c)return;
+  const items=[{name:'通常',image:c.image},...(Array.isArray(c.costumes)?c.costumes:[])];
+  const seen=new Set();const options=items.filter(x=>x&&typeof x.image==='string'&&x.image.trim()&&!seen.has(x.image)&&seen.add(x.image));
+  if(options.length<2)return;
+  let i=0,busy=false;const label=document.createElement('button');label.type='button';label.className='art-cycle-label';label.setAttribute('aria-label','次の立ち絵へ');art.dataset.artCycle='1';art.append(label);
+  function sync(){label.textContent='✦ ART / '+String(i+1).padStart(2,'0')+' / '+String(options.length).padStart(2,'0')+' ↻';label.title=options[i].name||'立ち絵';const img=art.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','次の立ち絵へ：'+(options[i].name||c.name));}}
+  function next(){if(busy)return;busy=true;let tries=0;function load(){if(++tries>=options.length){busy=false;return;}const j=(i+tries)%options.length,pre=new Image();pre.onload=()=>{if(!art.isConnected)return;const old=art.querySelector(':scope > img, :scope > .placeholder');if(old){if(old.tagName==='IMG'){old.src=pre.src;old.alt=c.name+' / '+(options[j].name||'立ち絵');}else{pre.alt=c.name;old.replaceWith(pre);}i=j;sync();}busy=false;};pre.onerror=load;pre.src=options[j].image;}load();}
+  art.addEventListener('click',e=>{if(e.target===label||e.target.matches(':scope > img')||e.target.parentElement===art&&e.target.tagName==='IMG'){e.stopPropagation();next();}});
+  art.addEventListener('keydown',e=>{if(e.target.tagName==='IMG'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();next();}});sync();
+ }
+ setup();new MutationObserver(setup).observe(hero,{childList:true});
+})();
 </script></body></html>
