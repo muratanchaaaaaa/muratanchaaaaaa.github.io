@@ -6411,12 +6411,15 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
 /* ===== 共通：英字名・足元の巨大文字（白文字版） ===== */
 /* 名前の書体・大きさ・位置は既存設定を維持。影だけ統一する。 */
 #hero .mobile-poster-first,
-#hero .mobile-poster-last,
-#info #name,
-#info #name > span {
+#hero .mobile-poster-last {
   text-shadow: 2px 3px 5px #0008;
 }
-#hero .mobile-poster-card .mobile-poster-last {
+
+/* 白背景のプロフィール欄は影なし */
+#info #name,
+#info #name > span {
+  text-shadow: none !important;
+}#hero .mobile-poster-card .mobile-poster-last {
   color: #fff;
   -webkit-text-fill-color: #fff;
   -webkit-text-stroke: 0;
@@ -6606,4 +6609,21 @@ function all(){
 
 
 </body>
+
+<style>
+/* ===== PC版：足元の巨大文字だけ袋文字 ===== */
+
+@media (min-width:951px) and (min-aspect-ratio:1/1) {
+
+  #hero .art-main .art-ghost {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-text-stroke: 1px #fff !important;
+    text-shadow: none !important;
+    opacity: .15 !important;
+    filter: none !important;
+  }
+
+}
+</style>
 </html>
