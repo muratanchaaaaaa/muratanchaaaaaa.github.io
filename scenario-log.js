@@ -66,45 +66,21 @@ const scenarioLog = [
   {"title": "ホテルアンデルセンへようこそ", "status": "未通過", "pcType": "新規", "format": "6PL", "ho": "HO4", "start": "2027-02-01", "end": "2027-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "夕焼けの街", "status": "未通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2027-03-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
 ];
-{
-  title:'シナリオ名',
-  status:'通過',
-  pcType:'新規',
-  format:'2PL',
-  ho:'HO1',
-  start:'2026-12-01',
-  end:'2026-12-07',
-  url:'',
-  report:'',
-  system:'CoC',
-  character:'',
-  favorite:false
-},
-{
-  title:'シナリオ名',
-  status:'通過',
-  pcType:'新規',
-  format:'2PL',
-  ho:'HO1',
-  start:'2026-12-01',
-  end:'2026-12-07',
-  url:'',
-  report:'',
-  system:'CoC',
-  character:'',
-  favorite:false
-},
-{
-  title:'シナリオ名',
-  status:'通過',
-  pcType:'新規',
-  format:'2PL',
-  ho:'HO1',
-  start:'2026-12-01',
-  end:'2026-12-07',
-  url:'',
-  report:'',
-  system:'CoC',
-  character:'',
-  favorite:false
-},
+/*
+  ▼ 新規シナリオ追加用テンプレート
+
+  {
+    title:'シナリオ名',
+    status:'未通過',
+    pcType:'新規',
+    format:'2PL',
+    ho:'HO1',
+    start:'',
+    end:'',
+    url:'',
+    report:'',
+    system:'CoC',
+    character:'',
+    favorite:false
+  },
+*/
