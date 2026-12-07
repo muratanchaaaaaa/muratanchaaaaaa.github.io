@@ -38,13 +38,9 @@ const characters = [
 ],
 costumes:[
   {name:'私服01',image:'images/akiho_sifuku01.png'},
-  {name:'水着01',image:'images/akiho_mizugi01.png'},
-  {name:'水着02',image:'images/akiho_mizugi02.png'},
-  {
-    name:'私服02',
-    image:'images/akiho_sifuku02.png',
-    artScale:0.65,
-},
+  {name:'水着01',image:'images/akiho_mizugi01.png',artScale:1.25,},
+  {name:'水着02',image:'images/akiho_mizugi02.png',artScale:1.25,},
+  {name:'私服02',image:'images/akiho_sifuku02.png',artScale:0.65,},
 ],
     relationships:[{name:'柏葉 曙光',role:'相棒',description:'一番一緒に戦いたい人。',image:''}],
   gallery:[
