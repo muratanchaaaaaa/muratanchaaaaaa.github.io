@@ -6433,5 +6433,92 @@ function all(){
 
 
 
-</body>
+<style>
+/* ===== サイト案内：CHROMATIC SLIDE ===== */
+
+/* 左から順番に情報を表示 */
+#modal[open] .about-editorial > * {
+  animation: spkAboutTextIn .65s
+    cubic-bezier(.16,1,.3,1) both;
+}
+
+.about-editorial > .ab-kicker {
+  animation-delay: .05s !important;
+}
+
+.about-editorial > .ab-title {
+  animation-delay: .15s !important;
+}
+
+.about-editorial > .ab-lead {
+  animation-delay: .25s !important;
+}
+
+.about-editorial > p:not(.ab-kicker):not(.ab-lead) {
+  animation-delay: .35s !important;
+}
+
+.about-editorial > .ab-links {
+  animation-delay: .45s !important;
+}
+
+.about-editorial > .ab-section {
+  animation-delay: .55s !important;
+}
+
+.about-editorial > .ab-end {
+  animation-delay: .70s !important;
+}
+
+/* タイトル横のラインを右から伸ばす */
+#modal[open] .ab-title i {
+  transform-origin: right center;
+  animation: spkAboutLineIn .8s
+    cubic-bezier(.16,1,.3,1) .3s both;
+}
+
+/* 最後に背景の星を表示 */
+#modal[open] .about-editorial::before {
+  animation: spkAboutStarIn .7s
+    cubic-bezier(.16,1,.3,1) .9s both;
+}
+
+/* ===== サイト案内：動きの定義 ===== */
+
+@keyframes spkAboutTextIn {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes spkAboutLineIn {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes spkAboutStarIn {
+  from {
+    opacity: 0;
+    scale: .65;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* ===== アニメーション軽減設定 ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  #modal[open] .about-editorial > *,
+  #modal[open] .ab-title i,
+  #modal[open] .about-editorial::before {
+    animation: none !important;
+  }
+}
+</style></body>
 </html>

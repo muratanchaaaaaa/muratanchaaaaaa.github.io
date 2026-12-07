@@ -203,4 +203,91 @@ $('total').textContent=String(displayLog.length).padStart(2,'0');$('search').oni
     gap: 22px;
   }
 }
-</style></body></html>
+</style>
+<style>
+/* ===== 共通演出：CHROMATIC SLIDE ===== */
+
+/* 左から登場する文字・情報 */
+.hero > .micro,
+.hero > h1,
+.hero > h2,
+.hero > p,
+.hero > .bar,
+.hero > .theme-shuffle,
+.hero > .stats {
+  animation: spkTextIn .75s cubic-bezier(.16,1,.3,1) both;
+}
+
+/* 各要素の登場タイミング */
+.hero > .micro { animation-delay: .05s; }
+.hero > h1 { animation-delay: .15s; }
+.hero > h2 { animation-delay: .30s; }
+.hero > p { animation-delay: .40s; }
+.hero > .bar { animation-delay: .50s; }
+.hero > .theme-shuffle { animation-delay: .60s; }
+.hero > .stats { animation-delay: .70s; }
+
+/* 右側の色帯 */
+.hero::before {
+  animation: spkBandIn 1s cubic-bezier(.16,1,.3,1) both;
+}
+
+/* 背景の巨大な番号 */
+.hero > .ghost {
+  animation: spkNumberIn .85s cubic-bezier(.16,1,.3,1) .35s both;
+}
+
+/* 最後に背景の大きな星 */
+.hero::after {
+  animation: spkStarIn .65s cubic-bezier(.16,1,.3,1) .95s both;
+}
+
+/* ===== アニメーションの動き ===== */
+
+@keyframes spkTextIn {
+  from {
+    opacity: 0;
+    translate: -65px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes spkBandIn {
+  from { translate: 110% 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes spkNumberIn {
+  from {
+    opacity: 0;
+    translate: 60px 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes spkStarIn {
+  from {
+    opacity: 0;
+    scale: .65;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* ===== アニメーション軽減設定 ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > *,
+  .hero::before,
+  .hero::after {
+    animation: none !important;
+  }
+}
+</style>
+</body></html>
