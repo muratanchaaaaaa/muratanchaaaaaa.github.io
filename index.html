@@ -6286,52 +6286,43 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
   }
 }
 
-/* ===== スマホ版：英字フォント・袋文字（調整はここだけ） ===== */
-@media (max-width:950px), (max-aspect-ratio:1/1) {
-  #hero .mobile-poster-first {
-    font-family: 'Roboto', Arial, sans-serif !important;
-    font-weight: 900 !important;
-    font-style: italic !important;
-    font-synthesis: none;
-    letter-spacing: -.025em !important;
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-    -webkit-text-stroke: 0 !important;
-    filter: none !important;
-    transform: none !important;
-    text-shadow: 0 6px 14px #0003;
-  }
-  #hero .mobile-poster-last,
-  #hero .art-number strong,
-  #hero .art-main .art-ghost {
-    font-family: 'Roboto', Arial, sans-serif !important;
-    font-weight: 900 !important;
-    font-style: italic !important;
-    font-synthesis: none;
-    letter-spacing: .055em !important;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    -webkit-text-stroke: .6px #fff !important;
-    filter: none !important;
-    text-shadow: none !important;
-  }
-  /* 苗字の輪郭線の太さ */
-  #hero .mobile-poster-last {
-    font-size: clamp(15px,4vw,36px);
-    -webkit-text-stroke-width: .4px !important;
-    margin-top: 4px;
-  }
-  /* 上部の探索者番号 */
-  #hero .art-number strong {
-    opacity: .4;
-    -webkit-text-stroke-width: 1px !important;
-  }
-  /* 足元の背景文字の透明度 */
-  #hero .art-main .art-ghost {
-    opacity: .10 !important;
-    -webkit-text-stroke-width: 1px !important;
-  }
+<!-- ===== 袋文字：シルエット輪郭専用 ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="spk-silhouette-name" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="outer"/>
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inner"/>
+      <feComposite in="outer" in2="inner" operator="out" result="edge"/>
+      <feFlood flood-color="white" result="white"/>
+      <feComposite in="white" in2="edge" operator="in"/>
+    </filter>
+    <filter id="spk-silhouette-large" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="outer"/>
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inner"/>
+      <feComposite in="outer" in2="inner" operator="out" result="edge"/>
+      <feFlood flood-color="white" result="white"/>
+      <feComposite in="white" in2="edge" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+<style>
+/* 文字位置・サイズは変えず、内部の輪郭線を除去 */
+#hero .mobile-poster-last,
+#hero .art-main .art-ghost {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  -webkit-text-stroke: 0 transparent !important;
+  text-shadow: none !important;
+  background-image: none !important;
 }
+#hero .mobile-poster-last {
+  filter: url(#spk-silhouette-name) !important;
+}
+#hero .art-main .art-ghost {
+  filter: url(#spk-silhouette-large) !important;
+  opacity: 25. !important;
+}
+</style>
 
 </style>
 </head>
@@ -6528,22 +6519,7 @@ function all(){
   }
 }
 </style>
-<style>
-/* ===== Android対応：画像化した袋文字 ===== */
 
-.spk-outline-ready {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  -webkit-text-stroke: 0 !important;
-  filter: none !important;
-  text-shadow: none !important;
-  background-image: var(--outline-image) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-}
-</style>
 
 <style>
 /* ===== 探索者番号：ダブルアウトライン ===== */
@@ -6603,5 +6579,28 @@ function all(){
   updateNumberEcho();
 })();
 </script>
-</body>
+<style>
+/* ===== プロフィールボタン：ネタバレ注意表記 ===== */
+
+#profile,
+.mobile-poster-button {
+  position: relative;
+  padding-bottom: 22px !important;
+  padding-top: 12px !important;
+}
+
+#profile::after,
+.mobile-poster-button::after {
+  content: '✦ ネタバレの可能性あり / 閲覧注意';
+  position: absolute;
+  left: 16px;
+  bottom: 7px;
+
+  font: 500 9px/1.3 sans-serif;
+  letter-spacing: .05em;
+  color: #ffae65;
+  white-space: nowrap;
+  pointer-events: none;
+}
+</style></body>
 </html>
