@@ -78,7 +78,7 @@ const scenarioLog = [
 "start": "2026-11-06", 
 "end": "2026-11-30", 
 "url": "", 
-"report": "", 
+"report": "https://x.com/muratrpg/status/2126905452713910682?a=c8plReLn9G4-Utt1IAk&s=20", 
 "reportImage": "reports/overstars.jpe",
 "system": "クトゥルフ神話TRPG", 
 "character": "アーネスト・アークライト", 
