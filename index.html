@@ -6435,5 +6435,80 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
   }
 
 }
-</style></body>
+</style><!-- ===== スマホ版：袋文字の輪郭統一 ===== -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0" height="0"
+     aria-hidden="true"
+     style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="spk-clean-outline"
+            x="-20%" y="-20%"
+            width="140%" height="140%"
+            color-interpolation-filters="sRGB">
+
+      <feMorphology in="SourceAlpha"
+                    operator="dilate"
+                    radius="0.5"
+                    result="outer"/>
+
+      <feMorphology in="SourceAlpha"
+                    operator="erode"
+                    radius="0.5"
+                    result="inner"/>
+
+      <feComposite in="outer"
+                   in2="inner"
+                   operator="out"
+                   result="outline"/>
+
+      <feFlood flood-color="white" result="ink"/>
+
+      <feComposite in="ink"
+                   in2="outline"
+                   operator="in"/>
+
+    </filter>
+  </defs>
+</svg>
+
+<style>
+/* ===== スマホ版：綺麗な袋文字に統一 ===== */
+
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+
+  /* 各ページのタイトル・探索者の英字名 */
+  .hero h1 span,
+  .hero h2,
+  #hero .mobile-poster-last,
+  #hero .art-number strong,
+  #hero .art-main .art-ghost,
+  .hero .ghost,
+  .portrait .num {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    letter-spacing: .025em !important;
+
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+
+    filter: url(#spk-clean-outline) !important;
+  }
+
+  /* 各ページの背景にある巨大な番号 */
+  .hero .ghost {
+    opacity: .15 !important;
+  }
+
+  /* 探索者の足元にある巨大な英字 */
+  #hero .art-main .art-ghost {
+    opacity: .10 !important;
+  }
+
+}
+</style>
+</body>
 </html>
