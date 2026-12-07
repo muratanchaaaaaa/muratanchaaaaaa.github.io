@@ -562,7 +562,7 @@ function buildMobilePoster(c,hero){
  const btn=el('button',undefined,'mobile-poster-button');btn.type='button';btn.append(el('small','MEET THE CHARACTER'),document.createTextNode('VIEW PROFILE'),el('span','↗'));btn.setAttribute('aria-label',c.name+' のプロフィールを開く');btn.onclick=()=>$('profile').click();summary.append(content,btn);
  const stripe=el('div',undefined,'mobile-poster-stripe'),star=el('div','✦','mobile-poster-star');stripe.setAttribute('aria-hidden','true');star.setAttribute('aria-hidden','true');const toggle=el('button',undefined,'mobile-art-toggle');toggle.type='button';
  const syncView=()=>{hero.classList.toggle('mobile-art-view',mobileArtOnly);toggle.replaceChildren(document.createTextNode(mobileArtOnly?'ART VIEW':'FILE VIEW'),el('b',mobileArtOnly?'✦':'◇'));toggle.setAttribute('aria-pressed',String(mobileArtOnly));toggle.setAttribute('aria-label',mobileArtOnly?'ポスターの情報を表示する':'立ち絵鑑賞モードに切り替える');summary.inert=mobileArtOnly;};
- toggle.onclick=()=>{mobileArtOnly=!mobileArtOnly;syncView();};hero.append(stripe,star,identity,summary,toggle);syncView();
+ toggle.onclick=()=>{mobileArtOnly=!mobileArtOnly;syncView();};const controls=el('div',undefined,'mobile-view-controls');controls.append(toggle);hero.append(stripe,star,identity,summary,controls);syncView();
 }
 function buildExpressions(c){const strip=$('quickStrip');strip.replaceChildren();const items=(c.expressions||[]).filter(x=>x&&x.image);$('quickExpressions').hidden=!items.length;items.forEach(item=>{const b=el('button');b.type='button';b.title=(item.name||'表情差分')+' / 拡大表示';b.setAttribute('aria-label',b.title);b.setAttribute('aria-haspopup','dialog');b.append(picture(item.thumbnail||item.image,item.name||'表情差分',()=>placeholder(c)),el('span',item.name||'表情差分'));b.onclick=()=>openExpression(c,item,b);strip.append(b)})}
 function openExpression(c,item,trigger){const popup=$('expressionPopup');$('expressionTitle').textContent=item.name||'表情差分';$('expressionImage').replaceChildren(picture(item.image,item.name||'表情差分',()=>el('div','画像を読み込めません：'+item.image,'expression-error')));popup.showModal();trigger.classList.add('chosen');popup.addEventListener('close',()=>{trigger.classList.remove('chosen');$('expressionImage').replaceChildren();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true})}
@@ -629,15 +629,111 @@ function all(){
   const art=hero.querySelector('.art-main');if(!art||art.dataset.cycleReady)return;
   art.dataset.cycleReady='1';
   const c=typeof characters!=='undefined'&&typeof current!=='undefined'?characters[current]:null;if(!c)return;
-  const items=[{name:'通常',image:c.image},...(Array.isArray(c.costumes)?c.costumes:[])];
+  const baseScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));
+  const items=[{name:'通常',image:c.image,artScale:baseScale},...(Array.isArray(c.costumes)?c.costumes:[])];
   const seen=new Set();const options=items.filter(x=>x&&typeof x.image==='string'&&x.image.trim()&&!seen.has(x.image)&&seen.add(x.image));
   if(options.length<2)return;
-  let i=0,busy=false;const label=document.createElement('button');label.type='button';label.className='art-cycle-label';label.setAttribute('aria-label','次の立ち絵へ');art.dataset.artCycle='1';art.append(label);
-  function sync(){label.textContent='✦ ART / '+String(i+1).padStart(2,'0')+' / '+String(options.length).padStart(2,'0')+' ↻';label.title=options[i].name||'立ち絵';const img=art.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','次の立ち絵へ：'+(options[i].name||c.name));}}
+  let i=0,busy=false;const label=document.createElement('button');label.type='button';label.className='art-cycle-label';label.setAttribute('aria-label','次の立ち絵へ');art.dataset.artCycle='1';art.append(label);art._cycleLabel=label;
+  function sync(){const scale=Number(options[i].artScale ?? baseScale);art.style.setProperty('--art-scale',String(Number.isFinite(scale)?Math.max(.2,Math.min(2,scale)):1));label.textContent='✦ ART / '+String(i+1).padStart(2,'0')+' / '+String(options.length).padStart(2,'0')+' ↻';label.title=options[i].name||'立ち絵';const img=art.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','次の立ち絵へ：'+(options[i].name||c.name));}}
   function next(){if(busy)return;busy=true;let tries=0;function load(){if(++tries>=options.length){busy=false;return;}const j=(i+tries)%options.length,pre=new Image();pre.onload=()=>{if(!art.isConnected)return;const old=art.querySelector(':scope > img, :scope > .placeholder');if(old){if(old.tagName==='IMG'){old.src=pre.src;old.alt=c.name+' / '+(options[j].name||'立ち絵');}else{pre.alt=c.name;old.replaceWith(pre);}i=j;sync();}busy=false;};pre.onerror=load;pre.src=options[j].image;}load();}
-  art.addEventListener('click',e=>{if(e.target===label||e.target.matches(':scope > img')||e.target.parentElement===art&&e.target.tagName==='IMG'){e.stopPropagation();next();}});
+  label.addEventListener('click',e=>{e.stopPropagation();next();});
+  art.addEventListener('click',e=>{if(e.target.matches(':scope > img')||e.target.parentElement===art&&e.target.tagName==='IMG'){e.stopPropagation();next();}});
   art.addEventListener('keydown',e=>{if(e.target.tagName==='IMG'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();next();}});sync();
  }
  setup();new MutationObserver(setup).observe(hero,{childList:true});
 })();
-</script></body></html>
+</script>
+<style>
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+ #hero .mobile-view-controls{position:absolute;right:4%;top:9%;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none;}
+ #hero .mobile-view-controls > button{position:relative!important;inset:auto!important;pointer-events:auto!important;touch-action:manipulation;cursor:pointer;min-height:36px;max-width:100%;margin:0;}
+ #hero .mobile-view-controls .art-cycle-label{font-size:10px;padding:6px 9px;}
+ #hero .art-number strong,#hero .art-main .art-ghost,#hero .mobile-poster-last{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.025em;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:url(#spk-unified-outline);}
+ #hero .art-main .art-ghost{opacity:.25;}
+ #hero .mobile-poster-last{letter-spacing:.015em;}
+}
+@media (min-width:951px) and (min-aspect-ratio:1001/1000){#hero .mobile-view-controls{display:none}}
+#hero .art-cycle-label{pointer-events:auto!important;}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="spk-unified-outline" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="0.65" result="outer"/><feMorphology in="SourceAlpha" operator="erode" radius="0.65" result="inner"/><feComposite in="outer" in2="inner" operator="out" result="outline"/><feFlood flood-color="white" result="ink"/><feComposite in="ink" in2="outline" operator="in"/></filter></defs></svg>
+<script>
+(()=>{const hero=document.getElementById('hero');const mq=matchMedia('(max-width:950px), (max-aspect-ratio:1/1)');function place(){const art=hero.querySelector('.art-main'),label=art?._cycleLabel,controls=hero.querySelector('.mobile-view-controls');if(!label||!controls)return;const target=mq.matches?controls:art;if(label.parentElement!==target)target.append(label);}new MutationObserver(place).observe(hero,{childList:true,subtree:true});mq.addEventListener('change',place);place();})();
+</script>
+<style id="sparks-independent-art-scale">
+/* SPARKS / independent standing art scale */
+#hero .art-main > img {
+  transform: none !important;
+  scale: var(--art-scale, 1) !important;
+  transform-origin: center bottom !important;
+}
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+  #hero .art-main > img {
+    scale: min(var(--art-scale, 1), 1.05) !important;
+  }
+}
+</style>
+<style id="sparks-chromatic-slide">
+/* SPARKS / CHROMATIC SLIDE — character entrance */
+@keyframes spkChromaBand {from{translate:100% 0}to{translate:0 0}}
+@keyframes spkChromaNum {from{translate:-30px 0;opacity:0}to{translate:0 0}}
+@keyframes spkChromaLine {from{scale:0 1}to{scale:1 1}}
+@keyframes spkChromaArt {from{opacity:0;translate:-45px 0}to{opacity:1;translate:0 0}}
+@keyframes spkChromaInfo {from{opacity:0;translate:24px 0}to{opacity:1;translate:0 0}}
+@keyframes spkChromaFade {from{opacity:0}}
+body:not(.no-motion) #stage:has(#hero.enter)::before {animation:spkChromaBand .65s cubic-bezier(.16,1,.3,1) both}
+body:not(.no-motion) #stage:has(#hero.enter) .number-stripe::before {transform-origin:left center;animation:spkChromaLine .6s .1s cubic-bezier(.16,1,.3,1) both}
+body:not(.no-motion) #hero.enter {animation:none}
+body:not(.no-motion) #hero.enter .art-number strong {animation:spkChromaNum .75s .08s cubic-bezier(.16,1,.3,1) both}
+body:not(.no-motion) #hero.enter .art-main > img {animation:spkChromaArt .8s .12s cubic-bezier(.16,1,.3,1) both}
+body:not(.no-motion) #info.enter {animation:spkChromaInfo .65s .25s cubic-bezier(.16,1,.3,1) both}
+body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mobile-poster-star) {animation:spkChromaFade .45s .45s both}
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+ body:not(.no-motion) #hero.enter::before {animation:spkChromaBand .65s cubic-bezier(.16,1,.3,1) both}
+ body:not(.no-motion) #hero.enter .mobile-poster-stripe {transform-origin:left center;animation:spkChromaLine .6s .1s cubic-bezier(.16,1,.3,1) both}
+ body:not(.no-motion) #hero.enter .mobile-poster-card {animation:spkChromaInfo .65s .25s cubic-bezier(.16,1,.3,1) both}
+}
+@media (prefers-reduced-motion:reduce) {
+ #stage:has(#hero.enter)::before, #stage:has(#hero.enter) .number-stripe::before, #hero.enter::before, #hero.enter *, #info.enter {animation:none!important}
+}
+</style>
+
+<style>
+/* SPARKS / EDITORIAL DOSSIER — detail drawer only */
+#modal.dossier{background:#151519;color:#f1efe7;--dossier-color:var(--accent,#e62600)}
+.dossier .dossier-kicker{background:#111217;padding:18px clamp(18px,3vw,40px);font-size:11px;letter-spacing:.15em}
+.dossier .detailhead{padding:32px clamp(18px,3vw,40px);background:linear-gradient(125deg,#151519 0 62%,color-mix(in srgb,var(--dossier-color) 65%,#151519) 62%);min-height:0}
+.dossier .detailhead:after{content:'✦';font-size:220px;top:-55px;right:12px;color:white;opacity:.1}
+.dossier .detailname{font-family:Arial, sans-serif;font-weight:900;font-style:italic;font-size:clamp(30px,4.5vw,76px);letter-spacing:-.055em;line-height:.98}
+.dossier .detailhead h2{margin:16px 0 6px;font-size:clamp(17px,2vw,25px)}
+.dossier .detailhead p{color:#c6c8ce;font-size:13px}
+.dossier .detailtabs{gap:0;background:#151519;border-bottom:1px solid #ffffff30;padding:0 clamp(12px,2vw,28px)}
+.dossier .detailtabs button{position:relative;background:transparent;border:0;border-bottom:2px solid #ffffff16;padding:14px 5px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#c7c9d0;min-height:60px}
+.dossier .detailtabs button strong{font:900 italic clamp(10px,1.1vw,15px)/1.1 Arial,sans-serif;letter-spacing:.015em}
+.dossier .detailtabs button small{font:400 11px/1.3 sans-serif;letter-spacing:.04em}
+.dossier .detailtabs button.chosen{background:color-mix(in srgb,var(--dossier-color) 16%,#151519);border-bottom:3px solid var(--dossier-color);color:#fff}
+.dossier .detailtabs button.chosen:before{content:'✦';position:absolute;left:7px;top:6px;color:var(--dossier-color);font-size:10px}
+.dossier .detailtabs button:hover{background:#ffffff09}
+.dossier .detailtabs button:focus-visible{outline:2px solid var(--dossier-color);outline-offset:-3px}
+.dossier .detailpanel{padding:32px clamp(18px,3vw,40px) 56px;line-height:1.85;min-height:240px}
+.dossier .detailpanel > .label:first-child{display:flex;align-items:baseline;gap:12px;font:900 italic clamp(18px,2.5vw,34px)/1.15 Arial,sans-serif;letter-spacing:-.025em;color:#f1efe7;margin:0 0 24px;overflow-wrap:anywhere}
+.dossier .detailpanel > .label:first-child:before{content:'✦';color:var(--dossier-color);font:normal 17px/1 sans-serif;flex:none}
+.dossier .detailpanel > .label:first-child:after{content:'';flex:1;min-width:15px;height:2px;background:linear-gradient(90deg,var(--dossier-color),#ffffff18)}
+.dossier .detailpanel > p{font-size:15px;line-height:1.95;overflow-wrap:anywhere;max-width:75ch}
+.dossier .detailpanel > h3{font-size:clamp(21px,3vw,34px);margin:0 0 18px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.dossier .detailpanel dl{display:grid;grid-template-columns:minmax(90px,26%) minmax(0,1fr);gap:0;border-top:1px solid #ffffff26;padding:0;margin:20px 0}
+.dossier .detailpanel dt,.dossier .detailpanel dd{padding:15px 0;border-bottom:1px solid #ffffff16;overflow-wrap:anywhere;min-width:0}
+.dossier .detailpanel dt{font-size:12px;color:#aeb2be;padding-right:12px;letter-spacing:.04em}
+.dossier .detailpanel dd{font-size:clamp(14px,1.5vw,19px);font-weight:600;color:#f1efe7;line-height:1.7}
+.dossier .statrow{margin:14px 0;grid-template-columns:48px minmax(0,1fr) 42px}
+.dossier .statrow span{text-align:right;font-weight:900;font-size:18px}
+.dossier .stattrack{height:9px;background:#ffffff14;transform:skewX(-12deg)}
+.dossier .stattrack div{background:var(--dossier-color)}
+.dossier .relationcard{border-color:#ffffff20;align-items:flex-start;padding:20px 0}
+.dossier .relationcard h3{font-size:22px;margin:6px 0}
+.dossier .gallery-grid button,.dossier .secretbutton{background:#1e2026;border-color:#ffffff30;border-bottom:2px solid var(--dossier-color)}
+.dossier .gallery-grid button:hover,.dossier .secretbutton:hover{border-color:var(--dossier-color)}
+.dossier .detailpanel a{color:#f1efe7;text-decoration-color:var(--dossier-color);text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:650px){.dossier .detailtabs{padding:0 6px}.dossier .detailtabs button{padding:11px 2px;min-height:54px;gap:3px}.dossier .detailtabs button strong{font-size:clamp(8px,2.4vw,11px)}.dossier .detailtabs button small{font-size:10px}.dossier .detailtabs button.chosen:before{display:none}.dossier .detailpanel{padding:24px 16px 40px}.dossier .detailpanel dt,.dossier .detailpanel dd{padding:12px 0}.dossier .detailhead{padding:24px 16px}.dossier .detailpanel > .label:first-child{gap:7px;font-size:20px}.dossier .detailpanel > p{font-size:14px}}
+</style>
+
+</body></html>
