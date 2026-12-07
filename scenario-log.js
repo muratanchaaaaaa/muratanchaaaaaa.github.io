@@ -111,6 +111,10 @@ const scenarioLog = [
   "character": "MOMOZONO",
   "favorite": false,
   "reportImage": "reports/dorodhisu.jpe",
+　"members": [
+  　{"role": "KP", "player": "外さん"},
+  　{"role": "HO2", "player": "おピヨさん", "character": "桃園・セバスチャン・龍一"}
+　],
   "comment": ``
 },
   {"title": "六色の殺人", "status": "未通過", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2026-12-02", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
