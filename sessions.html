@@ -391,14 +391,22 @@ shuffleColor();
 const fields=['year','status','pcType','format','ho','system'];const value=(r,k)=>k==='year'?(r.start||'').slice(0,4):r[k]||'';const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};for(const k of fields){$(k).append(new Option('すべて',''));for(const v of (k==='status'?['通過済み','通過中','通過予定','未通過']:[...new Set(entries.map(r=>value(r,k)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'))))$(k).append(new Option(v,v));$(k).addEventListener('change',render)}$('total').textContent=String(entries.length).padStart(2,'0');$('passed').textContent=String(entries.filter(r=>r.status==='通過済み').length).padStart(2,'0');$('years').textContent=String(new Set(entries.map(r=>value(r,'year')).filter(Boolean)).size).padStart(2,'0');const date=r=>r.start?(r.start.replaceAll('-','.')+(r.end&&r.end!==r.start?' — '+r.end.replaceAll('-','.'):'')):'未定';function tag(v,c){const n=el('span',v,'tag '+c);if(c==='status')n.dataset.status=v;return n}function tags(r){const d=el('div',undefined,'tags');for(const [v,c] of [[r.status,'status'],[r.pcType,r.pcType==='新規'?'new':'cont'],[r.format,'format'],[r.ho,'ho'],[r.system,'']])if(v)d.append(tag(v,c));return d}function link(url,label){try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))throw Error();const a=el('a',label+' ↗','link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}catch{return el('span',label+' —','micro disabled')}}function card(r){const d=el('article',undefined,'card'),head=el('div',undefined,'card-head');head.append(el('span','SESSION FILE / '+String(entries.indexOf(r)+1).padStart(3,'0'),'micro'),el('span',r.favorite?'✦ FAVORITE':'/// RECORD','micro'));d.append(head,el('h3',r.title),tags(r));const foot=el('div',undefined,'card-foot'),links=el('div');links.append(el('span','VIEW RECORD ↗','record-more'));foot.append(el('span',date(r),'micro'),links);d.append(foot);bindRecordColor(d,r);return d}function grid(rows){const d=el('div',undefined,'cards');rows.forEach(r=>d.append(card(r)));return d}function table(rows){const d=el('div',undefined,'table-wrap'),t=el('table'),thead=el('thead'),tr=el('tr');['シナリオ名','進捗','PC','形式','HO','期間','詳細'].forEach(x=>tr.append(el('th',x)));thead.append(tr);t.append(thead);const b=el('tbody');for(const r of rows){const tr=el('tr');tr.append(el('td',r.title));for(const [v,c] of [[r.status,'status'],[r.pcType,r.pcType==='新規'?'new':'cont'],[r.format,'format'],[r.ho,'ho']]){const td=el('td');if(v)td.append(tag(v,c));tr.append(td)}tr.append(el('td',date(r)));const td=el('td');td.append(el('span','VIEW RECORD ↗','record-more'));tr.append(td);bindRecordColor(tr,r);b.append(tr)}t.append(b);d.append(t);return d}function timeline(rows){const d=el('div',undefined,'timeline'),m=new Map();for(const r of rows){const k=(r.start||'').slice(0,7)||'未定';if(!m.has(k))m.set(k,[]);m.get(k).push(r)}const groups=[...m.entries()].sort((a,b)=>$('sort').value==='asc'?a[0].localeCompare(b[0]):b[0].localeCompare(a[0]));for(const [k,rs] of groups){const s=el('section'),h=el('div',undefined,'month');h.append(el('strong',k.replace('-','.')),el('span'),el('small',rs.length+' FILES','micro'));s.append(h,grid(rs));d.append(s)}return d}function render(){const q=$('q').value.trim().toLowerCase();const rows=entries.filter(r=>fields.every(k=>!$(k).value||value(r,k)===$(k).value)&&(!q||[r.title,r.character,r.ho].join(' ').toLowerCase().includes(q)));rows.sort((a,b)=>$('sort').value==='name'?a.title.localeCompare(b.title,'ja'):$('sort').value==='asc'?(a.start||'').localeCompare(b.start||''):(b.start||'').localeCompare(a.start||''));$('count').textContent=`${String(rows.length).padStart(2,'0')} / ${String(entries.length).padStart(2,'0')} FILES — SEARCH RESULTS`;$('results').replaceChildren(rows.length?(view==='table'?table(rows):view==='timeline'?timeline(rows):grid(rows)):el('div',entries.length?'該当するシナリオはありません。':'scenario-log.js を同じフォルダに置いてください。','empty'))}for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-pressed',String(n===b))});render()};$('q').addEventListener('input',render);$('sort').onchange=render;$('reset').onclick=()=>{fields.forEach(k=>$(k).value='');$('q').value='';$('sort').value='desc';render()};render();
 
 /* ===== 卓報告詳細：画像・探索者・外部リンク ===== */
-function reportCharacters(r){
-  const raw=r.character; const names=Array.isArray(raw)?raw:raw?[raw]:[];
-  if(names.length)return names.map(n=>({name:String(n),pc:roster.find(c=>[c.name,c.first,c.slug].some(v=>norm(v)&&norm(v)===norm(n)))}));
-  const matches=roster.filter(c=>norm(c.profile?.['シナリオ'])&&norm(c.profile['シナリオ'])===norm(r.title));
-  const exact=matches.filter(c=>norm(c.profile?.HO)&&norm(c.profile.HO)===norm(r.ho));
-  const pc=exact.length===1?exact[0]:matches.length===1?matches[0]:null;
-  return pc?[{name:pc.name,pc,inferred:true}]:[];
+
+/* ===== 通過シナリオ：探索者との紐付け・共通ルール ===== */
+const historyNorm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s・:：_\-–—]/g,'');
+function historyCharacters(r,roster){
+ const names=(Array.isArray(r.character)?r.character:[r.character]).filter(n=>String(n||'').trim());
+ const matchesName=(c,n)=>[c.name,c.first,c.slug,[c.first,c.last].filter(Boolean).join(' ')].some(v=>historyNorm(v)&&historyNorm(v)===historyNorm(n));
+ if(names.length)return names.map(n=>({name:String(n),pc:roster.find(c=>matchesName(c,n))}));
+ const candidates=roster.filter(c=>historyNorm(c.profile?.['シナリオ'])&&historyNorm(c.profile['シナリオ'])===historyNorm(r.title));
+ const exact=candidates.filter(c=>historyNorm(c.profile?.HO)&&historyNorm(c.profile.HO)===historyNorm(r.ho));
+ const pc=exact.length===1?exact[0]:candidates.length===1?candidates[0]:null;
+ return pc?[{name:pc.name,pc,inferred:true}]:[];
 }
+// Record key remains independent of sorting/filtering and ordinary insertions.
+function historyKey(r){return JSON.stringify([r.title||'',r.start||'',r.ho||'',r.character||'']);}
+
+function reportCharacters(r){return historyCharacters(r,roster);}
 function imagePath(v){if(typeof v!=='string'||!v.trim())return '';try{const u=new URL(v,location.href);return ['http:','https:','file:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function openReport(r){
  const dialog=$('sessionDetail'),body=$('sessionDetailBody');body.replaceChildren();const c=recordColor(r);dialog.style.setProperty('--report-color',validColor(c)?c:currentColor);
@@ -442,6 +450,17 @@ text.append(el('strong',pc?.name||item.name));if(pc)text.append(el('small',item.
  const links=el('div',undefined,'report-links');if(r.url)links.append(link(r.url,'BOOTH'));if(r.report)links.append(link(r.report,'X / 卓報告'));if(links.children.length)info.append(links);body.append(info);if(validColor(c))applyColor(c);dialog.showModal();
 }
 $('sessionDetailClose').addEventListener('click',()=>$('sessionDetail').close());$('sessionDetail').addEventListener('click',e=>{if(e.target===$('sessionDetail'))$('sessionDetail').close()});
+/* ===== 探索者詳細から卓報告へ直接移動 ===== */
+{
+ const params=new URLSearchParams(location.search),key=params.get('record');
+ if(key!==null){
+  const matches=entries.filter(r=>historyKey(r)===key),i=Number(params.get('occurrence')||0);
+  const record=Number.isInteger(i)&&i>=0?matches[i]:null;
+  if(record)openReport(record);
+  else {const notice=el('p','指定された卓報告が見つかりませんでした。一覧から検索してください。','empty');$('results').before(notice);}
+ }
+}
+
 </script>
 
 

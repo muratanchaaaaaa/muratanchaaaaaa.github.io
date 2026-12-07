@@ -6570,6 +6570,20 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
 .roster .roster-art img,.roster .roster-art .fallback {z-index:2;}
 .roster .roster-number,.roster .roster-mark {z-index:3;}
 
+
+/* ===== 探索者詳細：通過シナリオ ===== */
+.scenario-history{display:grid;gap:12px;min-width:0;color:#f1efe7;line-height:1.5}
+.history-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:3px solid var(--history-color);border-bottom:1px solid #ffffff25;padding:12px 0;flex-wrap:wrap}
+.scenario-history .history-heading h3{font:italic 900 clamp(21px,4vw,38px)/1 Arial,sans-serif;letter-spacing:-.045em;margin:7px 0 0;color:#f1efe7;overflow-wrap:anywhere}
+.history-micro,.history-end{font:10px/1.5 monospace;letter-spacing:1px;color:#b6bac4}
+.history-metric{text-align:right;margin-left:auto}.history-metric strong{display:block;font:italic 900 42px/.9 Arial;color:#fff}.history-metric small{font:9px/1.5 monospace;color:#c8cbd2;letter-spacing:0}
+.history-card{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:10px;min-width:0;padding:16px;background:#20242e;border:1px solid #ffffff19;border-left:3px solid var(--history-color);color:#f1efe7!important;text-decoration:none!important;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.history-card:before{content:'✦';position:absolute;z-index:-1;right:-15px;top:-58px;font:220px/1 Arial;color:var(--history-color);opacity:.10;pointer-events:none}.history-card:hover{background:#2a2e38;box-shadow:inset 0 0 0 1px var(--history-color)}.history-card:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.history-card-meta,.history-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;font:10px/1.5 monospace;letter-spacing:.6px;color:#d5d8e0}.history-card-meta>span:first-child{color:var(--history-color);filter:brightness(1.35)}.history-status{color:#d9dce5}
+.scenario-history .history-card h4{font:700 clamp(17px,2.4vw,24px)/1.4 Arial,Meiryo,sans-serif;margin:0;color:#fff;overflow-wrap:anywhere}.history-tags{display:flex;flex-wrap:wrap;gap:5px}.history-tags span{font:11px/1.4 Arial,Meiryo,sans-serif;border:1px solid #ffffff25;padding:3px 7px;color:#ddd;background:#ffffff08;overflow-wrap:anywhere}
+.scenario-history .history-art{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;background:#15171e;border-bottom:2px solid var(--history-color);margin:0}.history-foot{border-top:1px solid #ffffff22;padding-top:10px}.history-foot b{color:#f1efe7;white-space:nowrap}.history-end{border-top:1px solid #ffffff25;padding-top:10px;text-align:right}.history-empty{padding:20px;border:1px dashed #ffffff30;color:#c2c5cf;font-size:13px}
+@media(max-width:600px){.history-card{padding:12px}.history-metric strong{font-size:32px}.scenario-history .history-art{max-height:120px}.history-card-meta,.history-foot{font-size:9px;letter-spacing:0}}
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 </head>
@@ -6578,8 +6592,45 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
 for(const type of ['contextmenu','dragstart']) document.addEventListener(type,e=>{if(e.target instanceof Element && e.target.closest('img')) e.preventDefault();},true);
 </script>
 <script src="characters.js"></script>
+<script src="scenario-log.js"></script>
 <script>
 /* ==================== ここから下は動作処理 ==================== */
+
+/* ===== 通過シナリオ：探索者との紐付け・共通ルール ===== */
+const historyNorm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s・:：_\-–—]/g,'');
+function historyCharacters(r,roster){
+ const names=(Array.isArray(r.character)?r.character:[r.character]).filter(n=>String(n||'').trim());
+ const matchesName=(c,n)=>[c.name,c.first,c.slug,[c.first,c.last].filter(Boolean).join(' ')].some(v=>historyNorm(v)&&historyNorm(v)===historyNorm(n));
+ if(names.length)return names.map(n=>({name:String(n),pc:roster.find(c=>matchesName(c,n))}));
+ const candidates=roster.filter(c=>historyNorm(c.profile?.['シナリオ'])&&historyNorm(c.profile['シナリオ'])===historyNorm(r.title));
+ const exact=candidates.filter(c=>historyNorm(c.profile?.HO)&&historyNorm(c.profile.HO)===historyNorm(r.ho));
+ const pc=exact.length===1?exact[0]:candidates.length===1?candidates[0]:null;
+ return pc?[{name:pc.name,pc,inferred:true}]:[];
+}
+// Record key remains independent of sorting/filtering and ordinary insertions.
+function historyKey(r){return JSON.stringify([r.title||'',r.start||'',r.ho||'',r.character||'']);}
+
+/* ===== 探索者詳細：通過シナリオの表示 ===== */
+function renderScenarioHistory(panel,c){
+ if(typeof scenarioLog==='undefined'||!Array.isArray(scenarioLog)){panel.append(el('p','シナリオ記録を読み込めませんでした。','empty'));return;}
+ const status=r=>({'通過':'通過済み','進行中':'通過中'}[r.status]||r.status);
+ const rows=scenarioLog.filter(r=>['通過済み','通過中'].includes(status(r))&&historyCharacters(r,characters).some(item=>item.pc===c));
+ const main=r=>historyNorm(c.profile?.['シナリオ'])&&historyNorm(c.profile['シナリオ'])===historyNorm(r.title)&&r.pcType!=='継続';
+ rows.sort((a,b)=>Number(!!main(b))-Number(!!main(a))||String(b.start||'').localeCompare(String(a.start||'')));
+ const root=el('div',undefined,'scenario-history');root.style.setProperty('--history-color',c.color||'#e62600');
+ const head=el('div',undefined,'history-heading');const title=el('div');title.append(el('span','ACTIVITY RECORD / SPARKS','history-micro'),el('h3','SCENARIO HISTORY'));const metric=el('div',undefined,'history-metric');metric.append(el('strong',String(rows.filter(r=>status(r)==='通過済み').length).padStart(2,'0')),el('small','COMPLETED / 通過済み'));head.append(title,metric);root.append(head);
+ const ongoing=rows.filter(r=>status(r)==='通過中').length;if(ongoing)root.append(el('p','IN PROGRESS / 通過中 '+ongoing+' 件','history-micro'));
+ if(!rows.length)root.append(el('p','紐付けられた通過記録はまだありません。','history-empty'));
+ for(const r of rows){
+  const card=el('a',undefined,'history-card');const key=historyKey(r), same=scenarioLog.filter(x=>historyKey(x)===key);card.href='sessions.html?'+new URLSearchParams({record:key,occurrence:String(same.indexOf(r))});
+  const meta=el('div',undefined,'history-card-meta');meta.append(el('span',main(r)?'✦ MAIN SCENARIO':r.pcType==='継続'?'CONTINUATION':'SESSION RECORD'),el('span',status(r)==='通過済み'?'COMPLETED':'IN PROGRESS','history-status'));card.append(meta);
+  if(typeof r.reportImage==='string'&&r.reportImage.trim())try{const u=new URL(r.reportImage,location.href);if(['http:','https:','file:'].includes(u.protocol)){const img=el('img',undefined,'history-art');img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=u.href;card.append(img)}}catch{}
+  card.append(el('h4',r.title));const tags=el('div',undefined,'history-tags');const ownHO=main(r)?(c.profile?.HO||r.ho):r.ho;for(const t of [r.pcType,r.format,ownHO].filter(Boolean))tags.append(el('span',t));card.append(tags);
+  const foot=el('div',undefined,'history-foot');const dt=[r.start,r.end&&r.end!==r.start?r.end:''].filter(Boolean).map(d=>String(d).replaceAll('-','.')).join(' — ');foot.append(el('span',dt||'日程未登録'),el('b','VIEW RECORD ↗'));card.append(foot);root.append(card);
+ }
+ root.append(el('div','EVERY SCENARIO, ANOTHER SPARK. ✦','history-end'));panel.append(root);
+}
+
 const $=id=>document.getElementById(id);let current=0,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastWheel=0;const pad=n=>String(n).padStart(3,'0');const modal=$('modal');function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function picture(path,alt,fallback){const img=el('img');img.alt=alt;if(!path)return fallback();img.onerror=()=>{if(img.parentNode)img.replaceWith(fallback())};img.src=path;return img}function placeholder(c,big=false){const p=el('div',undefined,big?'placeholder':'fallback');if(big){p.append(el('strong',c.first.slice(0,1)),el('div','STANDING ART / IMAGE SLOT'))}else p.textContent=c.first.slice(0,2);return p}function render(index){if(!characters.length)return;current=(index+characters.length)%characters.length;const c=characters[current];document.documentElement.style.setProperty('--accent',c.color||'#ff2938');$('fileNo').textContent=pad(current+1)+' / '+pad(characters.length);$('mark').textContent=pad(current+1);$('name').replaceChildren(el('span',c.first,'poster-first'),el('span',c.last));$('jp').textContent=c.name;$('ghost').textContent=c.first;$('role').textContent=c.profile?.['職業']||'EXPLORER';$('world').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('ho').textContent=c.profile?.['HO']||c.ho||'未設定';$('hoScenario').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('hoScenario').classList.toggle('long-title',$('hoScenario').textContent.length>20);$('quote').textContent=c.quote;$('desc').textContent=c.description;$('desc').scrollTop=0;const artHead=el('div',undefined,'art-meta'), artNum=el('div',undefined,'art-number'), artMain=el('div',undefined,'art-main'), artFoot=el('div',undefined,'art-meta art-foot');artNum.append(el('span','INVESTIGATOR / FILE'),el('strong',pad(current+1)));artHead.append(artNum,el('div',`SPARKS / VISUAL ARCHIVE\nRECORD ${pad(current+1)} / ${pad(characters.length)}\nINVESTIGATOR DATABASE`,'art-log'));artMain.append(el('div',c.first,'art-ghost'),el('div','✦','art-star'),el('div','✦','art-star-large'),picture(c.image,c.name,()=>placeholder(c,true)));artFoot.append(el('span',`CHROMA / ${(c.color||'#ff2938').toUpperCase()}\nORIGINAL CHARACTER`),el('span','EVERY LIFE, A DIFFERENT LIGHT.\nVISUAL RECORD / ACTIVE'));$('hero').replaceChildren(artHead,artMain,artFoot,el('div','SPK / CHROMATIC VISUAL RECORD','signal-ornament signal-art'),el('div','///','signal-ornament signal-slash'));const artScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));artMain.style.setProperty('--art-scale',String(Number.isFinite(artScale)?Math.max(.7,Math.min(1.4,artScale)):1));buildExpressions(c);buildMobilePoster(c,$('hero'));for(const id of ['hero','info']){const n=$(id);n.classList.remove('enter');void n.offsetWidth;if(motion)n.classList.add('enter')}Array.from($('thumbs').children).forEach((b,i)=>{b.classList.toggle('selected',i===current);b.setAttribute('aria-current',i===current?'true':'false')});const b=$('thumbs').children[current];if(b){const t=$('thumbs');const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches)t.scrollLeft+=br.left-tr.left-(t.clientWidth-br.width)/2;else t.scrollTop+=br.top-tr.top-(t.clientHeight-br.height)/2;}}let mobileArtOnly=false;
 function buildMobilePoster(c,hero){
  const identity=el('div',undefined,'mobile-poster-card mobile-poster-identity');
@@ -6625,7 +6676,7 @@ function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb
  ['RELATIONSHIP','関係性',()=>{if(!c.relationships?.length){empty();return}for(const r of c.relationships){const card=el('article',undefined,'relationcard');if(r.image)card.append(picture(r.image,r.name,()=>placeholder(c)));const text=el('div');text.append(el('div',r.role||'RELATIONSHIP','label'),el('h3',r.name),el('p',r.description||''));card.append(text);panel.append(card)}}],
  ['GALLERY','ギャラリー',()=>{const items=c.gallery||[];if(!items.length){empty();return}const grid=el('div',undefined,'gallery-grid'),expanded=el('div',undefined,'gallery-expanded');expanded.hidden=true;items.forEach(item=>{const b=el('button');b.append(picture(item.thumbnail||item.image,item.name||'ART',()=>placeholder(c)),el('span',(item.name||'ART')+' ↗'));b.onclick=()=>{const close=el('button','✕ 拡大表示を閉じる');close.onclick=()=>{expanded.hidden=true;expanded.replaceChildren()};expanded.replaceChildren(close,picture(item.image,item.name||'ART',()=>placeholder(c)));expanded.hidden=false;expanded.scrollIntoView({block:'nearest',behavior:motion?'smooth':'auto'})};grid.append(b)});panel.append(expanded,grid)}],
  ['WORLD','世界観',()=>{panel.append(el('h3',c.profile?.['シナリオ']||'ORIGINAL'));if(c.world)panel.append(el('p',c.world));else empty()}],
- ['SECRET FILE','ネタバレ',()=>{panel.append(el('h3','閲覧注意 / SPOILER WARNING'),el('p','シナリオの核心・秘匿情報を含む可能性があります。'));if(!c.secret){empty();return}const reveal=el('button','内容を確認して開く ↗','secretbutton');reveal.onclick=()=>{panel.replaceChildren(el('div','SECRET FILE / UNLOCKED','label'),el('p',c.secret,'secrettext'));const hide=el('button','閉じる','secretbutton');hide.onclick=()=>select(sections.length-1);panel.append(hide)};panel.append(reveal)}]
+ ['SCENARIO HISTORY','通過シナリオ',()=>renderScenarioHistory(panel,c)]
  ];
  function select(i){[...tabs.children].forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});panel.replaceChildren(el('div',sections[i][0]+' / '+sections[i][1],'label'));sections[i][2]()}
  sections.forEach(([en,jp],i)=>{const b=el('button');b.append(el('strong',en),el('small',jp));b.onclick=()=>select(i);tabs.append(b)});select(0);showModal(true);
@@ -6735,6 +6786,12 @@ function all(){
 <style>
 /* ===== 探索者一覧：背景の巨大英字を非表示 ===== */
 .roster-bg-name {
+  display: none !important;
+}
+</style>
+<style>
+/* ===== 通過シナリオ：卓報告サムネイルを非表示 ===== */
+.history-art {
   display: none !important;
 }
 </style>

@@ -63,7 +63,7 @@ const scenarioLog = [
 "ho": "HO2", 
 "start": "2026-10-13", 
 "end": 
-"2026-10-22", 
+"2026-11-22", 
 "ending": "END 2 / 両生還",
 "url": "", 
 "report": "https://x.com/muratrpg/status/2124445107533623497?a=bbHcb-BFu8qzRlDv5JM&s=20", 
