@@ -64,9 +64,14 @@ const scenarioLog = [
 "start": "2026-10-13", 
 "end": 
 "2026-10-22", 
+"ending": "END 2 / 両生還",
 "url": "", 
 "report": "https://x.com/muratrpg/status/2124445107533623497?a=bbHcb-BFu8qzRlDv5JM&s=20", 
 "reportImage": "reports/iwahira.jpe",
+　"members": [
+  　{"role": "KP", "player": "舞坂さん"},
+  　{"role": "HO1 鰯", "player": "かがりさん", "character": "潛媒 宗真 "}
+　],
 "system": "クトゥルフ神話TRPG", 
 "character": "閑馬 奏", 
 "favorite": false},
@@ -77,9 +82,14 @@ const scenarioLog = [
 "ho": "HO1", 
 "start": "2026-11-06", 
 "end": "2026-11-30", 
+"ending": "END 1 / 両生還",
 "url": "", 
 "report": "https://x.com/muratrpg/status/2126905452713910682?a=c8plReLn9G4-Utt1IAk&s=20", 
-"reportImage": "reports/overstars.jpe",
+"reportImage": "reports/overstars.jpe", 
+　"members": [
+  　{"role": "KP", "player": "しみんさん"},
+  　{"role": "HO2 戦闘機", "player": "海賊ﾀﾚﾁｷﾝさん", "character": "アルクルート"}
+　],
 "system": "クトゥルフ神話TRPG", 
 "character": "アーネスト・アークライト", 
 "favorite": false},
@@ -90,12 +100,19 @@ const scenarioLog = [
 "ho": "HO4", 
 "start": "2026-11-05", 
 "end": "2026-12-06",
+"ending": "END 2 / 全ロスト",
 "url": "", 
 "report": "https://x.com/muratrpg/status/2129491192622784584?a=4tdpP2gbehqf2286-oM&s=20", 
 "system": "クトゥルフ神話TRPG", 
 "character": "葛生 尊", 
 "favorite": false, 
 "reportImage": "reports/watasatu.jpe",
+"members": [
+  　{"role": "KP", "player": "浅井さん"},
+  　{"role": "HO1 美しい殺人鬼「猟奇殺人」", "player": "カナタさん", "character": "千貌"},
+  　{"role": "HO2 わらう殺人鬼「快楽殺人」", "player": "かがりさん", "character": "高見 奏恵"},
+  　{"role": "HO3 恋する殺人鬼「連続殺人」", "player": "∅さん", "character": "シャーズィヤ"}
+],
 },
 {
   "title": "ドロップアウトディスパイア",
@@ -105,6 +122,7 @@ const scenarioLog = [
   "ho": "HO1",
   "start": "2026-11-24",
   "end": "2026-11-28",
+　"ending": "シナリオクリア / 両生還",
   "url": "",
   "report": "https://x.com/muratrpg/status/2126351053759398381",
   "system": "クトゥルフ神話TRPG",
@@ -118,7 +136,25 @@ const scenarioLog = [
   "comment": ``
 },
   {"title": "六色の殺人", "status": "未通過", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2026-12-02", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "火車×ドライブ", "status": "通過中", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-12-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "火車×ドライブ", 
+"status": "通過中", 
+"pcType": "新規", 
+"format": "2PL", 
+"ho": "HO1", 
+"start": "2026-12-01", 
+"end": "2026-12-31", 
+"ending": "",
+"url": "", 
+"report": "", 
+"system": "", 
+"character": "", 
+"favorite": false, 
+　"members": [
+  　{"role": "KP", "player": "もちごめさん"},
+  　{"role": "HO2 火車", "player": "NONAnさん", "character": "魂"}
+　],
+  "comment": ``
+},
   {"title": "シリウスの篝火", "status": "未通過", "pcType": "新規", "format": "4PL", "ho": "", "start": "2027-02-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "ホテルアンデルセンへようこそ", "status": "未通過", "pcType": "新規", "format": "6PL", "ho": "HO4", "start": "2027-02-01", "end": "2027-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "夕焼けの街", "status": "未通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2027-03-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
@@ -138,6 +174,11 @@ const scenarioLog = [
     report:'',
     system:'クトゥルフ神話TRPG',
     character:'',
-    favorite:false
+    favorite:false, 
+  "reportImage": "reports/.jpe",
+　"members": [
+  　{"role": "KP", "player": "さん"},
+  　{"role": "HO2", "player": "さん", "character": ""}
+　],
   },
 */
