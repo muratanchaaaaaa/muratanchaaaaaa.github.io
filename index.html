@@ -521,118 +521,32 @@ header nav > button, header nav > a {
   transform: none !important;
   clip-path: none !important;
 }
-    min-height: 70px;
-  }
-}
-/* =================================
-   SPARKS / NAVIGATION DESIGN
-================================= */
 
-header nav {
-  align-self: stretch;
-  align-items: stretch;
-  gap: 0;
-  height: auto;
-}
-
-/* 日本語を大胆なフォントに */
-header nav > a,
-header nav > button {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  font-family: "Dela Gothic One", sans-serif;
-  font-size: clamp(13px, 1.15vw, 20px);
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: -.04em;
-  line-height: 1.3;
-
-  padding: 0 clamp(9px, 1.1vw, 22px);
-  white-space: nowrap;
-  text-decoration: none;
-
-  border: 0;
-  border-radius: 0;
-  transform: none !important;
-  clip-path: none !important;
-
-  position: relative;
-  transition: background-color .2s, color .2s;
-}
-
-/* 英字は細く、小さく */
-header nav small {
-  display: block;
-  font-family: "Arial Narrow", monospace;
-  font-size: 9px;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: .12em;
-  line-height: 1.2;
-  margin-top: 5px;
-}
-
-/* 選択中のページ */
-header nav > .active,
-header nav > [aria-current="page"] {
-  background: var(--accent);
-  color: #111217;
-}
-
-/* 下部にさりげないアクセント */
-header nav > .active::after,
-header nav > [aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(255,255,255,.3);
-}
-
-/* ホバー演出 */
-header nav > a:not(.active):hover,
-header nav > button:not(.active):hover {
-  background: rgba(255,255,255,.06);
-  color: var(--accent);
-}
-
-/* PC：色面をヘッダー全体の高さに */
-@media (min-width:1101px)
-       and (min-aspect-ratio:1001/1000) {
-
-  header {
-    padding-top: 0;
-    padding-bottom: 0;
-    min-height: 70px;
-  }
-
-  header nav {
-    min-height: 70px;
-  }
-}
-
-/* タブレット・スマホ */
-@media (max-width:1100px),
-       (max-aspect-ratio:1/1) {
-
-  header nav > a,
-  header nav > button {
-    font-size: clamp(10px, 1.65vw, 15px);
-    padding: 12px 2px;
-    min-width: 0;
-  }
-
-  header nav small {
-    font-size: clamp(6px, 1vw, 9px);
-    letter-spacing: .02em;
-    margin-top: 4px;
-  }
-}</style></head><body><header><div class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></div><aside class="header-attention" aria-label="ネタバレに関する注意事項"><div class="attention-head"><span class="attention-symbol" aria-hidden="true">✦</span> ATTENTION <span class="attention-sub">/ SPOILER WARNING</span></div><div class="attention-ja">本サイトはシナリオのネタバレを含みます。<br>詳細は自己責任でご閲覧ください。<span class="attention-note">閲覧前にご確認ください / VIEW AT YOUR OWN RISK</span></div></aside><nav><button id="aboutNav">サイト案内<small>ABOUT</small></button><button id="profileNav">自己紹介<small>PROFILE</small></button><button class="active" id="selectNav" aria-current="page">探索者<small>INVESTIGATORS</small></button><button id="displayNav">ディスプレイ<small>DISPLAY</small></button><button id="sessionsNav">通過記録<small>SCENARIO LOG</small></button></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-extra" aria-hidden="true"><div class="right-wedge"></div><div class="corner-accent"></div><div class="number-stripe"></div></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="profile-sparkle" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M200 0 Q200 300 400 300 Q200 300 200 600 Q200 300 0 300 Q200 300 200 0Z"/></svg></div><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE</span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all"><span class="all-ja">✦ 探索者一覧 <span aria-hidden="true">↗</span></span><small>VIEW ALL CHARACTERS</small></button><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div></aside><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><div class="site-bottom-dock" id="siteBottomDock"><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● SYSTEM READY</span></footer></div><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
+/* SPARKS / ABOUT editorial */
+#modal:has(.about-editorial){background:#151519;color:#eeede6;padding:clamp(22px,4vw,52px);border-top:4px solid var(--accent);width:min(980px,94vw);position:fixed;overflow:auto}
+#modal:has(.about-editorial) .close{position:absolute;right:22px;top:20px;float:none;z-index:5;border-radius:0;background:#151519;color:#eee;border:1px solid #ffffff45}
+.about-editorial{position:relative;isolation:isolate;overflow:hidden;font:400 15px/1.85 Arial,'Noto Sans JP',sans-serif;text-align:left}
+.about-editorial::before{content:'✦';position:absolute;right:-.1em;top:-.55em;font:clamp(200px,32vw,420px)/1 Arial;color:var(--accent);opacity:.09;z-index:-1;pointer-events:none}
+.about-editorial .ab-kicker{font:11px/1.5 monospace;letter-spacing:.18em;color:#aab0bb;margin:0 0 12px}
+.about-editorial .ab-title{display:flex;align-items:flex-end;gap:14px;margin:0 0 24px;padding-right:40px;flex-wrap:wrap}
+.about-editorial .ab-title strong{font:italic 900 clamp(48px,9vw,100px)/.86 Arial,sans-serif;letter-spacing:-.07em;color:#eeede6}
+.about-editorial .ab-title span{font-size:15px;line-height:1.2;white-space:nowrap}
+.about-editorial .ab-title i{flex:1;min-width:25px;height:3px;background:linear-gradient(90deg,var(--accent),#ffffff15)}
+.about-editorial .ab-lead{font-weight:700;font-size:clamp(17px,2vw,23px);margin:0 0 12px}
+.about-editorial p{margin:8px 0;color:#cbd0d8}
+.about-editorial .ab-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:25px 0 30px}
+.about-editorial .ab-links a{display:block;text-decoration:none;color:#eeede6;border-top:1px solid #ffffff25;padding:14px 0;position:relative}
+.about-editorial .ab-links a:hover{color:var(--accent)}
+.about-editorial .ab-links b{display:block;font:italic 900 20px/1.2 Arial,sans-serif;letter-spacing:-.03em}
+.about-editorial .ab-links small{display:block;font-size:12px;color:#aeb4bf;margin-top:5px}
+.about-editorial .ab-links a::after{content:'↗';position:absolute;right:0;top:14px;color:var(--accent)}
+.about-editorial .ab-section{border-top:1px solid #ffffff25;padding:16px 0 12px;margin-top:10px}
+.about-editorial .ab-section h3{margin:0 0 8px;font:italic 900 20px/1.2 Arial,sans-serif;color:#eeede6}
+.about-editorial .ab-section h3::before{content:'✦ ';color:var(--accent)}
+.about-editorial .ab-end{margin-top:16px;border-top:2px solid var(--accent);padding-top:9px;font:10px/1.4 monospace;letter-spacing:.12em;color:#aeb4bf}
+@media(max-width:550px){.about-editorial{font-size:13px}.about-editorial .ab-links{grid-template-columns:1fr}.about-editorial .ab-title{gap:8px}.about-editorial .ab-title strong{font-size:52px}.about-editorial .ab-title span{font-size:13px}.about-editorial .ab-section h3{font-size:17px}}
+header nav{align-self:stretch;align-items:stretch;gap:0;height:auto}header nav>a,header nav>button{display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:"Dela Gothic One",sans-serif;font-size:clamp(13px,1.15vw,20px);font-weight:400;font-style:normal;letter-spacing:-.04em;line-height:1.3;padding:0 clamp(9px,1.1vw,22px);white-space:nowrap;border:0;border-radius:0;transform:none!important;clip-path:none!important;position:relative}header nav small{display:block;font:400 9px/1.2 "Arial Narrow",monospace;letter-spacing:.12em;margin-top:5px}header nav>.active,header nav>[aria-current="page"]{background:var(--accent);color:#111217}header nav>.active::after,header nav>[aria-current="page"]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff4d}@media(min-width:1101px) and (min-aspect-ratio:1001/1000){header{padding-top:0;padding-bottom:0;min-height:70px}header nav{min-height:70px}}@media(max-width:1100px),(max-aspect-ratio:1/1){header nav>a,header nav>button{font-size:clamp(10px,1.65vw,15px);padding:12px 2px;min-width:0}header nav small{font-size:clamp(6px,1vw,9px);letter-spacing:.02em;margin-top:4px}}
+</style></head><body><header><div class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></div><aside class="header-attention" aria-label="ネタバレに関する注意事項"><div class="attention-head"><span class="attention-symbol" aria-hidden="true">✦</span> ATTENTION <span class="attention-sub">/ SPOILER WARNING</span></div><div class="attention-ja">本サイトはシナリオのネタバレを含みます。<br>詳細は自己責任でご閲覧ください。<span class="attention-note">閲覧前にご確認ください / VIEW AT YOUR OWN RISK</span></div></aside><nav><button id="aboutNav">サイト案内<small>ABOUT</small></button><button id="profileNav">自己紹介<small>PROFILE</small></button><button class="active" id="selectNav" aria-current="page">探索者<small>INVESTIGATORS</small></button><button id="displayNav">ディスプレイ<small>DISPLAY</small></button><button id="sessionsNav">通過記録<small>SCENARIO LOG</small></button></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-extra" aria-hidden="true"><div class="right-wedge"></div><div class="corner-accent"></div><div class="number-stripe"></div></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="profile-sparkle" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M200 0 Q200 300 400 300 Q200 300 200 600 Q200 300 0 300 Q200 300 200 0Z"/></svg></div><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE</span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all"><span class="all-ja">✦ 探索者一覧 <span aria-hidden="true">↗</span></span><small>VIEW ALL CHARACTERS</small></button><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div></aside><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><div class="site-bottom-dock" id="siteBottomDock"><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● SYSTEM READY</span></footer></div><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
 for(const type of ['contextmenu','dragstart']) document.addEventListener(type,e=>{if(e.target instanceof Element && e.target.closest('img')) e.preventDefault();},true);
 </script><script src="characters.js"></script>
 <script>
@@ -694,39 +608,10 @@ function all(){
  tools.append(filter,count);body.replaceChildren(head,tools,g);
  characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');art.append(picture(c.image||c.thumbnail,c.name,()=>placeholder(c)),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
  function apply(){let n=0;[...g.children].forEach((b,i)=>{b.hidden=!!filter.value&&characters[i].profile?.['シナリオ']!==filter.value;if(!b.hidden)n++});count.textContent=pad(n)+' / '+pad(characters.length)+' INVESTIGATORS'}filter.onchange=apply;apply();showModal(false,true)
-}$('prev').onclick=()=>render(current-1);$('next').onclick=()=>render(current+1);$('profile').onclick=profile;$('all').onclick=all;$('selectNav').onclick=()=>{if(modal.open)modal.close()};$('aboutNav').onclick=()=>{$('modalbody').replaceChildren(el('h2','ABOUT / サイト案内'),el('p','TRPGオリジナルキャラクターの紹介アーカイブです。矢印キー、ホイール、サムネイルでキャラクターを切り替えられます。'),el('p','掲載内容にはシナリオのネタバレが含まれる場合があります。'),el('h3','ARTWORK / RIGHTS RESERVED'),el('p','掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。'));showModal()};$('close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(modal.open||$('expressionPopup').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();render(current+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))}});$('stage').addEventListener('wheel',e=>{if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches||e.target.closest('.desc,.thumbs,.quick-expressions')||e.ctrlKey||modal.open||$('expressionPopup').open)return;if(Math.abs(e.deltaY)<5&&Math.abs(e.deltaX)<5)return;e.preventDefault();if(Date.now()-lastWheel<420)return;lastWheel=Date.now();render(current+((Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});function setMotion(){document.body.classList.toggle('no-motion',!motion);$('motionBtn').setAttribute('aria-pressed',String(motion));$('motionBtn').querySelector('span').textContent=motion?'ON':'OFF'}$('motionBtn').onclick=()=>{motion=!motion;setMotion()};$("displayNav").onclick=()=>location.href="display.html";$("sessionsNav").onclick=()=>location.href="sessions.html";$("profileNav").onclick=()=>location.href="profile.html";setMotion();build();if(new URLSearchParams(location.search).get("about")==="1")$("aboutNav").click();
+}$('prev').onclick=()=>render(current-1);$('next').onclick=()=>render(current+1);$('profile').onclick=profile;$('all').onclick=all;$('selectNav').onclick=()=>{if(modal.open)modal.close()};$('aboutNav').onclick=()=>{$('modalbody').innerHTML='<article class="about-editorial"><p class="ab-kicker">00 / SITE INFORMATION — SPARKS ARCHIVE</p><h2 class="ab-title"><strong>ABOUT</strong><span>サイト案内</span><i aria-hidden="true"></i></h2><p class="ab-lead">むらたんのきらめきたち ✦</p><p>TRPGの探索者・イラスト・セッション記録をまとめた個人アーカイブです。</p><div class="ab-links"><a href="profile.html"><b>01 / PROFILE</b><small>自己紹介・プレイスタイル</small></a><a href="index.html"><b>02 / INVESTIGATORS</b><small>探索者紹介・探索者一覧</small></a><a href="display.html"><b>03 / DISPLAY</b><small>探索者ディスプレイ・作品展示</small></a><a href="sessions.html"><b>04 / SCENARIO LOG</b><small>通過記録・セッション予定</small></a></div><section class="ab-section"><h3>HOW TO VIEW</h3><p>探索者は矢印キー・ホイール・サムネイルで切り替えられます。VIEW PROFILEから詳細をご覧いただけます。</p></section><section class="ab-section"><h3>SPOILER WARNING / ネタバレ注意</h3><p>掲載内容にはシナリオのネタバレが含まれる場合があります。詳細の閲覧はご自身の責任でお願いいたします。</p></section><section class="ab-section"><h3>ARTWORK / RIGHTS RESERVED</h3><p>掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。</p></section><div class="ab-end">SPARKS / EVERY LIFE, A DIFFERENT LIGHT.</div></article>';showModal()};$('close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(modal.open||$('expressionPopup').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();render(current+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))}});$('stage').addEventListener('wheel',e=>{if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches||e.target.closest('.desc,.thumbs,.quick-expressions')||e.ctrlKey||modal.open||$('expressionPopup').open)return;if(Math.abs(e.deltaY)<5&&Math.abs(e.deltaX)<5)return;e.preventDefault();if(Date.now()-lastWheel<420)return;lastWheel=Date.now();render(current+((Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});function setMotion(){document.body.classList.toggle('no-motion',!motion);$('motionBtn').setAttribute('aria-pressed',String(motion));$('motionBtn').querySelector('span').textContent=motion?'ON':'OFF'}$('motionBtn').onclick=()=>{motion=!motion;setMotion()};$("displayNav").onclick=()=>location.href="display.html";$("sessionsNav").onclick=()=>location.href="sessions.html";$("profileNav").onclick=()=>location.href="profile.html";setMotion();build();if(new URLSearchParams(location.search).get("about")==="1")$("aboutNav").click();
 </script><script>
 /* Keep footer slashes parallel to the central poster band at every viewport size. */
 (()=>{const stage=document.getElementById('stage');if(!stage)return;const sync=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(h>0)stage.style.setProperty('--band-skew',(-Math.atan(.23*w/h)*180/Math.PI)+'deg');};sync();if(typeof ResizeObserver!=='undefined')new ResizeObserver(sync).observe(stage);else window.addEventListener('resize',sync);})();
 </script><script>
 (()=>{const dock=document.getElementById('siteBottomDock'),header=document.querySelector('header');const sync=()=>{document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px');document.documentElement.style.setProperty('--header-height',header.offsetHeight+'px');};sync();window.addEventListener('resize',sync);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(sync);observer.observe(dock);observer.observe(header);}})();
-</script><style>
-
-/* SPARKS / ABOUT editorial */
-#modal:has(.about-editorial){background:#151519;color:#eeede6;padding:clamp(22px,4vw,52px);border-top:4px solid var(--accent);width:min(980px,94vw);position:fixed;overflow:auto}
-#modal:has(.about-editorial) .close{position:absolute;right:22px;top:20px;float:none;z-index:5;border-radius:0;background:#151519;color:#eee;border:1px solid #ffffff45}
-.about-editorial{position:relative;isolation:isolate;overflow:hidden;font:400 15px/1.85 Arial,'Noto Sans JP',sans-serif;text-align:left}
-.about-editorial::before{content:'✦';position:absolute;right:-.1em;top:-.55em;font:clamp(200px,32vw,420px)/1 Arial;color:var(--accent);opacity:.09;z-index:-1;pointer-events:none}
-.about-editorial .ab-kicker{font:11px/1.5 monospace;letter-spacing:.18em;color:#aab0bb;margin:0 0 12px}
-.about-editorial .ab-title{display:flex;align-items:flex-end;gap:14px;margin:0 0 24px;padding-right:40px;flex-wrap:wrap}
-.about-editorial .ab-title strong{font:italic 900 clamp(48px,9vw,100px)/.86 Arial,sans-serif;letter-spacing:-.07em;color:#eeede6}
-.about-editorial .ab-title span{font-size:15px;line-height:1.2;white-space:nowrap}
-.about-editorial .ab-title i{flex:1;min-width:25px;height:3px;background:linear-gradient(90deg,var(--accent),#ffffff15)}
-.about-editorial .ab-lead{font-weight:700;font-size:clamp(17px,2vw,23px);margin:0 0 12px}
-.about-editorial p{margin:8px 0;color:#cbd0d8}
-.about-editorial .ab-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:25px 0 30px}
-.about-editorial .ab-links a{display:block;text-decoration:none;color:#eeede6;border-top:1px solid #ffffff25;padding:14px 0;position:relative}
-.about-editorial .ab-links a:hover{color:var(--accent)}
-.about-editorial .ab-links b{display:block;font:italic 900 20px/1.2 Arial,sans-serif;letter-spacing:-.03em}
-.about-editorial .ab-links small{display:block;font-size:12px;color:#aeb4bf;margin-top:5px}
-.about-editorial .ab-links a::after{content:'↗';position:absolute;right:0;top:14px;color:var(--accent)}
-.about-editorial .ab-section{border-top:1px solid #ffffff25;padding:16px 0 12px;margin-top:10px}
-.about-editorial .ab-section h3{margin:0 0 8px;font:italic 900 20px/1.2 Arial,sans-serif;color:#eeede6}
-.about-editorial .ab-section h3::before{content:'✦ ';color:var(--accent)}
-.about-editorial .ab-end{margin-top:16px;border-top:2px solid var(--accent);padding-top:9px;font:10px/1.4 monospace;letter-spacing:.12em;color:#aeb4bf}
-@media(max-width:550px){.about-editorial{font-size:13px}.about-editorial .ab-links{grid-template-columns:1fr}.about-editorial .ab-title{gap:8px}.about-editorial .ab-title strong{font-size:52px}.about-editorial .ab-title span{font-size:13px}.about-editorial .ab-section h3{font-size:17px}}
-
-</style>
-<script>
-(()=>{const button=document.getElementById("aboutNav");if(!button)return;button.addEventListener("click",()=>{document.getElementById("modalbody").innerHTML='<article class="about-editorial"><p class="ab-kicker">00 / SITE INFORMATION — SPARKS ARCHIVE</p><h2 class="ab-title"><strong>ABOUT</strong><span>サイト案内</span><i aria-hidden="true"></i></h2><p class="ab-lead">むらたんのきらめきたち ✦</p><p>TRPGの探索者・イラスト・セッション記録をまとめた個人アーカイブです。</p><div class="ab-links"><a href="profile.html"><b>01 / PROFILE</b><small>自己紹介・プレイスタイル</small></a><a href="index.html"><b>02 / INVESTIGATORS</b><small>探索者紹介・探索者一覧</small></a><a href="display.html"><b>03 / DISPLAY</b><small>探索者ディスプレイ・作品展示</small></a><a href="sessions.html"><b>04 / SCENARIO LOG</b><small>通過記録・セッション予定</small></a></div><section class="ab-section"><h3>HOW TO VIEW</h3><p>探索者は矢印キー・ホイール・サムネイルで切り替えられます。VIEW PROFILEから詳細をご覧いただけます。</p></section><section class="ab-section"><h3>SPOILER WARNING / ネタバレ注意</h3><p>掲載内容にはシナリオのネタバレが含まれる場合があります。詳細の閲覧はご自身の責任でお願いいたします。</p></section><section class="ab-section"><h3>ARTWORK / RIGHTS RESERVED</h3><p>掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。</p></section><div class="ab-end">SPARKS / EVERY LIFE, A DIFFERENT LIGHT.</div></article>';});})();
 </script></body></html>
