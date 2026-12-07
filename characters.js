@@ -44,6 +44,7 @@ costumes:[
     name:'私服02',
     image:'images/akiho_sifuku02.png',
     artScale:0.8,
+},
 ],
     relationships:[{name:'柏葉 曙光',role:'相棒',description:'一番一緒に戦いたい人。',image:''}],
   gallery:[
