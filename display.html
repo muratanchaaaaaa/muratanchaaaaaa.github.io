@@ -124,7 +124,7 @@ header nav > button:not(.active):hover {
     letter-spacing: .02em;
     margin-top: 4px;
   }
-}</style></head><body><header><a href="index.html" class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></a><aside class="attention"><strong>✦ ATTENTION</strong> <span>/ SPOILER WARNING</span><br>本サイトはシナリオのネタバレを含みます。詳細は自己責任でご閲覧ください。</aside><nav><a href="index.html?about=1">サイト案内<small>ABOUT</small></a><a href="profile.html">自己紹介<small>PROFILE</small></a><a href="index.html">探索者<small>INVESTIGATORS</small></a><a href="display.html" class="active" aria-current="page">ディスプレイ<small>DISPLAY</small></a><a href="sessions.html">通過記録<small>SCENARIO LOG</small></a></nav></header><main><section class="hero"><div class="micro">03 / VISUAL DISPLAY ARCHIVE</div><div class="ghost" aria-hidden="true">03</div><h1>DISPLAY<span>VISUAL ARCHIVE</span></h1><h2>探索者ディスプレイ ✦</h2><p>シナリオと探索者のビジュアルコレクション。</p><div class="bar"></div><div class="stats"><div class="metric"><strong id="total">00</strong><small>DISPLAY FILES</small></div></div></section><div class="display-tools"><input id="search" type="search" placeholder="シナリオ名・探索者名で検索" aria-label="作品検索"><span class="micro" id="count"></span></div><p class="gallery-note">作品をタップすると拡大表示。CHARACTER FILE から探索者紹介へ、X POST から元の投稿へ移動できます。</p><div class="display-grid" id="gallery"></div></main><footer class="foot"><span>© SPARKS / ARTWORK RIGHTS RESERVED</span><span>無断転載・無断利用・AI学習への使用禁止</span><b>● SYSTEM READY</b></footer><dialog class="display-viewer" id="viewer"><button id="close" autofocus>閉じる ×</button><h2 id="viewerTitle"></h2><img id="viewerImage" alt=""></dialog><script>
+}</style></head><body><header><a href="index.html" class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></a><aside class="attention"><strong>✦ ATTENTION</strong> <span>/ SPOILER WARNING</span><br>本サイトはシナリオのネタバレを含みます。詳細は自己責任でご閲覧ください。</aside><nav><a href="index.html?about=1">サイト案内<small>ABOUT</small></a><a href="profile.html">自己紹介<small>PROFILE</small></a><a href="index.html">探索者<small>INVESTIGATORS</small></a><a href="display.html" class="active" aria-current="page">ディスプレイ<small>DISPLAY</small></a><a href="sessions.html">通過記録<small>SCENARIO LOG</small></a></nav></header><main><section class="hero"><div class="micro">03 / VISUAL DISPLAY ARCHIVE</div><div class="ghost" aria-hidden="true">03</div><h1>DISPLAY<span>VISUAL ARCHIVE</span></h1><h2>探索者ディスプレイ ✦</h2><p>各探索者のディスプレイ置き場。</p><div class="bar"></div><div class="stats"><div class="metric"><strong id="total">00</strong><small>DISPLAY FILES</small></div></div></section><div class="display-tools"><input id="search" type="search" placeholder="シナリオ名・探索者名で検索" aria-label="作品検索"><span class="micro" id="count"></span></div><p class="gallery-note">作品をタップすると拡大表示。CHARACTER FILE から探索者紹介へ、X POST から元の投稿へ移動できます。</p><div class="display-grid" id="gallery"></div></main><footer class="foot"><span>© SPARKS / ARTWORK RIGHTS RESERVED</span><span>無断転載・無断利用・AI学習への使用禁止</span><b>● SYSTEM READY</b></footer><dialog class="display-viewer" id="viewer"><button id="close" autofocus>閉じる ×</button><h2 id="viewerTitle"></h2><img id="viewerImage" alt=""></dialog><script>
 /* 編集用：画像を同じフォルダの display/ に入れ、下記 image を変更してください。
    chara は characters.js の first または name（または slug）と一致させます。
    xUrl に作品を投稿したXのポストURLを入力してください。空欄の場合はボタンが未設定になります。 */
@@ -155,9 +155,50 @@ $('total').textContent=String(displayLog.length).padStart(2,'0');$('search').oni
  const setColor=c=>{if(!valid(c))return;current=c.toUpperCase();root.style.setProperty('--accent',current);};
  const shuffle=()=>{const pool=colors.filter(c=>c!==current);if(pool.length)setColor(pool[Math.floor(Math.random()*pool.length)]);};
  const style=document.createElement('style');style.textContent=`.hero{cursor:pointer}.hero:before,.bar,.logo b,.attention,.attention strong,nav .active{transition:background-color .35s,color .35s,border-color .35s}.theme-shuffle{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 10px;background:#141519c9;color:#f0eee6;border:1px solid #ffffff40;font:10px/1.4 monospace;letter-spacing:1px}.theme-shuffle b{color:var(--accent);font-size:15px}.theme-shuffle:hover{border-color:var(--accent)}@media(prefers-reduced-motion:reduce){.hero:before,.bar,.logo b,.attention,.attention strong,nav .active{transition:none}}`;document.head.append(style);
- const button=document.createElement('button');button.type='button';button.className='theme-shuffle';button.innerHTML='<b aria-hidden="true">✦</b> COLOR SHUFFLE / 色を変える';hero.querySelector('.bar').after(button);
+ const button=document.createElement('button');button.type='button';button.className='theme-shuffle';button.innerHTML='<b aria-hidden="true">✦</b> COLOR SHUFFLE！';hero.querySelector('.bar').after(button);
  hero.addEventListener('click',e=>{if(!e.target.closest('a,input,select'))shuffle();});
  gallery.addEventListener('click',e=>{const card=e.target.closest('.display-card');if(card)setColor(card.style.getPropertyValue('--card-color').trim());},true);
  shuffle();
 })();
-</script></body></html>
+</script><style>
+/* SPARKS / スマホ版の件数表示位置調整 */
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+
+  .hero .stats {
+    position:relative !important;
+    right:auto !important;
+    bottom:auto !important;
+    margin-top:24px !important;
+    padding-bottom:4px;
+  }
+
+  .hero .metric {
+    padding-left:12px;
+  }
+
+}
+</style><style>
+/* ===== ディスプレイ：画像の列数を自動調整 ===== */
+
+/* スマホ・狭い画面：2列 */
+.display-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px;
+}
+
+/* 中くらいの画面：3列 */
+@media (min-width: 900px) {
+  .display-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px;
+  }
+}
+
+/* 広い画面：4列 */
+@media (min-width: 1400px) {
+  .display-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 22px;
+  }
+}
+</style></body></html>
