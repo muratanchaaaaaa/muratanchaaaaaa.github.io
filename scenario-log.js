@@ -59,7 +59,7 @@ const scenarioLog = [
   {"title": "鰯と柊", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO2", "start": "2026-10-17", "end": "2026-10-22", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "OVER STARS", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-11-06", "end": "2026-11-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "渡る世間は殺人鬼ばかり", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO4", "start": "2026-11-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "ドロップアウトディスパイア", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-11-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ドロップアウトディスパイア", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-11-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "TAIGA", "favorite": false},
   {"title": "六色の殺人", "status": "未通過", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2026-12-02", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "火車×ドライブ", "status": "通過中", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-12-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "シリウスの篝火", "status": "未通過", "pcType": "新規", "format": "4PL", "ho": "", "start": "2027-02-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
