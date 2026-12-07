@@ -4,15 +4,40 @@
   編集ガイド：Ctrl+F で日本語の見出しを検索
   ・探索者データ：characters.js（このHTMLとは別ファイル）
   ・スマホ版：足元の背景文字の透明度（opacity）
-  ・スマホ版：操作ボタン・名前の袋文字・番号
+  ・スマホ版：操作ボタン
   ・立ち絵の個別拡大縮小（artScale は characters.js）
   ・登場アニメーション：CHROMATIC SLIDE
   ・詳細プロフィールのデザイン
   ・サイト案内のデザイン
-  ※ CSSの順番には意味があります。後半の調整は前半を上書きします。
+  ※ CSSはhead内の1ブロックに集約。後半の調整は前半を上書きします。
+  ・スマホ版：英字フォント・袋文字（調整はここだけ）
 -->
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>むらたんのきらめきたち | MURATAN’S SPARKS</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet"><style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>むらたんのきらめきたち | MURATAN’S SPARKS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<!-- ===== SNS共有用サムネイル・OGP設定 ===== -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SPARKS">
+<meta property="og:title" content="SPARKS ✦ むらたんのきらめきたち">
+<meta property="og:description" content="TRPG探索者・イラスト・セッション記録の個人アーカイブ！">
+<meta property="og:url" content="https://muratanchaaaaaa.github.io/">
+<meta property="og:image" content="https://muratanchaaaaaa.github.io/muratan_walk.gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E62600">
+<!-- ===== 検索エンジンへの掲載禁止 ===== -->
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@1,900&display=swap">
+<style id="sparks-styles">
+
 /* ===== 基本レイアウト・共通設定 ===== */
 * {
   box-sizing: border-box;
@@ -5836,97 +5861,8 @@ header nav>.active::after,header nav>[aria-current="page"]::after {
     margin-top: 4px;
   }
 }
-</style>
-<!-- ===== SNS共有用サムネイル・OGP設定 ===== -->
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SPARKS">
-<meta property="og:title" content="SPARKS ✦ むらたんのきらめきたち">
-<meta property="og:description" content="TRPG探索者・イラスト・セッション記録の個人アーカイブ！">
-<meta property="og:url" content="https://muratanchaaaaaa.github.io/">
-<meta property="og:image" content="muratan_walk.gif">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#E62600">
-<!-- ===== 検索エンジンへの掲載禁止 ===== -->
-<meta name="robots" content="noindex, nofollow, noimageindex">
-</head>
-<body>
-<header><div class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></div><aside class="header-attention" aria-label="ネタバレに関する注意事項"><div class="attention-head"><span class="attention-symbol" aria-hidden="true">✦</span> ATTENTION <span class="attention-sub">/ SPOILER WARNING</span></div><div class="attention-ja">本サイトはシナリオのネタバレを含みます。<br>詳細は自己責任でご閲覧ください。<span class="attention-note">閲覧前にご確認ください / VIEW AT YOUR OWN RISK</span></div></aside><nav><button id="aboutNav">サイト案内<small>ABOUT</small></button><button id="profileNav">自己紹介<small>PROFILE</small></button><button class="active" id="selectNav" aria-current="page">探索者<small>INVESTIGATORS</small></button><button id="displayNav">ディスプレイ<small>DISPLAY</small></button><button id="sessionsNav">通過記録<small>SCENARIO LOG</small></button></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-extra" aria-hidden="true"><div class="right-wedge"></div><div class="corner-accent"></div><div class="number-stripe"></div></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="profile-sparkle" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M200 0 Q200 300 400 300 Q200 300 200 600 Q200 300 0 300 Q200 300 200 0Z"/></svg></div><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE</span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all"><span class="all-ja">✦ 探索者一覧 <span aria-hidden="true">↗</span></span><small>VIEW ALL CHARACTERS</small></button><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div></aside><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><div class="site-bottom-dock" id="siteBottomDock"><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● SYSTEM READY</span></footer></div><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
-for(const type of ['contextmenu','dragstart']) document.addEventListener(type,e=>{if(e.target instanceof Element && e.target.closest('img')) e.preventDefault();},true);
-</script>
-<script src="characters.js"></script>
-<script>
-/* ==================== ここから下は動作処理 ==================== */
-const $=id=>document.getElementById(id);let current=0,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastWheel=0;const pad=n=>String(n).padStart(3,'0');const modal=$('modal');function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function picture(path,alt,fallback){const img=el('img');img.alt=alt;if(!path)return fallback();img.onerror=()=>{if(img.parentNode)img.replaceWith(fallback())};img.src=path;return img}function placeholder(c,big=false){const p=el('div',undefined,big?'placeholder':'fallback');if(big){p.append(el('strong',c.first.slice(0,1)),el('div','STANDING ART / IMAGE SLOT'))}else p.textContent=c.first.slice(0,2);return p}function render(index){if(!characters.length)return;current=(index+characters.length)%characters.length;const c=characters[current];document.documentElement.style.setProperty('--accent',c.color||'#ff2938');$('fileNo').textContent=pad(current+1)+' / '+pad(characters.length);$('mark').textContent=pad(current+1);$('name').replaceChildren(el('span',c.first,'poster-first'),el('span',c.last));$('jp').textContent=c.name;$('ghost').textContent=c.first;$('role').textContent=c.profile?.['職業']||'EXPLORER';$('world').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('ho').textContent=c.profile?.['HO']||c.ho||'未設定';$('hoScenario').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('hoScenario').classList.toggle('long-title',$('hoScenario').textContent.length>20);$('quote').textContent=c.quote;$('desc').textContent=c.description;$('desc').scrollTop=0;const artHead=el('div',undefined,'art-meta'), artNum=el('div',undefined,'art-number'), artMain=el('div',undefined,'art-main'), artFoot=el('div',undefined,'art-meta art-foot');artNum.append(el('span','INVESTIGATOR / FILE'),el('strong',pad(current+1)));artHead.append(artNum,el('div',`SPARKS / VISUAL ARCHIVE\nRECORD ${pad(current+1)} / ${pad(characters.length)}\nINVESTIGATOR DATABASE`,'art-log'));artMain.append(el('div',c.first,'art-ghost'),el('div','✦','art-star'),el('div','✦','art-star-large'),picture(c.image,c.name,()=>placeholder(c,true)));artFoot.append(el('span',`CHROMA / ${(c.color||'#ff2938').toUpperCase()}\nORIGINAL CHARACTER`),el('span','EVERY LIFE, A DIFFERENT LIGHT.\nVISUAL RECORD / ACTIVE'));$('hero').replaceChildren(artHead,artMain,artFoot,el('div','SPK / CHROMATIC VISUAL RECORD','signal-ornament signal-art'),el('div','///','signal-ornament signal-slash'));const artScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));artMain.style.setProperty('--art-scale',String(Number.isFinite(artScale)?Math.max(.7,Math.min(1.4,artScale)):1));buildExpressions(c);buildMobilePoster(c,$('hero'));for(const id of ['hero','info']){const n=$(id);n.classList.remove('enter');void n.offsetWidth;if(motion)n.classList.add('enter')}Array.from($('thumbs').children).forEach((b,i)=>{b.classList.toggle('selected',i===current);b.setAttribute('aria-current',i===current?'true':'false')});const b=$('thumbs').children[current];if(b){const t=$('thumbs');const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches)t.scrollLeft+=br.left-tr.left-(t.clientWidth-br.width)/2;else t.scrollTop+=br.top-tr.top-(t.clientHeight-br.height)/2;}}let mobileArtOnly=false;
-function buildMobilePoster(c,hero){
- const identity=el('div',undefined,'mobile-poster-card mobile-poster-identity');
- identity.setAttribute('aria-hidden','true');
- identity.append(el('div','CHARACTER FILE '+pad(current+1)+' / '+pad(characters.length)+' ◆','mobile-poster-kicker'),el('div',c.first,'mobile-poster-first'),el('div',c.last,'mobile-poster-last'),el('div',c.name,'mobile-poster-jp'),el('span',$('role').textContent,'mobile-poster-role'));
- const summary=el('div',undefined,'mobile-poster-card mobile-poster-summary');
- const scenario=el('div',undefined,'mobile-poster-scenario');scenario.append(el('small','✳ SCENARIO / WORLD RECORD'),el('strong',$('hoScenario').textContent),el('div','HANDOUT  '+$('ho').textContent,'mobile-poster-ho'));
- const content=el('div');content.setAttribute('aria-hidden','true');content.append(scenario,el('p','WORDS / 01','mobile-poster-kicker'),el('p',c.quote||'','mobile-poster-quote'),el('p',c.description||'','mobile-poster-desc'));
- const btn=el('button',undefined,'mobile-poster-button');btn.type='button';btn.append(el('small','MEET THE CHARACTER'),document.createTextNode('VIEW PROFILE'),el('span','↗'));btn.setAttribute('aria-label',c.name+' のプロフィールを開く');btn.onclick=()=>$('profile').click();summary.append(content,btn);
- const stripe=el('div',undefined,'mobile-poster-stripe'),star=el('div','✦','mobile-poster-star');stripe.setAttribute('aria-hidden','true');star.setAttribute('aria-hidden','true');const toggle=el('button',undefined,'mobile-art-toggle');toggle.type='button';
- const syncView=()=>{hero.classList.toggle('mobile-art-view',mobileArtOnly);toggle.replaceChildren(document.createTextNode(mobileArtOnly?'ART VIEW':'FILE VIEW'),el('b',mobileArtOnly?'✦':'◇'));toggle.setAttribute('aria-pressed',String(mobileArtOnly));toggle.setAttribute('aria-label',mobileArtOnly?'ポスターの情報を表示する':'立ち絵鑑賞モードに切り替える');summary.inert=mobileArtOnly;};
- toggle.onclick=()=>{mobileArtOnly=!mobileArtOnly;syncView();};const controls=el('div',undefined,'mobile-view-controls');controls.append(toggle);hero.append(stripe,star,identity,summary,controls);syncView();
-}
-function buildExpressions(c){const strip=$('quickStrip');strip.replaceChildren();const items=(c.expressions||[]).filter(x=>x&&x.image);$('quickExpressions').hidden=!items.length;items.forEach(item=>{const b=el('button');b.type='button';b.title=(item.name||'表情差分')+' / 拡大表示';b.setAttribute('aria-label',b.title);b.setAttribute('aria-haspopup','dialog');b.append(picture(item.thumbnail||item.image,item.name||'表情差分',()=>placeholder(c)),el('span',item.name||'表情差分'));b.onclick=()=>openExpression(c,item,b);strip.append(b)})}
-function openExpression(c,item,trigger){const popup=$('expressionPopup');$('expressionTitle').textContent=item.name||'表情差分';$('expressionImage').replaceChildren(picture(item.image,item.name||'表情差分',()=>el('div','画像を読み込めません：'+item.image,'expression-error')));popup.showModal();trigger.classList.add('chosen');popup.addEventListener('close',()=>{trigger.classList.remove('chosen');$('expressionImage').replaceChildren();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true})}
-$('expressionPopup').addEventListener('click',()=>$('expressionPopup').close());
-
-function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb');b.type='button';b.setAttribute('aria-label',c.name);const defaultThumb={KAI:1.75,TSUBASA:1.50,ARUTO:1.85}[String(c.first).toUpperCase()];if(defaultThumb){b.style.setProperty('--thumb-zoom',String(defaultThumb));b.style.setProperty('--thumb-base-zoom',String(defaultThumb))}if(Number.isFinite(c.thumbZoom)&&c.thumbZoom>0){b.style.setProperty('--thumb-zoom',String(c.thumbZoom));b.style.setProperty('--thumb-base-zoom',String(c.thumbZoom))}if(Number.isFinite(c.thumbBaseZoom)&&c.thumbBaseZoom>0)b.style.setProperty('--thumb-base-zoom',String(c.thumbBaseZoom));if(typeof c.thumbPosition==='string'&&/^\d+(?:\.\d+)?%$/.test(c.thumbPosition))b.style.setProperty('--thumb-position',c.thumbPosition);if(Number.isFinite(c.thumbTop)&&c.thumbTop>=0)b.style.setProperty('--thumb-top',Math.min(c.thumbTop,18)+'px');const kai=String(c.first).toUpperCase()==='KAI';for(const [key,prop,fallback] of [['thumbX','--thumb-x',kai?12:0],['thumbY','--thumb-y',kai?-20:0]]){const v=Number.isFinite(c[key])?c[key]:fallback;b.style.setProperty(prop,Math.max(-60,Math.min(60,v))+'%')}const surface=el('div',undefined,'thumb-surface'),pop=el('div',undefined,'thumb-pop');surface.append(picture(c.thumbnail||c.image,c.name,()=>placeholder(c)));const front=picture(c.thumbnail||c.image,'',()=>el('span'));pop.append(front);pop.setAttribute('aria-hidden','true');const ns='http://www.w3.org/2000/svg',frame=document.createElementNS(ns,'svg');frame.setAttribute('class','thumb-frame-svg');frame.setAttribute('viewBox','0 0 100 100');frame.setAttribute('preserveAspectRatio','none');frame.setAttribute('aria-hidden','true');for(const [d,cl] of [['M0 0 H86 Q90 11 100 17 V100 H14 Q10 89 0 83 Z','outline'],['M1 1 V82','accent-line']]){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cl);p.setAttribute('fill','none');p.setAttribute('stroke',cl==='outline'?'currentColor':'var(--accent)');p.setAttribute('stroke-width',cl==='outline'?'2':'4');p.setAttribute('vector-effect','non-scaling-stroke');frame.append(p)}const sparkle=el('span','✦','thumb-sparkle');sparkle.setAttribute('aria-hidden','true');surface.prepend(sparkle);b.append(surface,frame,pop,el('div',undefined,'thumb-shade'),el('strong',c.name));b.onclick=()=>render(i);$('thumbs').append(b)});const key=new URLSearchParams(location.search).get("chara");const target=key?characters.findIndex(c=>[c.slug,c.first,c.name].some(v=>typeof v==="string"&&v.toLowerCase()===key.toLowerCase())):-1;render(target>=0?target:0);if(key&&target<0){const notice=el("div","指定された探索者はまだ登録されていません。","navigation-notice");document.body.append(notice);setTimeout(()=>notice.remove(),6500)}}function showModal(dossier=false,roster=false){modal.classList.toggle('roster',roster);modal.classList.toggle('dossier',dossier);if(!modal.open)modal.showModal();modal.scrollTop=0}function profile(){
- const c=characters[current],body=$('modalbody');
- body.replaceChildren(el('div','/// CHARACTER INTELLIGENCE  /  '+pad(current+1),'dossier-kicker'));
- const head=el('div',undefined,'detailhead');
- head.append(el('div',c.first+' '+c.last,'detailname'),el('h2',c.name),el('p',(c.profile?.['シナリオ']||'ORIGINAL')+' / '+(c.profile?.['HO']||c.ho||'HO 未設定')));
- body.append(head);
- const tabs=el('div',undefined,'detailtabs'), panel=el('section',undefined,'detailpanel');
- body.append(tabs,panel);
- const empty=()=>panel.append(el('p','まだ情報が登録されていません。','empty'));
- const fields=(data)=>{const entries=Object.entries(data||{}).filter(([k,v])=>v!==null&&v!==undefined&&v!=='');if(!entries.length){empty();return}const dl=el('dl');entries.forEach(([k,v])=>dl.append(el('dt',k),el('dd',v)));panel.append(dl)};
- const arts=(items,includeBase=false,showThumbs=false)=>{
-  const list=(items||[]).filter(x=>x&&x.image).slice();
-  if(includeBase&&!list.some(x=>x.image===c.image))list.unshift({name:'通常立ち絵',image:c.image});
-  if(!list.length){empty();return}
-  const frame=el('div',undefined,'costume-frame'), rail=el('aside',undefined,'costume-rail'), controls=el('div',undefined,'costume-controls'), viewer=el('div',undefined,'costume-viewer'), art=el('div',undefined,'costume-art'), caption=el('div',undefined,'costume-caption'), number=el('span',undefined,'costume-counter');
-  rail.append(el('div','✳ COSTUME SELECT','costume-kicker'),el('div','衣装を選択','costume-sub'),controls);
-  viewer.append(el('div','WARDROBE / VISUAL ARCHIVE','costume-view-label'),number,art,caption);frame.append(rail,viewer);panel.append(frame);
-  function choose(item,i){art.replaceChildren(picture(item.image,item.name||'ART',()=>placeholder(c,true)));caption.textContent=item.name||'ART';number.textContent=pad(i+1)+' / '+pad(list.length);[...controls.children].forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});}
-  list.forEach((item,i)=>{const b=el('button',undefined,'costume-choice');b.type='button';const thumb=el('div',undefined,'costume-thumb');const img=picture(item.thumbnail||item.image,item.name||'ART',()=>placeholder(c));if(img.tagName==='IMG'){if(item.thumbnail)img.classList.add('custom-crop');if(item.thumbnailPosition)img.style.objectPosition=item.thumbnailPosition;}thumb.append(img,el('span',String(i+1).padStart(2,'0'),'costume-num'));b.append(thumb,el('span',item.name||'ART','costume-name'));b.onclick=()=>choose(item,i);controls.append(b)});choose(list[0],0);
- };
- const sections=[
- ['PROFILE','基本情報',()=>{panel.append(el('p',c.description));fields(c.profile)}],
- ['PERSONALITY','性格分析',()=>fields(c.personality)],
- ['STATUS','能力値',()=>{const data=Object.entries(c.status||{});if(!data.some(([k,v])=>typeof v==='number')){empty();return}const max=c.statusMax||100;panel.append(el('p','SCALE / '+max,'micro'));for(const [k,v] of data){const row=el('div',undefined,'statrow'),track=el('div',undefined,'stattrack'),fill=el('div');fill.style.width=(typeof v==='number'?Math.max(0,Math.min(100,v/max*100)):0)+'%';track.append(fill);row.append(el('strong',k),track,el('span',v==null?'—':v));panel.append(row)}}],
- ['COSTUME','衣装',()=>arts(c.costumes,true)],
- ['RELATIONSHIP','関係性',()=>{if(!c.relationships?.length){empty();return}for(const r of c.relationships){const card=el('article',undefined,'relationcard');if(r.image)card.append(picture(r.image,r.name,()=>placeholder(c)));const text=el('div');text.append(el('div',r.role||'RELATIONSHIP','label'),el('h3',r.name),el('p',r.description||''));card.append(text);panel.append(card)}}],
- ['GALLERY','ギャラリー',()=>{const items=c.gallery||[];if(!items.length){empty();return}const grid=el('div',undefined,'gallery-grid'),expanded=el('div',undefined,'gallery-expanded');expanded.hidden=true;items.forEach(item=>{const b=el('button');b.append(picture(item.thumbnail||item.image,item.name||'ART',()=>placeholder(c)),el('span',(item.name||'ART')+' ↗'));b.onclick=()=>{const close=el('button','✕ 拡大表示を閉じる');close.onclick=()=>{expanded.hidden=true;expanded.replaceChildren()};expanded.replaceChildren(close,picture(item.image,item.name||'ART',()=>placeholder(c)));expanded.hidden=false;expanded.scrollIntoView({block:'nearest',behavior:motion?'smooth':'auto'})};grid.append(b)});panel.append(expanded,grid)}],
- ['WORLD','世界観',()=>{panel.append(el('h3',c.profile?.['シナリオ']||'ORIGINAL'));if(c.world)panel.append(el('p',c.world));else empty()}],
- ['SECRET FILE','ネタバレ',()=>{panel.append(el('h3','閲覧注意 / SPOILER WARNING'),el('p','シナリオの核心・秘匿情報を含む可能性があります。'));if(!c.secret){empty();return}const reveal=el('button','内容を確認して開く ↗','secretbutton');reveal.onclick=()=>{panel.replaceChildren(el('div','SECRET FILE / UNLOCKED','label'),el('p',c.secret,'secrettext'));const hide=el('button','閉じる','secretbutton');hide.onclick=()=>select(sections.length-1);panel.append(hide)};panel.append(reveal)}]
- ];
- function select(i){[...tabs.children].forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});panel.replaceChildren(el('div',sections[i][0]+' / '+sections[i][1],'label'));sections[i][2]()}
- sections.forEach(([en,jp],i)=>{const b=el('button');b.append(el('strong',en),el('small',jp));b.onclick=()=>select(i);tabs.append(b)});select(0);showModal(true);
-}
-function all(){
- const body=$('modalbody'),g=el('div',undefined,'castgrid'),head=el('div',undefined,'roster-head'),tools=el('div',undefined,'roster-tools');
- head.append(el('div','✳ INVESTIGATOR DATABASE / SPARKS','label'),el('h2','ALL CAST'),el('div','キャラクター一覧 / SELECT YOUR INVESTIGATOR','roster-sub'));
- const filter=el('select'),count=el('div',undefined,'roster-count');filter.setAttribute('aria-label','シナリオで絞り込む');filter.append(new Option('すべてのシナリオ',''));[...new Set(characters.map(c=>c.profile?.['シナリオ']).filter(Boolean))].forEach(w=>filter.append(new Option(w,w)));
- tools.append(filter,count);body.replaceChildren(head,tools,g);
- characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');art.append(picture(c.image||c.thumbnail,c.name,()=>placeholder(c)),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
- function apply(){let n=0;[...g.children].forEach((b,i)=>{b.hidden=!!filter.value&&characters[i].profile?.['シナリオ']!==filter.value;if(!b.hidden)n++});count.textContent=pad(n)+' / '+pad(characters.length)+' INVESTIGATORS'}filter.onchange=apply;apply();showModal(false,true)
-}$('prev').onclick=()=>render(current-1);$('next').onclick=()=>render(current+1);$('profile').onclick=profile;$('all').onclick=all;$('selectNav').onclick=()=>{if(modal.open)modal.close()};$('aboutNav').onclick=()=>{$('modalbody').innerHTML='<article class="about-editorial"><p class="ab-kicker">00 / SITE INFORMATION — SPARKS ARCHIVE</p><h2 class="ab-title"><strong>ABOUT</strong><span>サイト案内</span><i aria-hidden="true"></i></h2><p class="ab-lead">むらたんのきらめきたち ✦</p><p>TRPGの探索者・イラスト・セッション記録をまとめた個人アーカイブです。</p><div class="ab-links"><a href="profile.html"><b>01 / PROFILE</b><small>自己紹介・プレイスタイル</small></a><a href="index.html"><b>02 / INVESTIGATORS</b><small>探索者紹介・探索者一覧</small></a><a href="display.html"><b>03 / DISPLAY</b><small>探索者ディスプレイ・作品展示</small></a><a href="sessions.html"><b>04 / SCENARIO LOG</b><small>通過記録・セッション予定</small></a></div><section class="ab-section"><h3>HOW TO VIEW</h3><p>探索者は矢印キー・ホイール・サムネイルで切り替えられます。VIEW PROFILEから詳細をご覧いただけます。</p></section><section class="ab-section"><h3>SPOILER WARNING / ネタバレ注意</h3><p>掲載内容にはシナリオのネタバレが含まれる場合があります。詳細の閲覧はご自身の責任でお願いいたします。</p></section><section class="ab-section"><h3>ARTWORK / RIGHTS RESERVED</h3><p>掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。</p></section><div class="ab-end">SPARKS / EVERY LIFE, A DIFFERENT LIGHT.</div></article>';showModal()};$('close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(modal.open||$('expressionPopup').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();render(current+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))}});$('stage').addEventListener('wheel',e=>{if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches||e.target.closest('.desc,.thumbs,.quick-expressions')||e.ctrlKey||modal.open||$('expressionPopup').open)return;if(Math.abs(e.deltaY)<5&&Math.abs(e.deltaX)<5)return;e.preventDefault();if(Date.now()-lastWheel<420)return;lastWheel=Date.now();render(current+((Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});function setMotion(){document.body.classList.toggle('no-motion',!motion);$('motionBtn').setAttribute('aria-pressed',String(motion));$('motionBtn').querySelector('span').textContent=motion?'ON':'OFF'}$('motionBtn').onclick=()=>{motion=!motion;setMotion()};$("displayNav").onclick=()=>location.href="display.html";$("sessionsNav").onclick=()=>location.href="sessions.html";$("profileNav").onclick=()=>location.href="profile.html";setMotion();build();if(new URLSearchParams(location.search).get("about")==="1")$("aboutNav").click();
-</script>
-<script>
-/* ===== 動作処理：背景斜線の角度を画面に合わせる ===== */
-(()=>{const stage=document.getElementById('stage');if(!stage)return;const sync=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(h>0)stage.style.setProperty('--band-skew',(-Math.atan(.23*w/h)*180/Math.PI)+'deg');};sync();if(typeof ResizeObserver!=='undefined')new ResizeObserver(sync).observe(stage);else window.addEventListener('resize',sync);})();
-</script>
-<script>
-(()=>{const dock=document.getElementById('siteBottomDock'),header=document.querySelector('header');const sync=()=>{document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px');document.documentElement.style.setProperty('--header-height',header.offsetHeight+'px');};sync();window.addEventListener('resize',sync);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(sync);observer.observe(dock);observer.observe(header);}})();
-</script>
-<style>
 /* ===== 立ち絵切り替えボタン ===== */
 #hero .art-main[data-art-cycle] > img {
   cursor: pointer;
@@ -5962,31 +5898,9 @@ function all(){
     padding: 5px 7px;
   }
 }
-</style>
-<script>
-/* ===== 動作処理：立ち絵・衣装差分の切り替え ===== */
-(()=>{
- const hero=document.getElementById('hero'); if(!hero)return;
- function setup(){
-  const art=hero.querySelector('.art-main');if(!art||art.dataset.cycleReady)return;
-  art.dataset.cycleReady='1';
-  const c=typeof characters!=='undefined'&&typeof current!=='undefined'?characters[current]:null;if(!c)return;
-  const baseScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));
-  const items=[{name:'通常',image:c.image,artScale:baseScale},...(Array.isArray(c.costumes)?c.costumes:[])];
-  const seen=new Set();const options=items.filter(x=>x&&typeof x.image==='string'&&x.image.trim()&&!seen.has(x.image)&&seen.add(x.image));
-  if(options.length<2)return;
-  let i=0,busy=false;const label=document.createElement('button');label.type='button';label.className='art-cycle-label';label.setAttribute('aria-label','次の立ち絵へ');art.dataset.artCycle='1';art.append(label);art._cycleLabel=label;
-  function sync(){const scale=Number(options[i].artScale ?? baseScale);art.style.setProperty('--art-scale',String(Number.isFinite(scale)?Math.max(.2,Math.min(2,scale)):1));label.textContent='✦ ART / '+String(i+1).padStart(2,'0')+' / '+String(options.length).padStart(2,'0')+' ↻';label.title=options[i].name||'立ち絵';const img=art.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','次の立ち絵へ：'+(options[i].name||c.name));}}
-  function next(){if(busy)return;busy=true;let tries=0;function load(){if(++tries>=options.length){busy=false;return;}const j=(i+tries)%options.length,pre=new Image();pre.onload=()=>{if(!art.isConnected)return;const old=art.querySelector(':scope > img, :scope > .placeholder');if(old){if(old.tagName==='IMG'){old.src=pre.src;old.alt=c.name+' / '+(options[j].name||'立ち絵');}else{pre.alt=c.name;old.replaceWith(pre);}i=j;sync();}busy=false;};pre.onerror=load;pre.src=options[j].image;}load();}
-  label.addEventListener('click',e=>{e.stopPropagation();next();});
-  art.addEventListener('click',e=>{if(e.target.matches(':scope > img')||e.target.parentElement===art&&e.target.tagName==='IMG'){e.stopPropagation();next();}});
-  art.addEventListener('keydown',e=>{if(e.target.tagName==='IMG'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();next();}});sync();
- }
- setup();new MutationObserver(setup).observe(hero,{childList:true});
-})();
-</script>
-<style>
-/* ===== スマホ版：操作ボタン・名前の袋文字・番号 ===== */
+
+
+/* ===== スマホ版：操作ボタン ===== */
 @media (max-width:950px), (max-aspect-ratio:1/1) {
   #hero .mobile-view-controls {
     position: absolute;
@@ -6013,46 +5927,7 @@ function all(){
     font-size: 10px;
     padding: 6px 9px;
   }
-  #hero .art-number strong,
-#hero .art-main .art-ghost {
-    font-family: Arial,Helvetica,sans-serif;
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: -.025em;
-    color: #fff!important;
-    -webkit-text-fill-color: #fff!important;
-    -webkit-text-stroke: 0!important;
-    text-shadow: none!important;
-    filter: url(#spk-unified-outline);
-  }
-  /* モバイルの名前はPC版寄りに、普通に綺麗に出す */
-  #hero .mobile-poster-first,
-#hero .mobile-poster-last {
-    font-family: Arial,Helvetica,sans-serif;
-    font-style: italic;
-    color: #fff;
-    filter: none !important;
-    text-shadow: 0 6px 14px rgba(0,0,0,.20);
-  }
-  #hero .mobile-poster-first {
-    font-weight: 1000;
-    letter-spacing: -.075em;
-    -webkit-text-stroke: 0;
-    -webkit-text-fill-color: #fff;
-  }
-  #hero .mobile-poster-last {
-    font-family: Arial,Helvetica,sans-serif;
-    font-weight: 900;
-    font-style: italic;
-    font-size: clamp(15px,4vw,36px);
-    letter-spacing: .025em;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    -webkit-text-stroke: .4px #fff !important;
-    filter: none !important;
-    text-shadow: none !important;
-    margin-top: 4px;
-  }
+
 }
 @media (min-width:951px) and (min-aspect-ratio:1001/1000) {
   #hero .mobile-view-controls {
@@ -6062,12 +5937,8 @@ function all(){
 #hero .art-cycle-label {
   pointer-events: auto!important;
 }
-</style>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="spk-unified-outline" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="0.65" result="outer"/><feMorphology in="SourceAlpha" operator="erode" radius="0.65" result="inner"/><feComposite in="outer" in2="inner" operator="out" result="outline"/><feFlood flood-color="white" result="ink"/><feComposite in="ink" in2="outline" operator="in"/></filter></defs></svg>
-<script>
-(()=>{const hero=document.getElementById('hero');const mq=matchMedia('(max-width:950px), (max-aspect-ratio:1/1)');function place(){const art=hero.querySelector('.art-main'),label=art?._cycleLabel,controls=hero.querySelector('.mobile-view-controls');if(!label||!controls)return;const target=mq.matches?controls:art;if(label.parentElement!==target)target.append(label);}new MutationObserver(place).observe(hero,{childList:true,subtree:true});mq.addEventListener('change',place);place();})();
-</script>
-<style id="sparks-independent-art-scale">
+
+
 /* ===== 立ち絵の個別拡大縮小 ===== */
 /* SPARKS / independent standing art scale */
 #hero .art-main > img {
@@ -6080,8 +5951,8 @@ function all(){
     scale: min(var(--art-scale, 1), 1.05) !important;
   }
 }
-</style>
-<style id="sparks-chromatic-slide">
+
+
 /* ===== 登場アニメーション：CHROMATIC SLIDE ===== */
 /* SPARKS / CHROMATIC SLIDE — character entrance */
 @keyframes spkChromaBand {
@@ -6173,9 +6044,8 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
     animation: none!important;
   }
 }
-</style>
 
-<style>
+
 /* ===== 詳細プロフィールのデザイン ===== */
 /* SPARKS / EDITORIAL DOSSIER — detail drawer only */
 #modal.dossier {
@@ -6408,107 +6278,160 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
     font-size: 14px;
   }
 }
-</style>
-<style>
-/* ===== スマホ版：足元の背景文字の透明度 ===== */
-/* SPARKS / 背景の巨大な英字名の透明度 */
-@media (max-width:950px), (max-aspect-ratio:1/1) {
-  #hero .art-main .art-ghost {
-    opacity: 0.20 !important;
-  }
-}
-</style>
-<style>
-/* ===== スマホ版：探索者名の袋文字調整 ===== */
-@media (max-width:950px), (max-aspect-ratio:1/1) {
 
-  #hero .mobile-poster-last {
-    font-family: Arial, Helvetica, sans-serif !important;
+/* ===== スマホ版：英字フォント・袋文字（調整はここだけ） ===== */
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+  #hero .mobile-poster-first {
+    font-family: 'Roboto', Arial, sans-serif !important;
     font-weight: 900 !important;
     font-style: italic !important;
-    letter-spacing: .025em !important;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    -webkit-text-stroke: .4px #fff !important;
-    filter: none !important;
-    text-shadow: none !important;
-  }
-
-}
-</style><!-- ===== スマホ版：袋文字の輪郭統一 ===== -->
-
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="0" height="0"
-     aria-hidden="true"
-     style="position:absolute;pointer-events:none">
-  <defs>
-    <filter id="spk-clean-outline"
-            x="-20%" y="-20%"
-            width="140%" height="140%"
-            color-interpolation-filters="sRGB">
-
-      <feMorphology in="SourceAlpha"
-                    operator="dilate"
-                    radius="0.5"
-                    result="outer"/>
-
-      <feMorphology in="SourceAlpha"
-                    operator="erode"
-                    radius="0.5"
-                    result="inner"/>
-
-      <feComposite in="outer"
-                   in2="inner"
-                   operator="out"
-                   result="outline"/>
-
-      <feFlood flood-color="white" result="ink"/>
-
-      <feComposite in="ink"
-                   in2="outline"
-                   operator="in"/>
-
-    </filter>
-  </defs>
-</svg>
-
-<style>
-/* ===== スマホ版：綺麗な袋文字に統一 ===== */
-
-@media (max-width:950px), (max-aspect-ratio:1/1) {
-
-  /* 各ページのタイトル・探索者の英字名 */
-  .hero h1 span,
-  .hero h2,
-  #hero .mobile-poster-last,
-  #hero .art-number strong,
-  #hero .art-main .art-ghost,
-  .hero .ghost,
-  .portrait .num {
-    font-family: Arial, Helvetica, sans-serif !important;
-    font-weight: 900 !important;
-    font-style: italic !important;
-    letter-spacing: .025em !important;
-
+    font-synthesis: none;
+    letter-spacing: -.025em !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
     -webkit-text-stroke: 0 !important;
+    filter: none !important;
+    transform: none !important;
+    text-shadow: 0 6px 14px #0003;
+  }
+  #hero .mobile-poster-last,
+  #hero .art-number strong,
+  #hero .art-main .art-ghost {
+    font-family: 'Roboto', Arial, sans-serif !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    font-synthesis: none;
+    letter-spacing: .055em !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-text-stroke: .6px #fff !important;
+    filter: none !important;
     text-shadow: none !important;
-
-    filter: url(#spk-clean-outline) !important;
   }
-
-  /* 各ページの背景にある巨大な番号 */
-  .hero .ghost {
-    opacity: .15 !important;
+  /* 苗字の輪郭線の太さ */
+  #hero .mobile-poster-last {
+    font-size: clamp(15px,4vw,36px);
+    -webkit-text-stroke-width: .4px !important;
+    margin-top: 4px;
   }
-
-  /* 探索者の足元にある巨大な英字 */
+  /* 上部の探索者番号 */
+  #hero .art-number strong {
+    opacity: .4;
+    -webkit-text-stroke-width: 1px !important;
+  }
+  /* 足元の背景文字の透明度 */
   #hero .art-main .art-ghost {
     opacity: .10 !important;
+    -webkit-text-stroke-width: 1px !important;
   }
-
 }
+
 </style>
+</head>
+<body>
+<header><div class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></div><aside class="header-attention" aria-label="ネタバレに関する注意事項"><div class="attention-head"><span class="attention-symbol" aria-hidden="true">✦</span> ATTENTION <span class="attention-sub">/ SPOILER WARNING</span></div><div class="attention-ja">本サイトはシナリオのネタバレを含みます。<br>詳細は自己責任でご閲覧ください。<span class="attention-note">閲覧前にご確認ください / VIEW AT YOUR OWN RISK</span></div></aside><nav><button id="aboutNav">サイト案内<small>ABOUT</small></button><button id="profileNav">自己紹介<small>PROFILE</small></button><button class="active" id="selectNav" aria-current="page">探索者<small>INVESTIGATORS</small></button><button id="displayNav">ディスプレイ<small>DISPLAY</small></button><button id="sessionsNav">通過記録<small>SCENARIO LOG</small></button></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-extra" aria-hidden="true"><div class="right-wedge"></div><div class="corner-accent"></div><div class="number-stripe"></div></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="profile-sparkle" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M200 0 Q200 300 400 300 Q200 300 200 600 Q200 300 0 300 Q200 300 200 0Z"/></svg></div><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE</span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all"><span class="all-ja">✦ 探索者一覧 <span aria-hidden="true">↗</span></span><small>VIEW ALL CHARACTERS</small></button><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div></aside><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><div class="site-bottom-dock" id="siteBottomDock"><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● SYSTEM READY</span></footer></div><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
+for(const type of ['contextmenu','dragstart']) document.addEventListener(type,e=>{if(e.target instanceof Element && e.target.closest('img')) e.preventDefault();},true);
+</script>
+<script src="characters.js"></script>
+<script>
+/* ==================== ここから下は動作処理 ==================== */
+const $=id=>document.getElementById(id);let current=0,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastWheel=0;const pad=n=>String(n).padStart(3,'0');const modal=$('modal');function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function picture(path,alt,fallback){const img=el('img');img.alt=alt;if(!path)return fallback();img.onerror=()=>{if(img.parentNode)img.replaceWith(fallback())};img.src=path;return img}function placeholder(c,big=false){const p=el('div',undefined,big?'placeholder':'fallback');if(big){p.append(el('strong',c.first.slice(0,1)),el('div','STANDING ART / IMAGE SLOT'))}else p.textContent=c.first.slice(0,2);return p}function render(index){if(!characters.length)return;current=(index+characters.length)%characters.length;const c=characters[current];document.documentElement.style.setProperty('--accent',c.color||'#ff2938');$('fileNo').textContent=pad(current+1)+' / '+pad(characters.length);$('mark').textContent=pad(current+1);$('name').replaceChildren(el('span',c.first,'poster-first'),el('span',c.last));$('jp').textContent=c.name;$('ghost').textContent=c.first;$('role').textContent=c.profile?.['職業']||'EXPLORER';$('world').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('ho').textContent=c.profile?.['HO']||c.ho||'未設定';$('hoScenario').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('hoScenario').classList.toggle('long-title',$('hoScenario').textContent.length>20);$('quote').textContent=c.quote;$('desc').textContent=c.description;$('desc').scrollTop=0;const artHead=el('div',undefined,'art-meta'), artNum=el('div',undefined,'art-number'), artMain=el('div',undefined,'art-main'), artFoot=el('div',undefined,'art-meta art-foot');artNum.append(el('span','INVESTIGATOR / FILE'),el('strong',pad(current+1)));artHead.append(artNum,el('div',`SPARKS / VISUAL ARCHIVE\nRECORD ${pad(current+1)} / ${pad(characters.length)}\nINVESTIGATOR DATABASE`,'art-log'));artMain.append(el('div',c.first,'art-ghost'),el('div','✦','art-star'),el('div','✦','art-star-large'),picture(c.image,c.name,()=>placeholder(c,true)));artFoot.append(el('span',`CHROMA / ${(c.color||'#ff2938').toUpperCase()}\nORIGINAL CHARACTER`),el('span','EVERY LIFE, A DIFFERENT LIGHT.\nVISUAL RECORD / ACTIVE'));$('hero').replaceChildren(artHead,artMain,artFoot,el('div','SPK / CHROMATIC VISUAL RECORD','signal-ornament signal-art'),el('div','///','signal-ornament signal-slash'));const artScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));artMain.style.setProperty('--art-scale',String(Number.isFinite(artScale)?Math.max(.7,Math.min(1.4,artScale)):1));buildExpressions(c);buildMobilePoster(c,$('hero'));for(const id of ['hero','info']){const n=$(id);n.classList.remove('enter');void n.offsetWidth;if(motion)n.classList.add('enter')}Array.from($('thumbs').children).forEach((b,i)=>{b.classList.toggle('selected',i===current);b.setAttribute('aria-current',i===current?'true':'false')});const b=$('thumbs').children[current];if(b){const t=$('thumbs');const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches)t.scrollLeft+=br.left-tr.left-(t.clientWidth-br.width)/2;else t.scrollTop+=br.top-tr.top-(t.clientHeight-br.height)/2;}}let mobileArtOnly=false;
+function buildMobilePoster(c,hero){
+ const identity=el('div',undefined,'mobile-poster-card mobile-poster-identity');
+ identity.setAttribute('aria-hidden','true');
+ identity.append(el('div','CHARACTER FILE '+pad(current+1)+' / '+pad(characters.length)+' ◆','mobile-poster-kicker'),el('div',c.first,'mobile-poster-first'),el('div',c.last,'mobile-poster-last'),el('div',c.name,'mobile-poster-jp'),el('span',$('role').textContent,'mobile-poster-role'));
+ const summary=el('div',undefined,'mobile-poster-card mobile-poster-summary');
+ const scenario=el('div',undefined,'mobile-poster-scenario');scenario.append(el('small','✳ SCENARIO / WORLD RECORD'),el('strong',$('hoScenario').textContent),el('div','HANDOUT  '+$('ho').textContent,'mobile-poster-ho'));
+ const content=el('div');content.setAttribute('aria-hidden','true');content.append(scenario,el('p','WORDS / 01','mobile-poster-kicker'),el('p',c.quote||'','mobile-poster-quote'),el('p',c.description||'','mobile-poster-desc'));
+ const btn=el('button',undefined,'mobile-poster-button');btn.type='button';btn.append(el('small','MEET THE CHARACTER'),document.createTextNode('VIEW PROFILE'),el('span','↗'));btn.setAttribute('aria-label',c.name+' のプロフィールを開く');btn.onclick=()=>$('profile').click();summary.append(content,btn);
+ const stripe=el('div',undefined,'mobile-poster-stripe'),star=el('div','✦','mobile-poster-star');stripe.setAttribute('aria-hidden','true');star.setAttribute('aria-hidden','true');const toggle=el('button',undefined,'mobile-art-toggle');toggle.type='button';
+ const syncView=()=>{hero.classList.toggle('mobile-art-view',mobileArtOnly);toggle.replaceChildren(document.createTextNode(mobileArtOnly?'ART VIEW':'FILE VIEW'),el('b',mobileArtOnly?'✦':'◇'));toggle.setAttribute('aria-pressed',String(mobileArtOnly));toggle.setAttribute('aria-label',mobileArtOnly?'ポスターの情報を表示する':'立ち絵鑑賞モードに切り替える');summary.inert=mobileArtOnly;};
+ toggle.onclick=()=>{mobileArtOnly=!mobileArtOnly;syncView();};const controls=el('div',undefined,'mobile-view-controls');controls.append(toggle);hero.append(stripe,star,identity,summary,controls);syncView();
+}
+function buildExpressions(c){const strip=$('quickStrip');strip.replaceChildren();const items=(c.expressions||[]).filter(x=>x&&x.image);$('quickExpressions').hidden=!items.length;items.forEach(item=>{const b=el('button');b.type='button';b.title=(item.name||'表情差分')+' / 拡大表示';b.setAttribute('aria-label',b.title);b.setAttribute('aria-haspopup','dialog');b.append(picture(item.thumbnail||item.image,item.name||'表情差分',()=>placeholder(c)),el('span',item.name||'表情差分'));b.onclick=()=>openExpression(c,item,b);strip.append(b)})}
+function openExpression(c,item,trigger){const popup=$('expressionPopup');$('expressionTitle').textContent=item.name||'表情差分';$('expressionImage').replaceChildren(picture(item.image,item.name||'表情差分',()=>el('div','画像を読み込めません：'+item.image,'expression-error')));popup.showModal();trigger.classList.add('chosen');popup.addEventListener('close',()=>{trigger.classList.remove('chosen');$('expressionImage').replaceChildren();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true})}
+$('expressionPopup').addEventListener('click',()=>$('expressionPopup').close());
+
+function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb');b.type='button';b.setAttribute('aria-label',c.name);const defaultThumb={KAI:1.75,TSUBASA:1.50,ARUTO:1.85}[String(c.first).toUpperCase()];if(defaultThumb){b.style.setProperty('--thumb-zoom',String(defaultThumb));b.style.setProperty('--thumb-base-zoom',String(defaultThumb))}if(Number.isFinite(c.thumbZoom)&&c.thumbZoom>0){b.style.setProperty('--thumb-zoom',String(c.thumbZoom));b.style.setProperty('--thumb-base-zoom',String(c.thumbZoom))}if(Number.isFinite(c.thumbBaseZoom)&&c.thumbBaseZoom>0)b.style.setProperty('--thumb-base-zoom',String(c.thumbBaseZoom));if(typeof c.thumbPosition==='string'&&/^\d+(?:\.\d+)?%$/.test(c.thumbPosition))b.style.setProperty('--thumb-position',c.thumbPosition);if(Number.isFinite(c.thumbTop)&&c.thumbTop>=0)b.style.setProperty('--thumb-top',Math.min(c.thumbTop,18)+'px');const kai=String(c.first).toUpperCase()==='KAI';for(const [key,prop,fallback] of [['thumbX','--thumb-x',kai?12:0],['thumbY','--thumb-y',kai?-20:0]]){const v=Number.isFinite(c[key])?c[key]:fallback;b.style.setProperty(prop,Math.max(-60,Math.min(60,v))+'%')}const surface=el('div',undefined,'thumb-surface'),pop=el('div',undefined,'thumb-pop');surface.append(picture(c.thumbnail||c.image,c.name,()=>placeholder(c)));const front=picture(c.thumbnail||c.image,'',()=>el('span'));pop.append(front);pop.setAttribute('aria-hidden','true');const ns='http://www.w3.org/2000/svg',frame=document.createElementNS(ns,'svg');frame.setAttribute('class','thumb-frame-svg');frame.setAttribute('viewBox','0 0 100 100');frame.setAttribute('preserveAspectRatio','none');frame.setAttribute('aria-hidden','true');for(const [d,cl] of [['M0 0 H86 Q90 11 100 17 V100 H14 Q10 89 0 83 Z','outline'],['M1 1 V82','accent-line']]){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cl);p.setAttribute('fill','none');p.setAttribute('stroke',cl==='outline'?'currentColor':'var(--accent)');p.setAttribute('stroke-width',cl==='outline'?'2':'4');p.setAttribute('vector-effect','non-scaling-stroke');frame.append(p)}const sparkle=el('span','✦','thumb-sparkle');sparkle.setAttribute('aria-hidden','true');surface.prepend(sparkle);b.append(surface,frame,pop,el('div',undefined,'thumb-shade'),el('strong',c.name));b.onclick=()=>render(i);$('thumbs').append(b)});const key=new URLSearchParams(location.search).get("chara");const target=key?characters.findIndex(c=>[c.slug,c.first,c.name].some(v=>typeof v==="string"&&v.toLowerCase()===key.toLowerCase())):-1;render(target>=0?target:0);if(key&&target<0){const notice=el("div","指定された探索者はまだ登録されていません。","navigation-notice");document.body.append(notice);setTimeout(()=>notice.remove(),6500)}}function showModal(dossier=false,roster=false){modal.classList.toggle('roster',roster);modal.classList.toggle('dossier',dossier);if(!modal.open)modal.showModal();modal.scrollTop=0}function profile(){
+ const c=characters[current],body=$('modalbody');
+ body.replaceChildren(el('div','/// CHARACTER INTELLIGENCE  /  '+pad(current+1),'dossier-kicker'));
+ const head=el('div',undefined,'detailhead');
+ head.append(el('div',c.first+' '+c.last,'detailname'),el('h2',c.name),el('p',(c.profile?.['シナリオ']||'ORIGINAL')+' / '+(c.profile?.['HO']||c.ho||'HO 未設定')));
+ body.append(head);
+ const tabs=el('div',undefined,'detailtabs'), panel=el('section',undefined,'detailpanel');
+ body.append(tabs,panel);
+ const empty=()=>panel.append(el('p','まだ情報が登録されていません。','empty'));
+ const fields=(data)=>{const entries=Object.entries(data||{}).filter(([k,v])=>v!==null&&v!==undefined&&v!=='');if(!entries.length){empty();return}const dl=el('dl');entries.forEach(([k,v])=>dl.append(el('dt',k),el('dd',v)));panel.append(dl)};
+ const arts=(items,includeBase=false,showThumbs=false)=>{
+  const list=(items||[]).filter(x=>x&&x.image).slice();
+  if(includeBase&&!list.some(x=>x.image===c.image))list.unshift({name:'通常立ち絵',image:c.image});
+  if(!list.length){empty();return}
+  const frame=el('div',undefined,'costume-frame'), rail=el('aside',undefined,'costume-rail'), controls=el('div',undefined,'costume-controls'), viewer=el('div',undefined,'costume-viewer'), art=el('div',undefined,'costume-art'), caption=el('div',undefined,'costume-caption'), number=el('span',undefined,'costume-counter');
+  rail.append(el('div','✳ COSTUME SELECT','costume-kicker'),el('div','衣装を選択','costume-sub'),controls);
+  viewer.append(el('div','WARDROBE / VISUAL ARCHIVE','costume-view-label'),number,art,caption);frame.append(rail,viewer);panel.append(frame);
+  function choose(item,i){art.replaceChildren(picture(item.image,item.name||'ART',()=>placeholder(c,true)));caption.textContent=item.name||'ART';number.textContent=pad(i+1)+' / '+pad(list.length);[...controls.children].forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});}
+  list.forEach((item,i)=>{const b=el('button',undefined,'costume-choice');b.type='button';const thumb=el('div',undefined,'costume-thumb');const img=picture(item.thumbnail||item.image,item.name||'ART',()=>placeholder(c));if(img.tagName==='IMG'){if(item.thumbnail)img.classList.add('custom-crop');if(item.thumbnailPosition)img.style.objectPosition=item.thumbnailPosition;}thumb.append(img,el('span',String(i+1).padStart(2,'0'),'costume-num'));b.append(thumb,el('span',item.name||'ART','costume-name'));b.onclick=()=>choose(item,i);controls.append(b)});choose(list[0],0);
+ };
+ const sections=[
+ ['PROFILE','基本情報',()=>{panel.append(el('p',c.description));fields(c.profile)}],
+ ['PERSONALITY','性格分析',()=>fields(c.personality)],
+ ['STATUS','能力値',()=>{const data=Object.entries(c.status||{});if(!data.some(([k,v])=>typeof v==='number')){empty();return}const max=c.statusMax||100;panel.append(el('p','SCALE / '+max,'micro'));for(const [k,v] of data){const row=el('div',undefined,'statrow'),track=el('div',undefined,'stattrack'),fill=el('div');fill.style.width=(typeof v==='number'?Math.max(0,Math.min(100,v/max*100)):0)+'%';track.append(fill);row.append(el('strong',k),track,el('span',v==null?'—':v));panel.append(row)}}],
+ ['COSTUME','衣装',()=>arts(c.costumes,true)],
+ ['RELATIONSHIP','関係性',()=>{if(!c.relationships?.length){empty();return}for(const r of c.relationships){const card=el('article',undefined,'relationcard');if(r.image)card.append(picture(r.image,r.name,()=>placeholder(c)));const text=el('div');text.append(el('div',r.role||'RELATIONSHIP','label'),el('h3',r.name),el('p',r.description||''));card.append(text);panel.append(card)}}],
+ ['GALLERY','ギャラリー',()=>{const items=c.gallery||[];if(!items.length){empty();return}const grid=el('div',undefined,'gallery-grid'),expanded=el('div',undefined,'gallery-expanded');expanded.hidden=true;items.forEach(item=>{const b=el('button');b.append(picture(item.thumbnail||item.image,item.name||'ART',()=>placeholder(c)),el('span',(item.name||'ART')+' ↗'));b.onclick=()=>{const close=el('button','✕ 拡大表示を閉じる');close.onclick=()=>{expanded.hidden=true;expanded.replaceChildren()};expanded.replaceChildren(close,picture(item.image,item.name||'ART',()=>placeholder(c)));expanded.hidden=false;expanded.scrollIntoView({block:'nearest',behavior:motion?'smooth':'auto'})};grid.append(b)});panel.append(expanded,grid)}],
+ ['WORLD','世界観',()=>{panel.append(el('h3',c.profile?.['シナリオ']||'ORIGINAL'));if(c.world)panel.append(el('p',c.world));else empty()}],
+ ['SECRET FILE','ネタバレ',()=>{panel.append(el('h3','閲覧注意 / SPOILER WARNING'),el('p','シナリオの核心・秘匿情報を含む可能性があります。'));if(!c.secret){empty();return}const reveal=el('button','内容を確認して開く ↗','secretbutton');reveal.onclick=()=>{panel.replaceChildren(el('div','SECRET FILE / UNLOCKED','label'),el('p',c.secret,'secrettext'));const hide=el('button','閉じる','secretbutton');hide.onclick=()=>select(sections.length-1);panel.append(hide)};panel.append(reveal)}]
+ ];
+ function select(i){[...tabs.children].forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});panel.replaceChildren(el('div',sections[i][0]+' / '+sections[i][1],'label'));sections[i][2]()}
+ sections.forEach(([en,jp],i)=>{const b=el('button');b.append(el('strong',en),el('small',jp));b.onclick=()=>select(i);tabs.append(b)});select(0);showModal(true);
+}
+function all(){
+ const body=$('modalbody'),g=el('div',undefined,'castgrid'),head=el('div',undefined,'roster-head'),tools=el('div',undefined,'roster-tools');
+ head.append(el('div','✳ INVESTIGATOR DATABASE / SPARKS','label'),el('h2','ALL CAST'),el('div','キャラクター一覧 / SELECT YOUR INVESTIGATOR','roster-sub'));
+ const filter=el('select'),count=el('div',undefined,'roster-count');filter.setAttribute('aria-label','シナリオで絞り込む');filter.append(new Option('すべてのシナリオ',''));[...new Set(characters.map(c=>c.profile?.['シナリオ']).filter(Boolean))].forEach(w=>filter.append(new Option(w,w)));
+ tools.append(filter,count);body.replaceChildren(head,tools,g);
+ characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');art.append(picture(c.image||c.thumbnail,c.name,()=>placeholder(c)),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
+ function apply(){let n=0;[...g.children].forEach((b,i)=>{b.hidden=!!filter.value&&characters[i].profile?.['シナリオ']!==filter.value;if(!b.hidden)n++});count.textContent=pad(n)+' / '+pad(characters.length)+' INVESTIGATORS'}filter.onchange=apply;apply();showModal(false,true)
+}$('prev').onclick=()=>render(current-1);$('next').onclick=()=>render(current+1);$('profile').onclick=profile;$('all').onclick=all;$('selectNav').onclick=()=>{if(modal.open)modal.close()};$('aboutNav').onclick=()=>{$('modalbody').innerHTML='<article class="about-editorial"><p class="ab-kicker">00 / SITE INFORMATION — SPARKS ARCHIVE</p><h2 class="ab-title"><strong>ABOUT</strong><span>サイト案内</span><i aria-hidden="true"></i></h2><p class="ab-lead">むらたんのきらめきたち ✦</p><p>TRPGの探索者・イラスト・セッション記録をまとめた個人アーカイブです。</p><div class="ab-links"><a href="profile.html"><b>01 / PROFILE</b><small>自己紹介・プレイスタイル</small></a><a href="index.html"><b>02 / INVESTIGATORS</b><small>探索者紹介・探索者一覧</small></a><a href="display.html"><b>03 / DISPLAY</b><small>探索者ディスプレイ・作品展示</small></a><a href="sessions.html"><b>04 / SCENARIO LOG</b><small>通過記録・セッション予定</small></a></div><section class="ab-section"><h3>HOW TO VIEW</h3><p>探索者は矢印キー・ホイール・サムネイルで切り替えられます。VIEW PROFILEから詳細をご覧いただけます。</p></section><section class="ab-section"><h3>SPOILER WARNING / ネタバレ注意</h3><p>掲載内容にはシナリオのネタバレが含まれる場合があります。詳細の閲覧はご自身の責任でお願いいたします。</p></section><section class="ab-section"><h3>ARTWORK / RIGHTS RESERVED</h3><p>掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。</p></section><div class="ab-end">SPARKS / EVERY LIFE, A DIFFERENT LIGHT.</div></article>';showModal()};$('close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(modal.open||$('expressionPopup').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();render(current+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))}});$('stage').addEventListener('wheel',e=>{if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches||e.target.closest('.desc,.thumbs,.quick-expressions')||e.ctrlKey||modal.open||$('expressionPopup').open)return;if(Math.abs(e.deltaY)<5&&Math.abs(e.deltaX)<5)return;e.preventDefault();if(Date.now()-lastWheel<420)return;lastWheel=Date.now();render(current+((Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});function setMotion(){document.body.classList.toggle('no-motion',!motion);$('motionBtn').setAttribute('aria-pressed',String(motion));$('motionBtn').querySelector('span').textContent=motion?'ON':'OFF'}$('motionBtn').onclick=()=>{motion=!motion;setMotion()};$("displayNav").onclick=()=>location.href="display.html";$("sessionsNav").onclick=()=>location.href="sessions.html";$("profileNav").onclick=()=>location.href="profile.html";setMotion();build();if(new URLSearchParams(location.search).get("about")==="1")$("aboutNav").click();
+</script>
+<script>
+/* ===== 動作処理：背景斜線の角度を画面に合わせる ===== */
+(()=>{const stage=document.getElementById('stage');if(!stage)return;const sync=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(h>0)stage.style.setProperty('--band-skew',(-Math.atan(.23*w/h)*180/Math.PI)+'deg');};sync();if(typeof ResizeObserver!=='undefined')new ResizeObserver(sync).observe(stage);else window.addEventListener('resize',sync);})();
+</script>
+<script>
+(()=>{const dock=document.getElementById('siteBottomDock'),header=document.querySelector('header');const sync=()=>{document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px');document.documentElement.style.setProperty('--header-height',header.offsetHeight+'px');};sync();window.addEventListener('resize',sync);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(sync);observer.observe(dock);observer.observe(header);}})();
+</script>
+
+<script>
+/* ===== 動作処理：立ち絵・衣装差分の切り替え ===== */
+(()=>{
+ const hero=document.getElementById('hero'); if(!hero)return;
+ function setup(){
+  const art=hero.querySelector('.art-main');if(!art||art.dataset.cycleReady)return;
+  art.dataset.cycleReady='1';
+  const c=typeof characters!=='undefined'&&typeof current!=='undefined'?characters[current]:null;if(!c)return;
+  const baseScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));
+  const items=[{name:'通常',image:c.image,artScale:baseScale},...(Array.isArray(c.costumes)?c.costumes:[])];
+  const seen=new Set();const options=items.filter(x=>x&&typeof x.image==='string'&&x.image.trim()&&!seen.has(x.image)&&seen.add(x.image));
+  if(options.length<2)return;
+  let i=0,busy=false;const label=document.createElement('button');label.type='button';label.className='art-cycle-label';label.setAttribute('aria-label','次の立ち絵へ');art.dataset.artCycle='1';art.append(label);art._cycleLabel=label;
+  function sync(){const scale=Number(options[i].artScale ?? baseScale);art.style.setProperty('--art-scale',String(Number.isFinite(scale)?Math.max(.2,Math.min(2,scale)):1));label.textContent='✦ ART / '+String(i+1).padStart(2,'0')+' / '+String(options.length).padStart(2,'0')+' ↻';label.title=options[i].name||'立ち絵';const img=art.querySelector(':scope > img');if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','次の立ち絵へ：'+(options[i].name||c.name));}}
+  function next(){if(busy)return;busy=true;let tries=0;function load(){if(++tries>=options.length){busy=false;return;}const j=(i+tries)%options.length,pre=new Image();pre.onload=()=>{if(!art.isConnected)return;const old=art.querySelector(':scope > img, :scope > .placeholder');if(old){if(old.tagName==='IMG'){old.src=pre.src;old.alt=c.name+' / '+(options[j].name||'立ち絵');}else{pre.alt=c.name;old.replaceWith(pre);}i=j;sync();}busy=false;};pre.onerror=load;pre.src=options[j].image;}load();}
+  label.addEventListener('click',e=>{e.stopPropagation();next();});
+  art.addEventListener('click',e=>{if(e.target.matches(':scope > img')||e.target.parentElement===art&&e.target.tagName==='IMG'){e.stopPropagation();next();}});
+  art.addEventListener('keydown',e=>{if(e.target.tagName==='IMG'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();next();}});sync();
+ }
+ setup();new MutationObserver(setup).observe(hero,{childList:true});
+})();
+</script>
+
+
+<script>
+(()=>{const hero=document.getElementById('hero');const mq=matchMedia('(max-width:950px), (max-aspect-ratio:1/1)');function place(){const art=hero.querySelector('.art-main'),label=art?._cycleLabel,controls=hero.querySelector('.mobile-view-controls');if(!label||!controls)return;const target=mq.matches?controls:art;if(label.parentElement!==target)target.append(label);}new MutationObserver(place).observe(hero,{childList:true,subtree:true});mq.addEventListener('change',place);place();})();
+</script>
+
+
+
+
 </body>
 </html>
