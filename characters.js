@@ -79,7 +79,10 @@ thumbY:-20,
   {name:'通常たばこ',image:'kai_defo_t.png'},
 {name:'笑顔',image:'images/kai_niko.png'},
 ],
-costumes:[],relationships:[],gallery:[],secret:'',world:'',
+costumes:[
+  {name:'01',image:'kai_02.png'},
+],
+relationships:[],gallery:[],secret:'',world:'',
   },
   {
     first:'ERNEST',last:'ARCLIGHT',name:'アーネスト・アークライト',
