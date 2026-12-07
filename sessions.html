@@ -1,0 +1,241 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCENARIO LOG | SPARKS</title><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box} :root{--accent:#ff3800;--ink:#141519;--paper:#f0eee6;--muted:#a9aab1}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.5 Arial,Meiryo,sans-serif}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 3.5%;background:#111217;border-bottom:1px solid #ffffff25;position:sticky;top:0;z-index:20}.logo{font-size:30px;font-style:italic;font-weight:1000;letter-spacing:-1.5px;line-height:1}.logo b{color:var(--accent)}.logo small{display:block;font:700 9px/2 Arial,sans-serif;letter-spacing:1px}.attention{border-left:2px solid var(--accent);padding-left:12px;margin-right:auto;font-size:10px;color:#ddd}.attention strong{font:900 14px Arial,sans-serif;letter-spacing:1px;color:var(--accent)}.attention span{font:9px monospace;color:#aaa}nav{display:flex;gap:8px;align-self:stretch}nav a{padding:8px 14px;text-align:center;font-weight:bold;font-size:12px}nav small{display:block;font:9px monospace;letter-spacing:1px;color:#aaa}nav .active{background:var(--accent);color:#111;transform:skew(-9deg)}nav .active small{color:#222}main{padding:0 3.5% 75px;max-width:1800px;margin:auto}.micro{font:10px/1.5 monospace;letter-spacing:1.6px;color:var(--muted)}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:285px;margin:0 -3.75%;padding:22px 3.75% 30px;background:repeating-linear-gradient(90deg,transparent 0 69px,#ffffff0c 69px 70px),repeating-linear-gradient(0deg,transparent 0 69px,#ffffff0c 69px 70px)}.hero:before{content:'';position:absolute;inset:0;background:var(--accent);clip-path:polygon(65% 0,100% 0,100% 100%,55% 100%);z-index:-2}.hero:after{content:'✦';position:absolute;right:-25px;top:-160px;font-size:520px;line-height:1;color:#ffffff17;z-index:-1}.hero .ghost{position:absolute;right:24%;top:0;font:italic 1000 clamp(100px,20vw,280px)/1 Arial;color:transparent;-webkit-text-stroke:1px #ffffff25;z-index:-1}.hero h1{font:italic 1000 clamp(44px,7.8vw,112px)/.9 Arial,sans-serif;letter-spacing:-.075em;margin:28px 0 8px}.hero h1 span{display:block;font-size:.47em;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px #fff}.hero h2{font:400 clamp(16px,2.2vw,29px)/1.4 'Dela Gothic One',sans-serif;margin:12px 0}.hero p{margin:8px 0;font-size:12px}.hero .stats{position:absolute;right:4%;bottom:30px;display:flex;gap:24px;color:#fff}.metric{border-left:1px solid #ffffff60;padding-left:12px}.metric strong{display:block;font:italic 900 clamp(30px,5vw,72px)/1 Arial;letter-spacing:-.05em}.metric small{font:10px monospace;letter-spacing:1px}.bar{height:7px;width:32%;background:var(--accent);transform:skew(-22deg);margin-top:18px}.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:24px 0 14px}.toolbar label{display:grid;gap:4px;min-width:100px}.toolbar input,.toolbar select{min-height:39px;border:1px solid #ffffff30;background:#22242b;padding:8px 11px;border-radius:0;min-width:0}.search{flex:1 1 210px}.views{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}.views button,.reset{border:1px solid #ffffff35;background:#202127;padding:10px 12px;font:700 11px monospace}.views button.active{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:inset 0 -3px var(--accent)}.summary{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff30;padding:10px 0;gap:10px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.card{position:relative;isolation:isolate;overflow:hidden;background:#24262d;border-left:3px solid var(--accent);padding:16px 18px 14px;min-width:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}.card:before{content:'✦';position:absolute;right:-8px;top:-65px;font-size:210px;color:#ffffff06;z-index:-1}.card-head{display:flex;justify-content:space-between;gap:10px}.card h3{font:400 clamp(15px,1.7vw,23px)/1.5 'Dela Gothic One',Arial,sans-serif;margin:12px 0;overflow-wrap:anywhere}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:700 11px Arial,sans-serif;border:1px solid #ffffff25;padding:3px 7px;color:#ddd;background:#ffffff08}.tag.status{color:#ffab96;border-color:#ff6b4a55;background:#ff380022}.tag.new{color:#d6b5ff;background:#a060ff22}.tag.cont{color:#bfc3ce}.tag.format{color:#ffda80;background:#ffca3222}.tag.ho{color:#b1d3ff;background:#4b8eff22}.card-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff20;margin-top:14px;padding-top:9px}.link{font:700 10px monospace;color:#fff;border-bottom:1px solid var(--accent);padding:2px}.disabled{color:#777}.timeline{display:grid;gap:24px}.month{display:flex;align-items:center;gap:14px;margin-bottom:10px}.month strong{font:italic 900 40px/.9 Arial;letter-spacing:-2px}.month span{height:1px;background:#ffffff30;flex:1}.table-wrap{overflow-x:auto;border-top:2px solid var(--accent)}table{border-collapse:collapse;width:100%;min-width:760px;text-align:left}th{font:10px monospace;letter-spacing:1px;color:#aaa;background:#111217}th,td{padding:12px 10px;border-bottom:1px solid #ffffff18}td:first-child{font-weight:bold}tbody tr:nth-child(odd){background:#ffffff04}tbody tr:hover{background:#ffffff0b}.empty{padding:45px;text-align:center;color:#aaa;border:1px dashed #ffffff35}.foot{position:fixed;bottom:0;left:0;right:0;background:#111217;z-index:20;padding:9px 3.5%;border-top:1px solid #ffffff25;display:flex;justify-content:space-between;gap:12px;font:9px monospace;letter-spacing:.6px}.foot b{color:var(--accent)}@media(max-width:850px){header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 4% 0}.logo{font-size:24px}.logo small{font-size:8px}.attention{font-size:9px;margin:0}.attention strong{font-size:12px}.attention span{display:none}nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}nav a{padding:8px}.hero{min-height:340px}.hero:before{clip-path:polygon(80% 0,100% 0,100% 100%,35% 100%)}.hero .stats{position:relative;right:auto;bottom:auto;margin-top:23px;gap:15px}.metric strong{font-size:38px}.hero h1{font-size:clamp(47px,11vw,78px)}.hero .ghost{right:0;top:50px}.toolbar label{flex:1 1 125px}.views{margin:0;flex:1 1 100%}.views button{flex:1;padding:10px 5px}.card h3{font-size:19px}.foot{font-size:8px}}@media(max-width:400px){.logo{font-size:20px}.attention{padding-left:7px;font-size:8px}.hero .stats{gap:9px}.metric{padding-left:7px}.metric strong{font-size:30px}.metric small{font-size:8px}}
+
+/* Readability edition */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}.card{display:flex;flex-direction:column;padding:17px 20px 16px;border-left-width:2px;background:#22242a;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}.card:before{color:#ffffff04;font-size:170px;top:-36px;right:0}.card h3{font:700 clamp(16px,1.45vw,22px)/1.55 Arial,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;letter-spacing:.015em;margin:10px 0 12px;overflow-wrap:anywhere}.card-head .micro{font-size:10px;letter-spacing:1px;color:#a9aab1}.card-foot{margin-top:auto;padding-top:10px;margin-bottom:0;align-items:center;border-top-color:#ffffff18}.card .tags{margin-bottom:14px;gap:5px}.tag{font-size:11px;font-weight:500;padding:3px 7px}.card-foot .micro{color:#d2d4dd;letter-spacing:.6px;font-size:11px}.link{color:#e4e6ed}.disabled{color:#92949e}.card:hover{background:#292b32}.hero h2{font-size:clamp(16px,2vw,24px)}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.cards{grid-template-columns:1fr;gap:10px}.card{padding:14px 16px}.card h3{font-size:17px}}@media(max-width:850px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav .active{transform:none}}
+
+/* CHROMA / scenario archive */
+.hero{cursor:pointer}.hero:before,.bar,.logo b,.attention,.attention strong,nav .active,.card,.foot b,.table-wrap{transition:background-color .35s,color .35s,border-color .35s}.theme-shuffle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 10px;background:#141519;color:#f0eee6;border:1px solid #ffffff40;font:10px/1.4 monospace;letter-spacing:1px}.theme-shuffle b{color:var(--accent);font-size:15px}.theme-shuffle:hover{border-color:var(--accent)}.card[data-chroma],tr[data-chroma]{cursor:pointer}.card[data-chroma]{border-left-color:var(--record-color)}.card[data-chroma]:hover{outline:1px solid var(--record-color);outline-offset:-2px}tr[data-chroma]:hover td:first-child{color:var(--record-color)}@media(prefers-reduced-motion:reduce){.hero:before,.bar,.logo b,.attention,.attention strong,nav .active,.card,.foot b,.table-wrap{transition:none}}
+
+/* SPARKS unified navigation */
+header nav{gap:2px;min-width:0}header nav a{padding-inline:clamp(5px,.8vw,14px);white-space:nowrap}header nav small{letter-spacing:.5px}
+@media(max-width:950px){header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:10px 4% 0}header nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}header nav a{padding:10px 1px;font-size:clamp(9px,1.5vw,12px);text-align:center}header nav small{font-size:clamp(6px,1.05vw,9px);letter-spacing:0}header nav .active{transform:none}}
+
+/* STATUS / independent of theme chroma */
+.tag.status[data-status="通過済み"],#status option[value="通過済み"]{color:#9fc5ff;background:#20344f;border-color:#5279ef80}
+.tag.status[data-status="通過中"],#status option[value="通過中"]{color:#9ce8af;background:#203d2c;border-color:#46c47780}
+.tag.status[data-status="通過予定"],#status option[value="通過予定"]{color:#ffe09a;background:#42371e;border-color:#e9b94c80}
+#status:has(option[value="通過予定"]:checked){color:#ffe09a}
+.tag.status[data-status="未通過"],#status option[value="未通過"]{color:#ffaaa3;background:#492725;border-color:#ee655980}
+#status:has(option[value="通過済み"]:checked){color:#9fc5ff}#status:has(option[value="通過中"]:checked){color:#9ce8af}#status:has(option[value="未通過"]:checked){color:#ffaaa3}
+
+/* TABLE / compact labels, keep each badge intact */
+.table-wrap table{table-layout:auto;min-width:760px}
+.table-wrap .tag{display:inline-block;white-space:nowrap;line-height:1.35;vertical-align:middle}
+.table-wrap th,.table-wrap td:not(:first-child){white-space:nowrap}
+.table-wrap td:first-child{min-width:145px;overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .table-wrap .tag{font-size:10px;padding:2px 5px;letter-spacing:0}
+ .table-wrap th,.table-wrap td{padding:9px 7px}
+ .table-wrap td{font-size:12px}
+ .table-wrap td:first-child{font-size:13px}
+ .table-wrap td:last-child .micro,.table-wrap td:last-child .link{font-size:10px;letter-spacing:.05em}
+}
+@media(max-width:650px){
+ .table-wrap .tag{font-size:10px;padding:2px 4px}
+ .table-wrap th,.table-wrap td{padding:8px 6px}
+ .table-wrap table{min-width:690px}
+ .table-wrap{overscroll-behavior-x:contain}
+}
+/* SPARKS: straight navigation tabs */
+header nav > button, header nav > a {
+  transform: none !important;
+  clip-path: none !important;
+}
+/* =================================
+   SPARKS / NAVIGATION DESIGN
+================================= */
+
+header nav {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0;
+  height: auto;
+}
+
+/* 日本語を大胆なフォントに */
+header nav > a,
+header nav > button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(13px, 1.15vw, 20px);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -.04em;
+  line-height: 1.3;
+
+  padding: 0 clamp(9px, 1.1vw, 22px);
+  white-space: nowrap;
+  text-decoration: none;
+
+  border: 0;
+  border-radius: 0;
+  transform: none !important;
+  clip-path: none !important;
+
+  position: relative;
+  transition: background-color .2s, color .2s;
+}
+
+/* 英字は細く、小さく */
+header nav small {
+  display: block;
+  font-family: "Arial Narrow", monospace;
+  font-size: 9px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  margin-top: 5px;
+}
+
+/* 選択中のページ */
+header nav > .active,
+header nav > [aria-current="page"] {
+  background: var(--accent);
+  color: #111217;
+}
+
+/* 下部にさりげないアクセント */
+header nav > .active::after,
+header nav > [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,.3);
+}
+
+/* ホバー演出 */
+header nav > a:not(.active):hover,
+header nav > button:not(.active):hover {
+  background: rgba(255,255,255,.06);
+  color: var(--accent);
+}
+
+/* PC：色面をヘッダー全体の高さに */
+@media (min-width:1101px)
+       and (min-aspect-ratio:1001/1000) {
+
+  header {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 70px;
+  }
+
+  header nav {
+    min-height: 70px;
+  }
+}
+
+/* タブレット・スマホ */
+@media (max-width:1100px),
+       (max-aspect-ratio:1/1) {
+
+  header nav > a,
+  header nav > button {
+    font-size: clamp(10px, 1.65vw, 15px);
+    padding: 12px 2px;
+    min-width: 0;
+  }
+
+  header nav small {
+    font-size: clamp(6px, 1vw, 9px);
+    letter-spacing: .02em;
+    margin-top: 4px;
+  }
+}</style><script src="characters.js"></script></head><body><header><a href="index.html" class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></a><aside class="attention"><strong>✦ ATTENTION</strong> <span>/ SPOILER WARNING</span><br>本サイトはシナリオのネタバレを含みます。詳細は自己責任でご閲覧ください。</aside><nav><a href="index.html?about=1">サイト案内<small>ABOUT</small></a><a href="profile.html">自己紹介<small>PROFILE</small></a><a href="index.html">探索者<small>INVESTIGATORS</small></a><a href="display.html">ディスプレイ<small>DISPLAY</small></a><a href="sessions.html" class="active" aria-current="page">通過記録<small>SCENARIO LOG</small></a></nav></header><main><section class="hero"><div class="micro">02 / SESSION ARCHIVE — TRPG ACTIVITY RECORD</div><div class="ghost" aria-hidden="true">02</div><h1>SCENARIO<span>LOG / ARCHIVE</span></h1><h2>通過シナリオ記録 ✦</h2><p>全部楽しい！！！！！！<br>ソロ、if通過はこちらでのみ報告</p><div class="bar"></div><button type="button" class="theme-shuffle" id="chromaShuffle"><b aria-hidden="true">✦</b> COLOR SHUFFLE / 色を変える</button><div class="stats"><div class="metric"><strong id="total">00</strong><small>TOTAL FILES</small></div><div class="metric"><strong id="passed">00</strong><small>COMPLETED</small></div><div class="metric"><strong id="years">00</strong><small>ACTIVE YEARS</small></div></div></section><section class="toolbar" aria-label="絞り込み"><label class="search"><span class="micro">SEARCH / シナリオ検索</span><input id="q" type="search" placeholder="シナリオ名・探索者名…"></label><label><span class="micro">YEAR / 年</span><select id="year"></select></label><label><span class="micro">STATUS / 進捗</span><select id="status"></select></label><label><span class="micro">PC TYPE</span><select id="pcType"></select></label><label><span class="micro">FORMAT / 形式</span><select id="format"></select></label><label><span class="micro">HO / ROLE</span><select id="ho"></select></label><label><span class="micro">SYSTEM</span><select id="system"></select></label><label><span class="micro">SORT / 並び順</span><select id="sort"><option value="desc">新しい順</option><option value="asc">古い順</option><option value="name">シナリオ名順</option></select></label><button class="reset" id="reset">RESET ↺</button></section><div class="summary"><span class="micro" id="count" aria-live="polite"></span><div class="views" aria-label="表示切替"><button data-view="cards" class="active">▦ ARCHIVE</button><button data-view="table">≡ TABLE</button><button data-view="timeline">/// TIMELINE</button></div></div><section id="results"></section></main><div class="foot"><span>© SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>NO REUPLOAD / NO AI TRAINING　<b>● SYSTEM READY</b></span></div><script src="scenario-log.js"></script><script>
+/* シナリオ記録：画像の進捗・期間を維持。URLは完全なURLを入力してください。 */
+const embeddedScenarioLog = [
+  {"title": "四季送り", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO3", "start": "2025-02-18", "end": "2025-03-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "初恋性ストックホルム症候群", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-04-29", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Cat bless you!", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-05-09", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "冷蔵庫にいます", "status": "通過", "pcType": "継続", "format": "KPレス", "ho": "PC", "start": "2025-05-20", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "にゃんと奇妙な世界征服！", "status": "通過", "pcType": "継続", "format": "可変", "ho": "KPC", "start": "2025-05-24", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "海も枯れるまで", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO2", "start": "2025-05-26", "end": "2025-05-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "喫茶セラエノ", "status": "通過", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2025-05-30", "end": "2025-06-20", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "カザミガカ", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-06-21", "end": "2025-06-24", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "純情ファムファタル", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-06-25", "end": "2025-06-27", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "クロックノワール・メテオライツ 第1章", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-06-29", "end": "2025-06-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "傀逅", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC1", "start": "2025-07-01", "end": "2025-07-10", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "たたら", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC2", "start": "2025-07-08", "end": "2025-07-09", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "サモエドカフェにいこう", "status": "通過", "pcType": "継続", "format": "KPレス", "ho": "PC", "start": "2025-07-12", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "クロックノワール・メテオライツ 第2章", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-07-14", "end": "2025-07-17", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "キルキルイキル", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2025-07-22", "end": "2025-07-24", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "村ホラーRTA", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC2", "start": "2025-07-25", "end": "2025-07-29", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ミッドナイトラーメンドライブ", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-07-27", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "クロックノワール・メテオライツ 第3章", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-08-08", "end": "2025-08-09", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "レプリカントの葬列", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-08-17", "end": "2025-08-29", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "サマーカーニバルパニック！？", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-08-23", "end": "2025-08-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "光彩奪目", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "HO1", "start": "2025-09-10", "end": "2025-09-11", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Hazy Night", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-09-15", "end": "2025-09-19", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "殻骸たる月夜の蟹", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-09-16", "end": "2025-09-25", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "灰になってよかった", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-09-18", "end": "2025-09-20", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "救世主", "status": "通過", "pcType": "新規", "format": "3PL", "ho": "HO3", "start": "2025-10-01", "end": "2025-10-05", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "神のち晴れ！", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-10-06", "end": "2025-10-09", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "かいぶつたちとマホラカルト", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO3", "start": "2025-10-13", "end": "2025-10-29", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "全裸で因習村", "status": "通過", "pcType": "継続", "format": "3PL / 可変", "ho": "PC", "start": "2025-10-18", "end": "2026-01-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "地獄の沙汰も餌次第", "status": "進行中", "pcType": "新規", "format": "タイマン", "ho": "HO1", "start": "2025-11-01", "end": "2026-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "同じ空には昇れない。", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-11-03", "end": "2025-11-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "あるいは、駄々。", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-11-18", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "フカシカ▲▲▲", "status": "通過", "pcType": "継続", "format": "KPレス / 可変", "ho": "PC", "start": "2025-11-21", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "純潔と鉄血", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-12-01", "end": "2025-12-23", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "爛爛", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-12-03", "end": "2025-12-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "メリクリパンチ！", "status": "通過", "pcType": "継続", "format": "可変 / 3PL", "ho": "KPC / HO3", "start": "2025-12-23", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "失恋性ストックホルム症候群", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2026-01-04", "end": "2026-01-05", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "この命が燃え尽き果てるまで", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "PC2", "start": "2026-01-09", "end": "2026-01-16", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "煙に溶かされて", "status": "進行中", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2026-01-17", "end": "2026-02-28", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Q12", "status": "通過", "pcType": "継続", "format": "KPレス", "ho": "PC", "start": "2026-01-19", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "十二星座館殺人事件", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HO山羊座", "start": "2026-01-31", "end": "2026-02-25", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ステュディオーロに座るのは", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-08", "end": "2026-02-11", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "シンデレラ・バディ", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-22", "end": "2026-02-28", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "蒼天のシラユリ", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-03-01", "end": "2026-03-07", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "東京ゴーストマティカ", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO1", "start": "2026-03-08", "end": "2026-04-12", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "大悪党 地獄ケ原斬人 - RECORD_case5…", "status": "通過", "pcType": "継続", "format": "ソロ", "ho": "PC", "start": "2026-04-01", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "快刀乱魔", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO2", "start": "2026-03-31", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "冬に夜逃げは寒すぎる", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2026-03-31", "end": "2026-06-02", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "懐胎", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2026-04-01", "end": "2026-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Good morning ALL", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-05-01", "end": "2026-05-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Radiant Abyss", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO2", "start": "2026-06-06", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "OTHELLO - the Dee of Nara -", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-06-21", "end": "2026-06-28", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "GODARCA", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HOⅷ / HOⅹ", "start": "2026-07-05", "end": "2026-07-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Zodiac school", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HO子", "start": "2026-08-01", "end": "2026-08-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "THESEUS", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO3", "start": "2026-08-15", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ムーンリットミュージアム", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2026-07-26", "end": "2026-07-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Paranormal Crime", "status": "進行中", "pcType": "新規", "format": "6PL", "ho": "HO5", "start": "2026-10-06", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "鰯と柊", "status": "進行中", "pcType": "新規", "format": "2PL", "ho": "HO2", "start": "2026-10-17", "end": "2026-10-22", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "OVER STARS", "status": "進行中", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-11-06", "end": "2026-11-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "渡る世間は殺人鬼ばかり", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO4", "start": "2026-11-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ドロップアウトディスパイア", "status": "未着手", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-11-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "六色の殺人", "status": "未着手", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2026-12-02", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "火車×ドライブ", "status": "未着手", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-12-01", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "シリウスの篝火", "status": "未着手", "pcType": "新規", "format": "4PL", "ho": "", "start": "2027-02-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ホテルアンデルセンへようこそ", "status": "未着手", "pcType": "新規", "format": "6PL", "ho": "HO4", "start": "2027-02-01", "end": "2027-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "夕焼けの街", "status": "未着手", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2027-03-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "純愛性リマ症候群", "status": "未着手", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2027-12-31", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "600 depth アンティキティラ", "status": "未着手", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2026-04-01", "end": "2026-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false}
+];
+</script><script>
+'use strict';const $=id=>document.getElementById(id);const normalizeStatus=v=>({'通過':'通過済み','進行中':'通過中','未着手':'未通過'}[v]||v);const entries=(typeof scenarioLog!=='undefined'&&Array.isArray(scenarioLog)?scenarioLog:embeddedScenarioLog).map(r=>({...r,status:normalizeStatus(r.status)}));let view='cards';
+/* Registered characters supply both the palette and scenario associations. */
+const roster=typeof characters!=='undefined'&&Array.isArray(characters)?characters:[];
+const validColor=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s・:：_\-–—]/g,'');
+const fallbackColors={'傀逅':'#E62600','OTHELLO - the Dee of Nara -':'#5279EF','OVER STARS':'#FFCD28','ドロップアウトディスパイア':'#1F5C99','Paranormal Crime':'#AADA35','鰯と柊':'#A797E9','THESEUS':'#DFAD55','快刀乱魔':'#EFD18B','火車×ドライブ':'#FF2800'};
+function recordColor(r){if(validColor(r.color))return r.color;const candidates=roster.filter(c=>norm(c.profile?.['シナリオ'])&&norm(c.profile?.['シナリオ'])===norm(r.title));const named=r.character&&roster.find(c=>[c.name,c.first,c.slug].some(v=>norm(v)&&norm(v)===norm(r.character)));const c=named||candidates.find(c=>norm(c.profile?.HO)===norm(r.ho))||candidates[0];return validColor(c?.color)?c.color:Object.entries(fallbackColors).find(([k])=>norm(k)===norm(r.title))?.[1]||'';}
+const palette=[...new Set([...roster.map(c=>c.color),...entries.map(recordColor)].filter(validColor).map(c=>c.toUpperCase()))];
+let currentColor=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toUpperCase();
+function applyColor(c){if(validColor(c)){currentColor=c.toUpperCase();document.documentElement.style.setProperty('--accent',currentColor)}}
+function shuffleColor(){const p=palette.filter(c=>c!==currentColor);if(p.length)applyColor(p[Math.floor(Math.random()*p.length)]);}
+function bindRecordColor(node,r){const c=recordColor(r);if(!validColor(c))return;node.dataset.chroma=c;node.style.setProperty('--record-color',c);node.tabIndex=0;node.title='クリックでイメージカラーに切り替え';node.addEventListener('click',e=>{if(!e.target.closest('a,button,input,select'))applyColor(c)});node.addEventListener('keydown',e=>{if(e.target===node&&(e.key==='Enter'||e.key===' ')){e.preventDefault();applyColor(c)}});}
+document.querySelector('.hero').addEventListener('click',e=>{if(!e.target.closest('a,input,select'))shuffleColor()});
+shuffleColor();
+const fields=['year','status','pcType','format','ho','system'];const value=(r,k)=>k==='year'?(r.start||'').slice(0,4):r[k]||'';const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};for(const k of fields){$(k).append(new Option('すべて',''));for(const v of (k==='status'?['通過済み','通過中','通過予定','未通過']:[...new Set(entries.map(r=>value(r,k)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'))))$(k).append(new Option(v,v));$(k).addEventListener('change',render)}$('total').textContent=String(entries.length).padStart(2,'0');$('passed').textContent=String(entries.filter(r=>r.status==='通過済み').length).padStart(2,'0');$('years').textContent=String(new Set(entries.map(r=>value(r,'year')).filter(Boolean)).size).padStart(2,'0');const date=r=>r.start?(r.start.replaceAll('-','.')+(r.end&&r.end!==r.start?' — '+r.end.replaceAll('-','.'):'')):'未定';function tag(v,c){const n=el('span',v,'tag '+c);if(c==='status')n.dataset.status=v;return n}function tags(r){const d=el('div',undefined,'tags');for(const [v,c] of [[r.status,'status'],[r.pcType,r.pcType==='新規'?'new':'cont'],[r.format,'format'],[r.ho,'ho'],[r.system,'']])if(v)d.append(tag(v,c));return d}function link(url,label){try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))throw Error();const a=el('a',label+' ↗','link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}catch{return el('span',label+' —','micro disabled')}}function card(r){const d=el('article',undefined,'card'),head=el('div',undefined,'card-head');head.append(el('span','SESSION FILE / '+String(entries.indexOf(r)+1).padStart(3,'0'),'micro'),el('span',r.favorite?'✦ FAVORITE':'/// RECORD','micro'));d.append(head,el('h3',r.title),tags(r));if(r.character)d.append(el('p',r.character,'micro'));const foot=el('div',undefined,'card-foot'),links=el('div');links.append(link(r.url,'BOOTH'),document.createTextNode('  '),link(r.report,'REPORT'));foot.append(el('span',date(r),'micro'),links);d.append(foot);bindRecordColor(d,r);return d}function grid(rows){const d=el('div',undefined,'cards');rows.forEach(r=>d.append(card(r)));return d}function table(rows){const d=el('div',undefined,'table-wrap'),t=el('table'),thead=el('thead'),tr=el('tr');['シナリオ名','進捗','PC','形式','HO','期間','URL / 感想'].forEach(x=>tr.append(el('th',x)));thead.append(tr);t.append(thead);const b=el('tbody');for(const r of rows){const tr=el('tr');tr.append(el('td',r.title));for(const [v,c] of [[r.status,'status'],[r.pcType,r.pcType==='新規'?'new':'cont'],[r.format,'format'],[r.ho,'ho']]){const td=el('td');if(v)td.append(tag(v,c));tr.append(td)}tr.append(el('td',date(r)));const td=el('td');td.append(link(r.url,'BOOTH'),document.createTextNode(' '),link(r.report,'REPORT'));tr.append(td);bindRecordColor(tr,r);b.append(tr)}t.append(b);d.append(t);return d}function timeline(rows){const d=el('div',undefined,'timeline'),m=new Map();for(const r of rows){const k=(r.start||'').slice(0,7)||'未定';if(!m.has(k))m.set(k,[]);m.get(k).push(r)}const groups=[...m.entries()].sort((a,b)=>$('sort').value==='asc'?a[0].localeCompare(b[0]):b[0].localeCompare(a[0]));for(const [k,rs] of groups){const s=el('section'),h=el('div',undefined,'month');h.append(el('strong',k.replace('-','.')),el('span'),el('small',rs.length+' FILES','micro'));s.append(h,grid(rs));d.append(s)}return d}function render(){const q=$('q').value.trim().toLowerCase();const rows=entries.filter(r=>fields.every(k=>!$(k).value||value(r,k)===$(k).value)&&(!q||[r.title,r.character,r.ho].join(' ').toLowerCase().includes(q)));rows.sort((a,b)=>$('sort').value==='name'?a.title.localeCompare(b.title,'ja'):$('sort').value==='asc'?(a.start||'').localeCompare(b.start||''):(b.start||'').localeCompare(a.start||''));$('count').textContent=`${String(rows.length).padStart(2,'0')} / ${String(entries.length).padStart(2,'0')} FILES — SEARCH RESULTS`;$('results').replaceChildren(rows.length?(view==='table'?table(rows):view==='timeline'?timeline(rows):grid(rows)):el('div',entries.length?'該当するシナリオはありません。':'scenario-log.js を同じフォルダに置いてください。','empty'))}for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-pressed',String(n===b))});render()};$('q').addEventListener('input',render);$('sort').onchange=render;$('reset').onclick=()=>{fields.forEach(k=>$(k).value='');$('q').value='';$('sort').value='desc';render()};render();
+</script></body></html>
