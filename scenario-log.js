@@ -131,7 +131,7 @@ const scenarioLog = [
   "reportImage": "reports/dorodhisu.jpe",
 　"members": [
   　{"role": "KP", "player": "外さん"},
-  　{"role": "HO2", "player": "おピヨさん", "character": "桃園・セバスチャン・龍一"}
+  　{"role": "HO2 殺人", "player": "おピヨさん", "character": "桃園・セバスチャン・龍一"}
 　],
   "comment": ``
 },
