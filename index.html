@@ -6602,5 +6602,62 @@ function all(){
   white-space: nowrap;
   pointer-events: none;
 }
-</style></body>
+</style>
+<style>
+/* ===== スマホ版：ネタバレ注意文言の収まり ===== */
+
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+
+  #profile,
+  .mobile-poster-button {
+    padding-bottom: 20px !important;
+  }
+
+  #profile::after,
+  .mobile-poster-button::after {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 5px !important;
+
+    font-size: 8px !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.3 !important;
+  }
+
+}
+</style>
+<style>
+/* ===== スマホ版：袋文字の描画優先順位修正 ===== */
+
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+
+  html body #hero .mobile-poster-card .mobile-poster-last,
+  html body #hero .art-main .art-ghost {
+
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    -webkit-text-stroke: 0 transparent !important;
+    -webkit-text-stroke-width: 0 !important;
+
+    text-shadow: none !important;
+    background-image: none !important;
+  }
+
+  /* 苗字の袋文字 */
+  html body #hero .mobile-poster-card .mobile-poster-last {
+    filter: url(#spk-silhouette-name) !important;
+    opacity: 1 !important;
+  }
+
+  /* 足元の巨大な名前 */
+  html body #hero .art-main .art-ghost {
+    filter: url(#spk-silhouette-large) !important;
+    opacity: .25 !important;
+  }
+
+}
+</style>
+</body>
 </html>
