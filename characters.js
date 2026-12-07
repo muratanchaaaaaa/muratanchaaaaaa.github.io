@@ -80,7 +80,7 @@ thumbY:-20,
 {name:'笑顔',image:'images/kai_niko.png'},
 ],
 costumes:[
-  {name:'01',image:'kai_02.png'},
+  {name:'02',image:'kai_02.png'},
 ],
 relationships:[],gallery:[],secret:'',world:'',
   },
