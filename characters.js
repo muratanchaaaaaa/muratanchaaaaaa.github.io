@@ -117,7 +117,9 @@ const characters = [
     "profile": {
       "職業": "奈良県中央署捜査一課巡査部長",
       "シナリオ": "OTHELLO-The Dee of Nara-",
-      "HO": "HO1 あなたは失った"
+      "HO": "HO1 あなたは失った",
+      "年齢": "34",
+      "身長": "173"
     },
     "personality": {
       "MBTI": "ENFJ（仮）",
@@ -444,7 +446,9 @@ const characters = [
     "profile": {
       "職業": "遺書屋",
       "シナリオ": "ドロップアウトディスパイア",
-      "HO": "HO1 届人"
+      "HO": "HO1 届人",
+      "年齢": "24",
+      "身長": "182"
     },
     "personality": {},
     "statusMax": 20,
@@ -470,16 +474,16 @@ const characters = [
     "last": "HITOTONOYA",
     "name": "神鳥谷 将嗣",
     "quote": "「ハハッ、なんだよ征太郎、今日のメシ。野菜デカすぎだろ、コレ」",
-    "description": "",
+    "description": "自堕落で俗世間から離れている冴えないバツイチの元警察官",
     "image": "images/masashi.png",
     "thumbnail": "",
     "color": "#464c5d",
     "profile": {
-      "年齢": "",
-      "職業": "",
-      "身長": "",
-      "シナリオ": "",
-      "HO": ""
+      "年齢": "35",
+      "職業": "土木作業員",
+      "身長": "174",
+      "シナリオ": "光彩奪目",
+      "HO": "HO2 元警察官"
     },
     "personality": {
       "MBTI": "",
@@ -488,14 +492,14 @@ const characters = [
     },
     "statusMax": 20,
     "status": {
-      "STR": 0,
-      "CON": 0,
-      "POW": 0,
-      "DEX": 0,
-      "APP": 0,
-      "SIZ": 0,
-      "INT": 0,
-      "EDU": 0
+      "STR": 15,
+      "CON": 14,
+      "POW": 14,
+      "DEX": 13,
+      "APP": 11,
+      "SIZ": 13,
+      "INT": 13,
+      "EDU": 17
     },
     "expressions": [],
     "costumes": [
