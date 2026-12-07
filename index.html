@@ -22,7 +22,7 @@
 <meta name="twitter:description"
       content="TRPG探索者・イラスト・セッション記録の個人アーカイブ！">
 <meta name="twitter:image"
-      content="https://muratanchaaaaaa.github.io/mura.png">
+      content="https://muratanchaaaaaa.github.io/syoukai.png">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,11 +37,7 @@
 <meta property="og:title" content="SPARKS ✦ むらたんのきらめきたち">
 <meta property="og:description" content="TRPG探索者・イラスト・セッション記録の個人アーカイブ！">
 <meta property="og:url" content="https://muratanchaaaaaa.github.io/">
-<meta property="og:image"
-      content="https://muratanchaaaaaa.github.io/syoukai.png">
-
-<meta name="twitter:image"
-      content="https://muratanchaaaaaa.github.io/syoukai.png">
+<meta property="og:image" content="https://muratanchaaaaaa.github.io/syoukai.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -6524,8 +6520,57 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
   .stage .topline { top: 9px; }
 }
 
+
+/* ===== スマホ版：高さに応じて固定フッターを復活 ===== */
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+  html.spk-dock-roomy body { padding-bottom: var(--dock-height) !important; }
+  html.spk-dock-roomy .site-bottom-dock {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    z-index: 6 !important;
+  }
+}
+
+
+/* ===== 探索者一覧：巨大英字・きらめき・斜めアクセント ===== */
+.roster .roster-art {
+  container-type: inline-size;
+  background: linear-gradient(145deg,#e8e5db 0 24%,#17171c 24% 26%,var(--card-color) 26% 67%,#17171c 67%);
+}
+.roster .roster-art::before {
+  z-index: 0;
+  background: linear-gradient(145deg,transparent 24.3%,var(--card-color) 24.3% 24.8%,transparent 24.8% 68.5%,var(--card-color) 68.5% 69%,transparent 69% 70.5%,#ffffff30 70.5% 70.8%,transparent 70.8%);
+  pointer-events:none;
+}
+.roster .roster-art::after {
+  inset: 82% 0 0;
+  background: linear-gradient(transparent,#171e2b99);
+  z-index: 2;
+}
+.roster-art .roster-bg-name {
+  position:absolute; left:4%; bottom:6%; z-index:1;
+  transform:rotate(-90deg) translateY(100%); transform-origin:left bottom;
+  font:italic 900 68px/.9 Arial,sans-serif;
+  font-size:clamp(18px,var(--roster-name-size,22cqw),100px);
+  letter-spacing:.025em; color:#ffffff42;
+  white-space:nowrap; pointer-events:none; user-select:none;
+}
+.roster-art .roster-bg-star {
+  position:absolute; top:8%; right:-18%; width:83%; aspect-ratio:1;
+  z-index:0; background:#ffffff24; pointer-events:none;
+}
+/* 曲線のきらめき：SVGの形状で全端末共通 */
+.roster-art .roster-bg-star {clip-path:none;background:none;}
+.roster-art .roster-bg-star svg {display:block;width:100%;height:100%;}
+.roster-art .roster-bg-slashes {
+  position:absolute;right:6%;bottom:7%;width:16%;height:7%;z-index:1;
+  transform:skew(-25deg); opacity:.65;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 18%,#fff 18% 23%,transparent 23% 43%,#fff 43% 48%,transparent 48% 68%,#fff 68% 73%,transparent 73%);
+}
+.roster .roster-art img,.roster .roster-art .fallback {z-index:2;}
+.roster .roster-number,.roster .roster-mark {z-index:3;}
+
 </style>
-<!-- ===== ブラウザタブのアイコン ===== -->
 <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
@@ -6574,7 +6619,7 @@ function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb
  };
  const sections=[
  ['PROFILE','基本情報',()=>{panel.append(el('p',c.description));fields(c.profile)}],
- ['PERSONALITY','性格分析',()=>fields(c.personality)],
+ ['PERSONALITY','人物分析',()=>{if(window.sparksCharacterAnalysis){window.sparksCharacterAnalysis(panel,c);}else{fields(c.personality);}}],
  ['STATUS','能力値',()=>{const data=Object.entries(c.status||{});if(!data.some(([k,v])=>typeof v==='number')){empty();return}const max=c.statusMax||100;panel.append(el('p','SCALE / '+max,'micro'));for(const [k,v] of data){const row=el('div',undefined,'statrow'),track=el('div',undefined,'stattrack'),fill=el('div');fill.style.width=(typeof v==='number'?Math.max(0,Math.min(100,v/max*100)):0)+'%';track.append(fill);row.append(el('strong',k),track,el('span',v==null?'—':v));panel.append(row)}}],
  ['COSTUME','衣装',()=>arts(c.costumes,true)],
  ['RELATIONSHIP','関係性',()=>{if(!c.relationships?.length){empty();return}for(const r of c.relationships){const card=el('article',undefined,'relationcard');if(r.image)card.append(picture(r.image,r.name,()=>placeholder(c)));const text=el('div');text.append(el('div',r.role||'RELATIONSHIP','label'),el('h3',r.name),el('p',r.description||''));card.append(text);panel.append(card)}}],
@@ -6590,7 +6635,7 @@ function all(){
  head.append(el('div','✳ INVESTIGATOR DATABASE / SPARKS','label'),el('h2','ALL CAST'),el('div','キャラクター一覧 / SELECT YOUR INVESTIGATOR','roster-sub'));
  const filter=el('select'),count=el('div',undefined,'roster-count');filter.setAttribute('aria-label','シナリオで絞り込む');filter.append(new Option('すべてのシナリオ',''));[...new Set(characters.map(c=>c.profile?.['シナリオ']).filter(Boolean))].forEach(w=>filter.append(new Option(w,w)));
  tools.append(filter,count);body.replaceChildren(head,tools,g);
- characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');art.append(picture(c.image||c.thumbnail,c.name,()=>placeholder(c)),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
+ characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');const bgName=el('span',String(c.first||c.name||'').toUpperCase(),'roster-bg-name');bgName.setAttribute('aria-hidden','true');bgName.style.setProperty('--roster-name-size',Math.min(27,180/Math.max(1,Array.from(bgName.textContent).length))+'cqw');const bgStar=el('span',undefined,'roster-bg-star');bgStar.setAttribute('aria-hidden','true');bgStar.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q57 38 100 50Q57 62 50 100Q43 62 0 50Q43 38 50 0Z" fill="white" opacity=".16"/></svg>';const slashes=el('span',undefined,'roster-bg-slashes');slashes.setAttribute('aria-hidden','true');art.append(bgStar,bgName,slashes,picture(c.image||c.thumbnail,c.name,()=>placeholder(c)),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
  function apply(){let n=0;[...g.children].forEach((b,i)=>{b.hidden=!!filter.value&&characters[i].profile?.['シナリオ']!==filter.value;if(!b.hidden)n++});count.textContent=pad(n)+' / '+pad(characters.length)+' INVESTIGATORS'}filter.onchange=apply;apply();showModal(false,true)
 }$('prev').onclick=()=>render(current-1);$('next').onclick=()=>render(current+1);$('profile').onclick=profile;$('all').onclick=all;$('selectNav').onclick=()=>{if(modal.open)modal.close()};$('aboutNav').onclick=()=>{$('modalbody').innerHTML='<article class="about-editorial"><p class="ab-kicker">00 / SITE INFORMATION — SPARKS ARCHIVE</p><h2 class="ab-title"><strong>ABOUT</strong><span>サイト案内</span><i aria-hidden="true"></i></h2><p class="ab-lead">むらたんのきらめきたち ✦</p><p>TRPGの探索者・イラスト・セッション記録をまとめた個人アーカイブです。</p><div class="ab-links"><a href="profile.html"><b>01 / PROFILE</b><small>自己紹介・プレイスタイル</small></a><a href="index.html"><b>02 / INVESTIGATORS</b><small>探索者紹介・探索者一覧</small></a><a href="display.html"><b>03 / DISPLAY</b><small>探索者ディスプレイ・作品展示</small></a><a href="sessions.html"><b>04 / SCENARIO LOG</b><small>通過記録・セッション予定</small></a></div><section class="ab-section"><h3>HOW TO VIEW</h3><p>探索者は矢印キー・ホイール・サムネイルで切り替えられます。VIEW PROFILEから詳細をご覧いただけます。</p></section><section class="ab-section"><h3>SPOILER WARNING / ネタバレ注意</h3><p>掲載内容にはシナリオのネタバレが含まれる場合があります。詳細の閲覧はご自身の責任でお願いいたします。</p></section><section class="ab-section"><h3>ARTWORK / RIGHTS RESERVED</h3><p>掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。</p></section><div class="ab-end">SPARKS / EVERY LIFE, A DIFFERENT LIGHT.</div></article>';showModal()};$('close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(modal.open||$('expressionPopup').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();render(current+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))}});$('stage').addEventListener('wheel',e=>{if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches||e.target.closest('.desc,.thumbs,.quick-expressions')||e.ctrlKey||modal.open||$('expressionPopup').open)return;if(Math.abs(e.deltaY)<5&&Math.abs(e.deltaX)<5)return;e.preventDefault();if(Date.now()-lastWheel<420)return;lastWheel=Date.now();render(current+((Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});function setMotion(){document.body.classList.toggle('no-motion',!motion);$('motionBtn').setAttribute('aria-pressed',String(motion));$('motionBtn').querySelector('span').textContent=motion?'ON':'OFF'}$('motionBtn').onclick=()=>{motion=!motion;setMotion()};$("displayNav").onclick=()=>location.href="display.html";$("sessionsNav").onclick=()=>location.href="sessions.html";$("profileNav").onclick=()=>location.href="profile.html";setMotion();build();if(new URLSearchParams(location.search).get("about")==="1")$("aboutNav").click();
 </script>
@@ -6662,7 +6707,36 @@ function all(){
 </script>
 
 
-<script src="sparks-footer.js"></script>
-</body>
 
+<script>
+/* ===== スマホ版：実際の表示領域に応じたフッター切替 ===== */
+(()=>{
+  const mobile=matchMedia('(max-width:950px), (max-aspect-ratio:1/1)');
+  const portrait=matchMedia('(orientation:portrait)');
+  const root=document.documentElement;
+  const sync=()=>{
+    const vv=window.visualViewport;
+    const h=Math.min(window.innerHeight,vv?.height??window.innerHeight);
+    const w=Math.max(1,window.innerWidth);
+    const roomy=mobile.matches && portrait.matches && h>=680 && h/w>=1.65 && (!vv||Math.abs(vv.scale-1)<.02);
+    root.classList.toggle('spk-dock-roomy',roomy);
+  };
+  sync();
+  window.addEventListener('resize',sync);
+  window.addEventListener('pageshow',sync);
+  window.visualViewport?.addEventListener('resize',sync);
+  mobile.addEventListener('change',sync);
+  portrait.addEventListener('change',sync);
+})();
+</script>
+
+<script src="sparks-analysis.js"></script>
+<script src="sparks-footer.js"></script>
+<style>
+/* ===== 探索者一覧：背景の巨大英字を非表示 ===== */
+.roster-bg-name {
+  display: none !important;
+}
+</style>
+</body>
 </html>
