@@ -43,7 +43,7 @@ costumes:[
   {
     name:'私服02',
     image:'images/akiho_sifuku02.png',
-    artScale:0.4,
+    artScale:0.2,
 },
 ],
     relationships:[{name:'柏葉 曙光',role:'相棒',description:'一番一緒に戦いたい人。',image:''}],
@@ -84,7 +84,7 @@ thumbY:-20,
 {name:'笑顔',image:'images/kai_niko.png'},
 ],
 costumes:[
-  {name:'02',image:'images/kai_02.png',artScale:0.5,},
+  {name:'02',image:'images/kai_02.png',artScale:0.3,},
 ],
 relationships:[],gallery:[],secret:'',world:'',
   },
