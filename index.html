@@ -6584,6 +6584,73 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
 .scenario-history .history-art{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;background:#15171e;border-bottom:2px solid var(--history-color);margin:0}.history-foot{border-top:1px solid #ffffff22;padding-top:10px}.history-foot b{color:#f1efe7;white-space:nowrap}.history-end{border-top:1px solid #ffffff25;padding-top:10px;text-align:right}.history-empty{padding:20px;border:1px dashed #ffffff30;color:#c2c5cf;font-size:13px}
 @media(max-width:600px){.history-card{padding:12px}.history-metric strong{font-size:32px}.scenario-history .history-art{max-height:120px}.history-card-meta,.history-foot{font-size:9px;letter-spacing:0}}
 
+
+/* ===== 探索者サムネイル：PC・スマホのスクロール領域修正 ===== */
+.stage .rail .thumbs {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 22px 16px 16px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  scroll-padding: 22px 16px 16px;
+}
+.stage .rail .thumbs > .thumb {
+  flex-shrink: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
+}
+@media (min-width:951px) and (min-aspect-ratio:1001/1000) {
+  .stage .rail .thumbs {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 100px;
+    max-height: min(65svh,760px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 20px;
+  }
+  .stage .rail .thumbs > .thumb {
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 1.85;
+  }
+}
+@media (max-width:950px), (max-aspect-ratio:1/1) {
+  .stage .rail {
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    align-items: start;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .stage .rail .thumbs {
+    --card-width: clamp(112px,29vw,170px);
+    grid-column: 1/-1;
+    display: flex;
+    flex-direction: row;
+    flex: none;
+    height: calc(var(--card-width) / 1.65 + 38px);
+    min-height: calc(var(--card-width) / 1.65 + 38px);
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 16px;
+  }
+  .stage .rail .thumbs > .thumb {
+    flex: 0 0 var(--card-width);
+    width: var(--card-width);
+    height: calc(var(--card-width) / 1.65);
+    aspect-ratio: 1.65;
+  }
+}
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 </head>
@@ -6631,7 +6698,7 @@ function renderScenarioHistory(panel,c){
  root.append(el('div','EVERY SCENARIO, ANOTHER SPARK. ✦','history-end'));panel.append(root);
 }
 
-const $=id=>document.getElementById(id);let current=0,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastWheel=0;const pad=n=>String(n).padStart(3,'0');const modal=$('modal');function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function picture(path,alt,fallback){const img=el('img');img.alt=alt;if(!path)return fallback();img.onerror=()=>{if(img.parentNode)img.replaceWith(fallback())};img.src=path;return img}function placeholder(c,big=false){const p=el('div',undefined,big?'placeholder':'fallback');if(big){p.append(el('strong',c.first.slice(0,1)),el('div','STANDING ART / IMAGE SLOT'))}else p.textContent=c.first.slice(0,2);return p}function render(index){if(!characters.length)return;current=(index+characters.length)%characters.length;const c=characters[current];document.documentElement.style.setProperty('--accent',c.color||'#ff2938');$('fileNo').textContent=pad(current+1)+' / '+pad(characters.length);$('mark').textContent=pad(current+1);$('name').replaceChildren(el('span',c.first,'poster-first'),el('span',c.last));$('jp').textContent=c.name;$('ghost').textContent=c.first;$('role').textContent=c.profile?.['職業']||'EXPLORER';$('world').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('ho').textContent=c.profile?.['HO']||c.ho||'未設定';$('hoScenario').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('hoScenario').classList.toggle('long-title',$('hoScenario').textContent.length>20);$('quote').textContent=c.quote;$('desc').textContent=c.description;$('desc').scrollTop=0;const artHead=el('div',undefined,'art-meta'), artNum=el('div',undefined,'art-number'), artMain=el('div',undefined,'art-main'), artFoot=el('div',undefined,'art-meta art-foot');artNum.append(el('span','INVESTIGATOR / FILE'),el('strong',pad(current+1)));artHead.append(artNum,el('div',`SPARKS / VISUAL ARCHIVE\nRECORD ${pad(current+1)} / ${pad(characters.length)}\nINVESTIGATOR DATABASE`,'art-log'));artMain.append(el('div',c.first,'art-ghost'),el('div','✦','art-star'),el('div','✦','art-star-large'),picture(c.image,c.name,()=>placeholder(c,true)));artFoot.append(el('span',`CHROMA / ${(c.color||'#ff2938').toUpperCase()}\nORIGINAL CHARACTER`),el('span','EVERY LIFE, A DIFFERENT LIGHT.\nVISUAL RECORD / ACTIVE'));$('hero').replaceChildren(artHead,artMain,artFoot,el('div','SPK / CHROMATIC VISUAL RECORD','signal-ornament signal-art'),el('div','///','signal-ornament signal-slash'));const artScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));artMain.style.setProperty('--art-scale',String(Number.isFinite(artScale)?Math.max(.7,Math.min(1.4,artScale)):1));buildExpressions(c);buildMobilePoster(c,$('hero'));for(const id of ['hero','info']){const n=$(id);n.classList.remove('enter');void n.offsetWidth;if(motion)n.classList.add('enter')}Array.from($('thumbs').children).forEach((b,i)=>{b.classList.toggle('selected',i===current);b.setAttribute('aria-current',i===current?'true':'false')});const b=$('thumbs').children[current];if(b){const t=$('thumbs');const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches)t.scrollLeft+=br.left-tr.left-(t.clientWidth-br.width)/2;else t.scrollTop+=br.top-tr.top-(t.clientHeight-br.height)/2;}}let mobileArtOnly=false;
+const $=id=>document.getElementById(id);let current=0,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastWheel=0;const pad=n=>String(n).padStart(3,'0');const modal=$('modal');function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function picture(path,alt,fallback){const img=el('img');img.alt=alt;if(!path)return fallback();img.onerror=()=>{if(img.parentNode)img.replaceWith(fallback())};img.src=path;return img}function placeholder(c,big=false){const p=el('div',undefined,big?'placeholder':'fallback');if(big){p.append(el('strong',c.first.slice(0,1)),el('div','STANDING ART / IMAGE SLOT'))}else p.textContent=c.first.slice(0,2);return p}function render(index){if(!characters.length)return;current=(index+characters.length)%characters.length;const c=characters[current];document.documentElement.style.setProperty('--accent',c.color||'#ff2938');$('fileNo').textContent=pad(current+1)+' / '+pad(characters.length);$('mark').textContent=pad(current+1);$('name').replaceChildren(el('span',c.first,'poster-first'),el('span',c.last));$('jp').textContent=c.name;$('ghost').textContent=c.first;$('role').textContent=c.profile?.['職業']||'EXPLORER';$('world').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('ho').textContent=c.profile?.['HO']||c.ho||'未設定';$('hoScenario').textContent=c.profile?.['シナリオ']||'ORIGINAL';$('hoScenario').classList.toggle('long-title',$('hoScenario').textContent.length>20);$('quote').textContent=c.quote;$('desc').textContent=c.description;$('desc').scrollTop=0;const artHead=el('div',undefined,'art-meta'), artNum=el('div',undefined,'art-number'), artMain=el('div',undefined,'art-main'), artFoot=el('div',undefined,'art-meta art-foot');artNum.append(el('span','INVESTIGATOR / FILE'),el('strong',pad(current+1)));artHead.append(artNum,el('div',`SPARKS / VISUAL ARCHIVE\nRECORD ${pad(current+1)} / ${pad(characters.length)}\nINVESTIGATOR DATABASE`,'art-log'));artMain.append(el('div',c.first,'art-ghost'),el('div','✦','art-star'),el('div','✦','art-star-large'),picture(c.image,c.name,()=>placeholder(c,true)));artFoot.append(el('span',`CHROMA / ${(c.color||'#ff2938').toUpperCase()}\nORIGINAL CHARACTER`),el('span','EVERY LIFE, A DIFFERENT LIGHT.\nVISUAL RECORD / ACTIVE'));$('hero').replaceChildren(artHead,artMain,artFoot,el('div','SPK / CHROMATIC VISUAL RECORD','signal-ornament signal-art'),el('div','///','signal-ornament signal-slash'));const artScale=Number(c.artScale ?? (String(c.first).toUpperCase()==='KAI'?1.10:1));artMain.style.setProperty('--art-scale',String(Number.isFinite(artScale)?Math.max(.7,Math.min(1.4,artScale)):1));buildExpressions(c);buildMobilePoster(c,$('hero'));for(const id of ['hero','info']){const n=$(id);n.classList.remove('enter');void n.offsetWidth;if(motion)n.classList.add('enter')}Array.from($('thumbs').children).forEach((b,i)=>{b.classList.toggle('selected',i===current);b.setAttribute('aria-current',i===current?'true':'false')});const b=$('thumbs').children[current];if(b){const t=$('thumbs');const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(getComputedStyle(t).flexDirection==='row'){t.scrollTop=0;t.scrollLeft+=br.left-tr.left-(t.clientWidth-br.width)/2;}else{t.scrollLeft=0;t.scrollTop+=br.top-tr.top-(t.clientHeight-br.height)/2;}}}let mobileArtOnly=false;
 function buildMobilePoster(c,hero){
  const identity=el('div',undefined,'mobile-poster-card mobile-poster-identity');
  identity.setAttribute('aria-hidden','true');
@@ -7192,5 +7259,9 @@ body.no-motion #spkSecret img { animation: none !important; }
 })();
 </script>
 <!-- ===== SECRET MURATAN：演出調整ここまで ===== -->
+<script>
+/* 探索者サムネイル：画面回転時のスクロール軸を補正 */
+(()=>{const t=document.getElementById('thumbs');if(!t)return;const mq=matchMedia('(max-width:950px), (max-aspect-ratio:1/1)');mq.addEventListener('change',()=>requestAnimationFrame(()=>{const b=t.querySelector('.selected');t.scrollLeft=0;t.scrollTop=0;if(!b)return;const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(getComputedStyle(t).flexDirection==='row')t.scrollLeft=br.left-tr.left-(t.clientWidth-br.width)/2;else t.scrollTop=br.top-tr.top-(t.clientHeight-br.height)/2;}));})();
+</script>
 </body>
 </html>
