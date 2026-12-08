@@ -221,4 +221,160 @@ header nav{align-self:stretch;align-items:stretch;gap:0;height:auto}header nav>a
   }
 }
 </style>
-<script src="sparks-footer.js"></script></body></html>
+<script src="sparks-footer.js"></script>
+<!-- ===== 自己紹介：外部リンクボタン ===== -->
+
+<style>
+.profile-external-links {
+  position: absolute;
+  left: 37.6%;
+  bottom: 9%;
+  width: clamp(190px, 16vw, 330px);
+  display: grid;
+  gap: 10px;
+  z-index: 5;
+}
+
+.profile-external-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: #151519;
+  border: 2px solid #ffffff30;
+  color: #f0eee6;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.profile-external-links .link-star {
+  color: var(--accent);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.profile-external-links .link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-external-links strong {
+  font-size: clamp(14px, 1.4vw, 24px);
+}
+
+.profile-external-links small {
+  font: 8px monospace;
+  letter-spacing: 1px;
+  opacity: .6;
+}
+
+.profile-external-links .link-arrow {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.profile-external-links a:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+  background: color-mix(
+    in srgb, var(--accent) 10%, #151519
+  );
+}
+
+@media (max-width: 1100px),
+       (max-aspect-ratio: 1/1) {
+
+  .profile-external-links {
+    left: 5%;
+    bottom: 17%;
+    width: 36%;
+    gap: 6px;
+  }
+
+  .profile-external-links a {
+    padding: 9px 10px;
+    gap: 7px;
+    border-width: 1px;
+  }
+
+  .profile-external-links strong {
+    font-size: clamp(12px, 3.3vw, 20px);
+  }
+
+  .profile-external-links .link-star {
+    font-size: 18px;
+  }
+
+  .profile-external-links small {
+    font-size: 6px;
+    letter-spacing: .5px;
+  }
+
+  .profile-external-links .link-arrow {
+    font-size: 10px;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+
+  if (!hero) return;
+
+  if (getComputedStyle(hero).position === 'static') {
+    hero.style.position = 'relative';
+  }
+
+  const links = document.createElement('div');
+  links.className = 'profile-external-links';
+
+  links.innerHTML = `
+    <a href="https://privatter.me/user/muratn"
+       target="_blank"
+       rel="noopener noreferrer">
+      <span class="link-star">✦</span>
+      <span class="link-text">
+        <strong>Privatter+</strong>
+        <small>CREATIVE ARCHIVE</small>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a href="https://fusetter.com/u/muratrpg/posts"
+       target="_blank"
+       rel="noopener noreferrer">
+      <span class="link-star">✦</span>
+      <span class="link-text">
+        <strong>ふせったー</strong>
+        <small>SESSION NOTES</small>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>
+  `;
+
+  hero.appendChild(links);
+})();
+</script>
+<style>
+/* ===== 外部リンク：PC版の位置調整 ===== */
+
+@media (min-width: 1101px) and (min-aspect-ratio: 1001/1000) {
+  .profile-external-links {
+    left: 38%;
+    bottom: 8%;
+    width: clamp(190px, 14vw, 300px);
+    gap: 10px;
+  }
+
+  .profile-external-links a {
+    padding: 10px 16px;
+  }
+
+  .profile-external-links strong {
+    font-size: clamp(16px, 1.2vw, 24px);
+  }
+}
+</style>
+</body></html>

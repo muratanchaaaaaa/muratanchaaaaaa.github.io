@@ -16,13 +16,13 @@ const scenarioLog = [
   {"title": "クロックノワール・メテオライツ 第2章", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-07-14", "end": "2025-07-17", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "キルキルイキル", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2025-07-22", "end": "2025-07-24", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "村ホラーRTA", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC2", "start": "2025-07-25", "end": "2025-07-29", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "ミッドナイトラーメンドライブ", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-07-27", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ミッドナイトラーメンドライブ", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-07-27", "end": "", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "クロックノワール・メテオライツ 第3章", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-08-08", "end": "2025-08-09", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "レプリカントの葬列", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-08-17", "end": "2025-08-29", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "サマーカーニバルパニック！？", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-08-23", "end": "2025-08-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "サマーカーニバルパニック！？", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-08-23", "end": "2025-08-30", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "光彩奪目", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "HO1", "start": "2025-09-10", "end": "2025-09-11", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "Hazy Night", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-09-15", "end": "2025-09-19", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "殻骸たる月夜の蟹", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-09-16", "end": "2025-09-25", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Hazy Night", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-09-15", "end": "2025-09-19", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
+  {"title": "殻骸たる月夜の蟹", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2025-09-16", "end": "2025-09-25", "url": "", "report": "", "system": "", "character": "神鳥谷 将嗣", "favorite": false},
   {"title": "灰になってよかった", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-09-18", "end": "2025-09-20", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "救世主", "status": "通過", "pcType": "新規", "format": "3PL", "ho": "HO3", "start": "2025-10-01", "end": "2025-10-05", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "神のち晴れ！", "status": "通過", "pcType": "新規", "format": "タイマン", "ho": "PC", "start": "2025-10-06", "end": "2025-10-09", "url": "", "report": "", "system": "", "character": "", "favorite": false},
@@ -30,7 +30,7 @@ const scenarioLog = [
   {"title": "全裸で因習村", "status": "通過", "pcType": "継続", "format": "3PL / 可変", "ho": "PC", "start": "2025-10-18", "end": "2026-01-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "地獄の沙汰も餌次第", "status": "進行中", "pcType": "新規", "format": "タイマン", "ho": "HO1", "start": "2025-11-01", "end": "2026-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "同じ空には昇れない。", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-11-03", "end": "2025-11-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "あるいは、駄々。", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-11-18", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "あるいは、駄々。", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2025-11-18", "end": "", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "フカシカ▲▲▲", "status": "通過", "pcType": "継続", "format": "KPレス / 可変", "ho": "PC", "start": "2025-11-21", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "純潔と鉄血", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-12-01", "end": "2025-12-23", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "爛爛", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2025-12-03", "end": "2025-12-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
@@ -41,12 +41,12 @@ const scenarioLog = [
   {"title": "Q12", "status": "通過", "pcType": "継続", "format": "KPレス", "ho": "PC", "start": "2026-01-19", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "十二星座館殺人事件", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HO山羊座", "start": "2026-01-31", "end": "2026-02-25", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "ステュディオーロに座るのは", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-08", "end": "2026-02-11", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "シンデレラ・バディ", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-22", "end": "2026-02-28", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "シンデレラ・バディ", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-22", "end": "2026-02-28", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "蒼天のシラユリ", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-03-01", "end": "2026-03-07", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "東京ゴーストマティカ", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO1", "start": "2026-03-08", "end": "2026-04-12", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "大悪党 地獄ケ原斬人 - RECORD_case5…", "status": "通過", "pcType": "継続", "format": "ソロ", "ho": "PC", "start": "2026-04-01", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "大悪党 地獄ケ原斬人 - RECORD_case5…", "status": "通過", "pcType": "継続", "format": "ソロ", "ho": "PC", "start": "2026-04-01", "end": "", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "快刀乱魔", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO2", "start": "2026-03-31", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "冬に夜逃げは寒すぎる", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2026-03-31", "end": "2026-06-02", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "冬に夜逃げは寒すぎる", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2026-03-31", "end": "2026-06-02", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "懐胎", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2026-04-01", "end": "2026-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "Good morning ALL", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-05-01", "end": "2026-05-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "Radiant Abyss", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO2", "start": "2026-06-06", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
@@ -146,7 +146,7 @@ const scenarioLog = [
 "ending": "",
 "url": "", 
 "report": "", 
-"system": "", 
+"system": "クトゥルフ神話TRPG", 
 "character": "", 
 "favorite": false, 
 　"members": [
@@ -158,6 +158,54 @@ const scenarioLog = [
   {"title": "シリウスの篝火", "status": "未通過", "pcType": "新規", "format": "4PL", "ho": "", "start": "2027-02-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "ホテルアンデルセンへようこそ", "status": "未通過", "pcType": "新規", "format": "6PL", "ho": "HO4", "start": "2027-02-01", "end": "2027-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "夕焼けの街", "status": "未通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2027-03-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+{
+  "title": "The Hog Game",
+  "status": "通過中",
+  "pcType": "継続",
+  "format": "タイマン",
+  "ho": "KPC",
+  "start": "2026-10-31",
+  "end": "",
+  "url": "https://river1060.booth.pm/items/2558529",
+  "report": "",
+  "system": "クトゥルフ神話TRPG",
+  "character": "九石 櫂",
+  "favorite": false,
+  "reportImage": "",
+  "ending": "",
+  "members": [
+    {
+      "role": "PC",
+      "player": "かがり",
+      "character": "桜庭 裕斗"
+    }
+  ],
+  "comment": ""
+},
+{
+  "title": "阿吽の呼吸検定試験 ver1.1",
+  "status": "通過済み",
+  "pcType": "継続",
+  "format": "KPレス/2PL",
+  "ho": "",
+  "start": "2026-07-01",
+  "end": "",
+  "url": "https://hanepoti.booth.pm/items/7971497",
+  "report": "https://x.com/muratrpg/status/2072592481422811578?a=20tO3woIpvZs6X5xjz0&s=20",
+  "system": "クトゥルフ神話TRPG",
+  "character": "九石 櫂",
+  "favorite": false,
+  "reportImage": "reports/aun.jpe",
+  "ending": "シナリオクリア 両生還",
+  "members": [
+    {
+      "role": "PC2",
+      "player": "かがり",
+      "character": "桜庭 裕斗"
+    }
+  ],
+  "comment": ""
+},
 ];
 /*
   ▼ 新規シナリオ追加用テンプレート

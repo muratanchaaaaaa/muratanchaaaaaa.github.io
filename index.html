@@ -6798,5 +6798,399 @@ function all(){
 <script>
 (()=>{let count=0,last=0;document.addEventListener('click',e=>{const star=e.target.closest('.secret-star');if(!star)return;const now=Date.now();if(now-last>1600)count=0;last=now;if(++count===5){count=0;location.href='SPARKS-ARCADE.html';}});})();
 </script>
+<!-- ===== SPARKS：ランダム探索者・シークレット演出 完全版 ===== -->
+<style>
+/* ===== RANDOM：横位置調整 ===== */
+.stage .rail .arrows {
+  --random-x: 0px; /* PC：増やすと右へ */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 950px), (max-aspect-ratio: 1/1) {
+  .stage .rail .arrows {
+    --random-x: 0px; /* スマホ：増やすと右へ */
+  }
+}
+.stage .rail .arrows .random-encounter {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 6px;
+  margin: 0 auto 0 var(--random-x);
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #c5c7ce;
+  transform: none;
+  font: 11px monospace;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+.stage .rail .arrows .random-encounter:hover,
+.stage .rail .arrows .random-encounter:focus-visible {
+  color: var(--accent);
+  background: transparent;
+  transform: none;
+}
+.random-encounter .random-star {
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1;
+}
+/* ===== SECRET：レインボーむらたん ===== */
+#spkSecret {
+  --rainbow: linear-gradient(120deg,#ff244c,#ff9629,#fff44b,#81ff00,#00ddff,#5968ff,#ec43ff);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(760px,92vw);
+  max-width: 92vw;
+  max-height: 90dvh;
+  padding: clamp(18px,4vw,36px);
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: linear-gradient(#151519,#151519) padding-box,var(--rainbow) border-box;
+  color: #f1efe7;
+  overflow: auto;
+  isolation: isolate;
+  box-shadow: 0 24px 80px #0009;
+}
+#spkSecret::backdrop { background: #090a10df; backdrop-filter: blur(5px); }
+#spkSecret .secret-kicker { font: 11px/1.5 monospace; letter-spacing: 2px; }
+#spkSecret .secret-title {
+  font: italic 900 clamp(29px,7vw,76px)/1 Arial,sans-serif;
+  letter-spacing: -.06em;
+  margin: 12px 0;
+  background: var(--rainbow);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+#spkSecret .secret-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  height: clamp(170px,32vh,320px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #202129;
+}
+#spkSecret .secret-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--rainbow);
+  clip-path: polygon(35% 0,100% 0,100% 100%,0 100%);
+}
+#spkSecret .secret-visual::after {
+  content: '✦';
+  position: absolute;
+  right: -15px;
+  top: -55px;
+  color: #ffffff38;
+  font-size: clamp(200px,42vw,440px);
+  line-height: 1;
+  z-index: -1;
+}
+#spkSecret .secret-number {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font: italic 900 clamp(44px,10vw,100px)/1 Arial;
+  color: #ffffff88;
+}
+#spkSecret img {
+  display: block;
+  width: auto;
+  height: 76%;
+  max-width: 65%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 15px #0006);
+}
+#spkSecret[open].secret-spin img {
+  animation: spkSecretSpin .8s cubic-bezier(.18,.8,.3,1) both;
+}
+@keyframes spkSecretSpin {
+  0% { transform: translateX(600px) rotate(2160deg) scale(.5); }
+  80% { transform: translateX(0) rotate(360deg) scale(1); }
+  100% { transform: translateX(0) rotate(0deg) scale(1); }
+}
+#spkSecret .secret-name { font: italic 900 clamp(32px,8vw,65px)/1 Arial; margin: 14px 0 4px; }
+#spkSecret .secret-jp { font-weight: bold; font-size: 18px; }
+#spkSecret .secret-meta { font: 11px/1.8 monospace; letter-spacing: 1px; margin: 12px 0; }
+#spkSecret .secret-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#spkSecret .secret-actions button {
+  flex: 1 1 140px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: #f1efe7;
+  background: #22242d;
+  border: 1px solid #ffffff50;
+  font: bold 11px monospace;
+  letter-spacing: 1px;
+}
+#spkSecret .secret-actions button:hover { border-color: #fff; }
+#spkSecret .secret-actions button:first-child { background: var(--rainbow); color: #151519; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  #spkSecret[open].secret-spin img { animation: none !important; }
+}
+body.no-motion #spkSecret img { animation: none !important; }
+</style>
+<script>
+(() => {
+  /* ===== 抽選設定 ===== */
+  const SECRET_RATE = 0.01; // 1％。テスト時は 1 にすると必ず出現
+  const SECRET_IMAGE = 'images/muratan.png';
+  const stage = document.getElementById('stage');
+  const arrows = stage?.querySelector('.rail .arrows');
+  if (!arrows || typeof characters === 'undefined' ||
+      !characters.length || typeof render !== 'function') return;
+  if (document.getElementById('spkSecret')) return;
+
+  // 以前のRANDOMボタンがあれば置き換える（重複防止）
+  document.querySelectorAll('.random-encounter').forEach(b => b.remove());
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'random-encounter';
+  button.setAttribute('aria-label','ランダム探索者');
+  button.title = 'ランダム探索者';
+  button.innerHTML = '<span class="random-star" aria-hidden="true">⤨</span><span>RANDOM</span>';
+  arrows.prepend(button);
+
+  // 探索者データには追加せず、独立したレア演出画面を作る
+  const secret = document.createElement('dialog');
+  secret.id = 'spkSecret';
+  secret.setAttribute('aria-labelledby','spkSecretTitle');
+  secret.innerHTML = `
+    <div class="secret-kicker">SPARKS / RANDOM ENCOUNTER / ???</div>
+    <div id="spkSecretTitle" class="secret-title">SECRET FOUND!</div>
+    <div class="secret-visual">
+      <span class="secret-number">???</span>
+      <img alt="むらたんの自画像">
+    </div>
+    <div class="secret-name">MURATAN</div>
+    <div class="secret-jp">むらたんです！ ✦</div>
+    <div class="secret-meta">SECRET CHARACTER / BURNING ROLEPLAYER<br>ENCOUNTER RATE : 1.00%<br>CHROMA : RAINBOW / 450 RPM</div>
+    <div class="secret-actions">
+      <button type="button" data-reroll>⤨ RANDOM AGAIN</button>
+      <button type="button" data-close>× CLOSE</button>
+    </div>`;
+  document.body.append(secret);
+  const img = secret.querySelector('img');
+  img.src = SECRET_IMAGE;
+
+  function normalEncounter(excludeCurrent = true) {
+    const count = characters.length;
+    const index = excludeCurrent && count > 1
+      ? (current + 1 + Math.floor(Math.random() * (count - 1))) % count
+      : Math.floor(Math.random() * count);
+    render(index);
+  }
+  function draw() {
+    if (Math.random() < SECRET_RATE) {
+      secret.classList.remove('secret-spin');
+      secret.showModal();
+      void img.offsetWidth;
+      secret.classList.add('secret-spin');
+    } else {
+      normalEncounter();
+    }
+  }
+  button.addEventListener('click', draw);
+  secret.querySelector('[data-reroll]').addEventListener('click', () => {
+    secret.close();
+    normalEncounter();
+  });
+  secret.querySelector('[data-close]').addEventListener('click', () => secret.close());
+  secret.addEventListener('click', e => { if (e.target === secret) secret.close(); });
+  secret.addEventListener('close', () => {
+    secret.classList.remove('secret-spin');
+    button.focus({preventScroll:true});
+  });
+  // レア画面中、既存の探索者切り替えキーボード操作を止める
+  secret.addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) e.stopPropagation();
+  });
+
+  // 通常アクセス時だけ、通常探索者からランダム選出
+  const params = new URLSearchParams(location.search);
+  if (!params.has('chara') && !params.has('about')) normalEncounter(false);
+})();
+</script>
+<!-- ===== ランダム探索者 完全版ここまで ===== -->
+<style>
+/* ===== 通過シナリオ：卓報告画像を完全に非表示 ===== */
+
+.scenario-history .history-art,
+.scenario-history img {
+  display: none !important;
+}
+</style>
+<!-- ===== SECRET MURATAN：全身表示・中央高速回転 ===== -->
+<style>
+
+/* ===== 最終的な画像の大きさ・位置 ===== */
+#spkSecret .secret-visual > img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 70%;
+  height: 90%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  animation: none !important;
+}
+
+/* 演出中は本体を隠す */
+#spkSecret .secret-visual > img.secret-waiting {
+  visibility: hidden;
+}
+
+/* ===== 高速回転する演出専用むらたん ===== */
+#spkSecret .secret-flying-muratan {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  transform-origin: center;
+  animation: none !important;
+  z-index: 99999;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 15px #0006);
+}
+
+</style>
+
+<script>
+(() => {
+  const modal = document.getElementById('spkSecret');
+  if (!modal) return;
+
+  const img = modal.querySelector('.secret-visual > img');
+  if (!img) return;
+
+  /* ===== 演出調整 ===== */
+
+  const DURATION = 800;   // 回転時間（ミリ秒）
+  const ROTATIONS = 6;    // 回転数
+  const BIG_SCALE = 2.2;  // 最大拡大率
+
+  let flying = null;
+
+  function cleanup() {
+    if (flying) {
+      const old = flying;
+      flying = null;
+      old.remove();
+    }
+    img.classList.remove('secret-waiting');
+  }
+
+  function playEntrance() {
+    cleanup();
+
+    if (
+      document.body.classList.contains('no-motion') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return;
+
+    const rect = img.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    const dx = window.innerWidth / 2
+      - (rect.left + rect.width / 2);
+
+    const dy = window.innerHeight / 2
+      - (rect.top + rect.height / 2);
+
+    const clone = img.cloneNode(false);
+
+    clone.className = 'secret-flying-muratan';
+    clone.removeAttribute('id');
+    clone.setAttribute('aria-hidden', 'true');
+
+    Object.assign(clone.style, {
+      left: rect.left + 'px',
+      top: rect.top + 'px',
+      width: rect.width + 'px',
+      height: rect.height + 'px'
+    });
+
+    img.classList.add('secret-waiting');
+    modal.appendChild(clone);
+    flying = clone;
+
+    const motion = clone.animate([
+      {
+        transform: `translate(${dx}px,${dy}px)
+                    scale(.15)
+                    rotate(0deg)`,
+        offset: 0
+      },
+      {
+        transform: `translate(${dx}px,${dy}px)
+                    scale(${BIG_SCALE})
+                    rotate(${ROTATIONS * 120}deg)`,
+        offset: .25
+      },
+      {
+        transform: `translate(${dx * .4}px,${dy * .4}px)
+                    scale(1.4)
+                    rotate(${ROTATIONS * 270}deg)`,
+        offset: .7
+      },
+      {
+        transform: `translate(0px,0px)
+                    scale(1)
+                    rotate(${ROTATIONS * 360}deg)`,
+        offset: 1
+      }
+    ], {
+      duration: DURATION,
+      easing: 'cubic-bezier(.2,.65,.3,1)',
+      fill: 'forwards'
+    });
+
+    motion.onfinish = () => {
+      if (flying === clone) cleanup();
+    };
+  }
+
+  /* シークレット画面が開くたびに演出を再生 */
+  const observer = new MutationObserver(() => {
+    if (modal.open) {
+      playEntrance();
+    } else {
+      cleanup();
+    }
+  });
+
+  observer.observe(modal, {
+    attributes: true,
+    attributeFilter: ['open']
+  });
+
+  modal.addEventListener('close', cleanup);
+})();
+</script>
+<!-- ===== SECRET MURATAN：演出調整ここまで ===== -->
 </body>
 </html>
