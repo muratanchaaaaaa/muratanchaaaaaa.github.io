@@ -3229,6 +3229,7 @@ footer {
   display: none;
 }
 .stage .gridlines {
+  z-index: -3;
   background: repeating-linear-gradient(90deg,transparent 0 99px,#80808018 99px 100px),repeating-linear-gradient(0deg,transparent 0 99px,#80808018 99px 100px);
 }
 .stage .topline {
@@ -3875,7 +3876,7 @@ white-space: nowrap;
     grid-template-columns: minmax(0,1fr);
     grid-template-rows: 52px minmax(0,1fr) 35px;
     gap: 0;
-    background: repeating-linear-gradient(90deg,transparent 0 59px,#ffffff0c 59px 60px),repeating-linear-gradient(0deg,transparent 0 59px,#ffffff0c 59px 60px),linear-gradient(112deg,#141519 0 28%,var(--poster-color) 28% 74%,#141519 74%);
+    background: linear-gradient(112deg,#141519 0 28%,var(--poster-color) 28% 74%,#141519 74%);
   }
   .stage .hero:before,.stage .hero:after {
     z-index: 0;
@@ -4869,7 +4870,7 @@ img {
   .stage .hero {
     height: clamp(490px,131vw,1120px);
     grid-template-rows: 36px minmax(0,1fr) 38px;
-    background: repeating-linear-gradient(90deg,transparent 0 59px,#ffffff0c 59px 60px),repeating-linear-gradient(0deg,transparent 0 59px,#ffffff0c 59px 60px),#141519;
+    background: #141519;
   }
   .stage .hero::before {
     background: var(--poster-color);
@@ -6653,6 +6654,73 @@ body:not(.no-motion) #hero.enter :is(.art-star,.art-star-large,.signal-slash,.mo
 
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
+<style id="overdrive-style">
+/* SPARKS / CHROMATIC OVERDRIVE — independent decorative layer */
+#od-panel{position:fixed;right:12px;bottom:58px;z-index:30;color:#eee;font:11px/1.5 monospace;background:#151619;border:1px solid #ffffff45;box-shadow:0 8px 24px #0005;max-width:calc(100vw - 24px)}
+#od-panel summary{cursor:pointer;padding:8px 12px;letter-spacing:1px;color:#eee;list-style:none;border-left:3px solid var(--accent)}
+#od-panel summary::-webkit-details-marker{display:none}#od-panel summary:before{content:'✦ ';color:var(--accent)}
+#od-panel .od-controls{padding:9px 12px;display:grid;gap:8px;border-top:1px solid #ffffff25}#od-panel label{display:flex;align-items:center;gap:8px}#od-panel input{accent-color:var(--accent)}#od-panel button{background:#25272d;border:1px solid #ffffff35;color:white;padding:5px;font:inherit}
+#stage .od-layer{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;color:#fff}
+.od-grid,.od-light,.od-id,.od-editorial,.od-flash{display:none}
+body.od-grid-on .od-grid,body.od-light-on .od-light,body.od-id-on .od-id,body.od-editorial-on .od-editorial{display:block}
+.od-grid{position:absolute;inset:7% 3% 6%;background:linear-gradient(90deg,#ffffff12 1px,transparent 1px),linear-gradient(#ffffff12 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent 12%,black 38%,black 58%,transparent 75%);opacity:.45}
+.od-cross{position:absolute;font:9px/1.5 monospace;letter-spacing:1px;white-space:pre;color:#fff9}.od-cross:before{content:'+';font:24px monospace;margin-right:7px;vertical-align:middle}.od-cross.a{top:17%;left:39%}.od-cross.b{bottom:19%;left:58%}.od-cross.c{top:64%;left:28%}
+.od-light{position:absolute;inset:0;background:linear-gradient(109deg,transparent 43.8%,#fff5 43.9%,transparent 44.05%,transparent 48%,#fff0 48%,#fff2 50%,#fff0 53%,transparent 53.2%);mix-blend-mode:screen;opacity:.65}
+.od-light:after{content:'';position:absolute;left:58%;top:14%;width:8px;height:8px;background:white;transform:rotate(45deg);box-shadow:0 0 14px white}
+.od-id{position:absolute;top:14%;right:5.6%;left:auto;font:8px/1.55 monospace;letter-spacing:1.8px;color:#8e9097;z-index:1;text-align:right;opacity:.78}.od-id .od-barcode{display:none}
+#info .od-editorial{margin:9px 0 0;font:9px/1.5 monospace;letter-spacing:1.4px;color:#777;border-top:1px solid #8885;padding-top:6px}#info .od-editorial b{float:right;color:var(--accent)}
+.od-flash{position:absolute;inset:0;z-index:0;background:linear-gradient(110deg,transparent 35%,#fff4 49%,transparent 63%);transform:translateX(-110%)}
+body.od-motion-on:not(.no-motion) #stage.od-enter .od-flash{display:block;animation:od-sweep .72s cubic-bezier(.2,.7,.2,1) both}
+body.od-motion-on:not(.no-motion) #stage.od-enter .od-id{animation:od-reveal .65s .15s both}
+body.od-motion-on:not(.no-motion) #stage.od-enter .od-editorial{animation:od-reveal .5s .25s both}
+@keyframes od-sweep{to{transform:translateX(110%)}}@keyframes od-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:950px),(max-aspect-ratio:1/1){.od-id{display:none}.od-grid{inset:0 0 28%;mask-image:linear-gradient(black,transparent)}.od-light{background:linear-gradient(110deg,transparent 43%,#fff2 43.2%,transparent 44%);opacity:.5}.od-cross.a{left:8%;top:22%}.od-cross.b,.od-cross.c{display:none}#od-panel{bottom:76px}#od-panel summary{padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){#stage .od-flash,#stage .od-id,#stage .od-editorial{animation:none!important}.od-flash{display:none!important}}
+
+/* CHARACTER SHEET / fixed ID independent of cast order */
+#info .od-editorial{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}#info .od-editorial b{float:none}.od-mobile-sheet{font:9px/1.4 monospace;letter-spacing:.05em;margin-top:5px;color:inherit;text-shadow:0 1px 3px #0008}
+@media(max-width:950px),(max-aspect-ratio:1/1){#stage .od-id{display:none}.od-mobile-sheet{font-size:clamp(8px,1.1vw,12px)}}
+</style>
+<style id="record-double-barcode">
+/* ===== 右上：薄い二段バーコード ===== */
+.stage .signal-top .record-bars {display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:12px;color:#17171d;opacity:.18;pointer-events:none}
+.record-bars svg {display:block;width:clamp(100px,10vw,176px);height:19px;overflow:hidden}
+.record-bars svg:first-child {width:clamp(80px,8vw,140px);height:15px}
+.record-bars .record-bar-id {font:8px/1.2 monospace;letter-spacing:2px;opacity:.85}
+@media(max-width:950px),(max-aspect-ratio:1/1){.stage .signal-top .record-bars{display:none}}
+@media(max-height:740px){.record-bars svg{height:12px}.record-bars svg:first-child{height:10px}.stage .signal-top .record-bars{gap:4px;margin-top:6px}}
+</style>
+<style id="technical-grid-refinement">
+/* 装飾専用：細線・計測目盛り・十字マーカー。レイアウトには影響しない */
+#stage .od-grid {mask-image:none;opacity:1;background:none;inset:0;}
+#stage .od-grid > .od-cross {display:none;}
+#stage .tech-drawing {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#stage .tech-drawing .tech-line {fill:none;stroke:currentColor;stroke-width:.8;vector-effect:non-scaling-stroke;}
+#stage .tech-drawing .tech-label {fill:currentColor;font:7px monospace;letter-spacing:1px;}
+#stage .tech-drawing .light {color:#fff;opacity:.31;}
+#stage .tech-drawing .dark {color:#202229;opacity:.24;}
+@media(max-width:950px),(max-aspect-ratio:1/1){#stage .tech-drawing {display:none;}.stage .hero .art-main {background-image:linear-gradient(#ffffff45,#ffffff45),linear-gradient(#ffffff45,#ffffff45),linear-gradient(#ffffff35,#ffffff35),linear-gradient(#ffffff35,#ffffff35);background-size:18px 1px,1px 18px,18px 1px,1px 18px;background-repeat:no-repeat;background-position:8% 22%,calc(8% + 8px) calc(22% - 8px),92% 46%,calc(92% + 8px) calc(46% - 8px);}}
+@media(min-width:951px) and (min-aspect-ratio:1001/1000){.tech-mobile{display:none;}}
+</style>
+<style id="record-motion">
+#stage .tech-drawing .light{opacity:.22}#stage .tech-drawing .dark{opacity:.19}
+#stage .height-record{opacity:.20}#stage .height-record text{fill:currentColor;font:7px monospace;letter-spacing:.5px}#stage .height-record path{fill:none;stroke:currentColor;stroke-width:.75;vector-effect:non-scaling-stroke}
+#stage .height-record .height-value{font-size:11px;font-weight:bold}#stage .height-record .height-marker{stroke-width:1.5}
+body:not(.no-motion) #stage .record-animate .tech-line{stroke-dasharray:1800;animation:recordDraw .8s ease-out both}body:not(.no-motion) #stage .record-animate .tech-label{animation:techTextFade .65s .16s both}body:not(.no-motion) #stage .record-animate .height-record{animation:heightFade .65s .12s both}body:not(.no-motion) #stage .record-animate .height-fill{transform-box:fill-box;transform-origin:bottom;animation:recordRise .65s cubic-bezier(.2,.8,.2,1) both}body:not(.no-motion) .record-bars.record-animate{animation:barcodeFade .65s .12s both}body:not(.no-motion) #stage .od-id.record-animate{animation:recordFade .65s .12s both}
+@keyframes recordDraw{from{stroke-dashoffset:1800;opacity:0}to{stroke-dashoffset:0;opacity:1}}@keyframes recordFade{from{opacity:0;transform:translateY(4px)}to{opacity:.78;transform:translateY(0)}}@keyframes techTextFade{from{opacity:0}to{opacity:1}}@keyframes heightFade{from{opacity:0}to{opacity:.20}}@keyframes barcodeFade{from{opacity:0}to{opacity:.18}}@keyframes recordRise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#stage .record-animate *,#stage .record-animate{animation:none!important}}
+</style><style id="distributed-height-final">#stage .od-id{display:none!important} #stage .height-record .height-value{font-size:10px} </style>
+
+<style id="paper-grid-final">
+@media(min-width:951px) and (min-aspect-ratio:1001/1000) {
+  #stage > .gridlines { z-index:-3; background-size:64px 64px; background-image:linear-gradient(to right,#80808018 1px,transparent 1px),linear-gradient(to bottom,#80808018 1px,transparent 1px); }
+  #stage > .poster-band { background-image:linear-gradient(to right,#14141812 1px,transparent 1px),linear-gradient(to bottom,#14141812 1px,transparent 1px); background-size:64px 64px; }
+}
+@media(max-width:950px),(max-aspect-ratio:1/1) {
+  #stage > .gridlines { display:none!important; }
+  #stage > .poster-band { background-image:none!important; }
+}
+</style>
 </head>
 <body>
 <header><div class="logo">SPARKS<b>✳</b><small>むらたんのきらめきたち</small></div><aside class="header-attention" aria-label="ネタバレに関する注意事項"><div class="attention-head"><span class="attention-symbol" aria-hidden="true">✦</span> ATTENTION <span class="attention-sub">/ SPOILER WARNING</span></div><div class="attention-ja">本サイトはシナリオのネタバレを含みます。<br>詳細は自己責任でご閲覧ください。<span class="attention-note">閲覧前にご確認ください / VIEW AT YOUR OWN RISK</span></div></aside><nav><button id="aboutNav">サイト案内<small>ABOUT</small></button><button id="profileNav">自己紹介<small>PROFILE</small></button><button class="active" id="selectNav" aria-current="page">探索者<small>INVESTIGATORS</small></button><button id="displayNav">ディスプレイ<small>DISPLAY</small></button><button id="sessionsNav">通過記録<small>SCENARIO LOG</small></button></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-extra" aria-hidden="true"><div class="right-wedge"></div><div class="corner-accent"></div><div class="number-stripe"></div></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="profile-sparkle" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M200 0 Q200 300 400 300 Q200 300 200 600 Q200 300 0 300 Q200 300 200 0Z"/></svg></div><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE<span class="profile-warning">✦ ネタバレの可能性あり / 閲覧注意</span></span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all"><span class="all-ja">✦ 探索者一覧 <span aria-hidden="true">↗</span></span><small>VIEW ALL CHARACTERS</small></button><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div></aside><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><div class="site-bottom-dock" id="siteBottomDock"><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● STILL EXPLORING</span></footer></div><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
@@ -6715,7 +6783,7 @@ function buildExpressions(c){const strip=$('quickStrip');strip.replaceChildren()
 function openExpression(c,item,trigger){const popup=$('expressionPopup');$('expressionTitle').textContent=item.name||'表情差分';$('expressionImage').replaceChildren(picture(item.image,item.name||'表情差分',()=>el('div','画像を読み込めません：'+item.image,'expression-error')));popup.showModal();trigger.classList.add('chosen');popup.addEventListener('close',()=>{trigger.classList.remove('chosen');$('expressionImage').replaceChildren();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true})}
 $('expressionPopup').addEventListener('click',()=>$('expressionPopup').close());
 
-function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb');b.type='button';b.setAttribute('aria-label',c.name);const firstKey=String(c.first).toUpperCase(),nameKey=String(c.name||'');const defaultThumb={KAI:1.75,TSUBASA:1.50,ARUTO:1.85}[firstKey];const namedThumb=/奏/.test(nameKey)?{zoom:1.70,y:7}:/将嗣/.test(nameKey)?{zoom:1.50,y:-4}:null;if(defaultThumb){b.style.setProperty('--thumb-zoom',String(defaultThumb));b.style.setProperty('--thumb-base-zoom',String(defaultThumb))}if(namedThumb){b.style.setProperty('--thumb-zoom',String(namedThumb.zoom));b.style.setProperty('--thumb-base-zoom',String(namedThumb.zoom));b.style.setProperty('--thumb-y',namedThumb.y+'%')}if(Number.isFinite(c.thumbZoom)&&c.thumbZoom>0){b.style.setProperty('--thumb-zoom',String(c.thumbZoom));b.style.setProperty('--thumb-base-zoom',String(c.thumbZoom))}if(Number.isFinite(c.thumbBaseZoom)&&c.thumbBaseZoom>0)b.style.setProperty('--thumb-base-zoom',String(c.thumbBaseZoom));if(typeof c.thumbPosition==='string'&&/^\d+(?:\.\d+)?%$/.test(c.thumbPosition))b.style.setProperty('--thumb-position',c.thumbPosition);if(Number.isFinite(c.thumbTop)&&c.thumbTop>=0)b.style.setProperty('--thumb-top',Math.min(c.thumbTop,18)+'px');const kai=firstKey==='KAI';for(const [key,prop,fallback] of [['thumbX','--thumb-x',kai?12:0],['thumbY','--thumb-y',Number.isFinite(namedThumb?.y)?namedThumb.y:(kai?-20:0)]]){const v=Number.isFinite(c[key])?c[key]:fallback;b.style.setProperty(prop,Math.max(-60,Math.min(60,v))+'%')}const surface=el('div',undefined,'thumb-surface'),pop=el('div',undefined,'thumb-pop');surface.append(picture(c.thumbnail||c.image,c.name,()=>placeholder(c)));const front=picture(c.thumbnail||c.image,'',()=>el('span'));pop.append(front);pop.setAttribute('aria-hidden','true');const ns='http://www.w3.org/2000/svg',frame=document.createElementNS(ns,'svg');frame.setAttribute('class','thumb-frame-svg');frame.setAttribute('viewBox','0 0 100 100');frame.setAttribute('preserveAspectRatio','none');frame.setAttribute('aria-hidden','true');for(const [d,cl] of [['M0 0 H86 Q90 11 100 17 V100 H14 Q10 89 0 83 Z','outline'],['M1 1 V82','accent-line']]){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cl);p.setAttribute('fill','none');p.setAttribute('stroke',cl==='outline'?'currentColor':'var(--accent)');p.setAttribute('stroke-width',cl==='outline'?'2':'4');p.setAttribute('vector-effect','non-scaling-stroke');frame.append(p)}const sparkle=el('span','✦','thumb-sparkle');sparkle.setAttribute('aria-hidden','true');surface.prepend(sparkle);b.append(surface,frame,pop,el('div',undefined,'thumb-shade'),el('strong',c.name));b.onclick=()=>render(i);$('thumbs').append(b)});const key=new URLSearchParams(location.search).get("chara");const target=key?characters.findIndex(c=>[c.slug,c.first,c.name].some(v=>typeof v==="string"&&v.toLowerCase()===key.toLowerCase())):-1;render(target>=0?target:0);if(key&&target<0){const notice=el("div","指定された探索者はまだ登録されていません。","navigation-notice");document.body.append(notice);setTimeout(()=>notice.remove(),6500)}}function showModal(dossier=false,roster=false){modal.classList.toggle('roster',roster);modal.classList.toggle('dossier',dossier);if(!modal.open)modal.showModal();modal.scrollTop=0}function profile(){
+function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb');b.type='button';b.setAttribute('aria-label',c.name);const firstKey=String(c.first).toUpperCase(),nameKey=String(c.name||'');const defaultThumb={KAI:1.75,TSUBASA:1.50,ARUTO:1.85}[firstKey];const namedThumb=/奏/.test(nameKey)?{zoom:1.20,y:8}:/将嗣/.test(nameKey)?{zoom:1.24,y:-4}:null;if(defaultThumb){b.style.setProperty('--thumb-zoom',String(defaultThumb));b.style.setProperty('--thumb-base-zoom',String(defaultThumb))}if(namedThumb){b.style.setProperty('--thumb-zoom',String(namedThumb.zoom));b.style.setProperty('--thumb-base-zoom',String(namedThumb.zoom));b.style.setProperty('--thumb-y',namedThumb.y+'%')}if(Number.isFinite(c.thumbZoom)&&c.thumbZoom>0){b.style.setProperty('--thumb-zoom',String(c.thumbZoom));b.style.setProperty('--thumb-base-zoom',String(c.thumbZoom))}if(Number.isFinite(c.thumbBaseZoom)&&c.thumbBaseZoom>0)b.style.setProperty('--thumb-base-zoom',String(c.thumbBaseZoom));if(typeof c.thumbPosition==='string'&&/^\d+(?:\.\d+)?%$/.test(c.thumbPosition))b.style.setProperty('--thumb-position',c.thumbPosition);if(Number.isFinite(c.thumbTop)&&c.thumbTop>=0)b.style.setProperty('--thumb-top',Math.min(c.thumbTop,18)+'px');const kai=firstKey==='KAI';for(const [key,prop,fallback] of [['thumbX','--thumb-x',kai?12:0],['thumbY','--thumb-y',Number.isFinite(namedThumb?.y)?namedThumb.y:(kai?-20:0)]]){const v=Number.isFinite(c[key])?c[key]:fallback;b.style.setProperty(prop,Math.max(-60,Math.min(60,v))+'%')}const surface=el('div',undefined,'thumb-surface'),pop=el('div',undefined,'thumb-pop');surface.append(picture(c.thumbnail||c.image,c.name,()=>placeholder(c)));const front=picture(c.thumbnail||c.image,'',()=>el('span'));pop.append(front);pop.setAttribute('aria-hidden','true');const ns='http://www.w3.org/2000/svg',frame=document.createElementNS(ns,'svg');frame.setAttribute('class','thumb-frame-svg');frame.setAttribute('viewBox','0 0 100 100');frame.setAttribute('preserveAspectRatio','none');frame.setAttribute('aria-hidden','true');for(const [d,cl] of [['M0 0 H86 Q90 11 100 17 V100 H14 Q10 89 0 83 Z','outline'],['M1 1 V82','accent-line']]){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cl);p.setAttribute('fill','none');p.setAttribute('stroke',cl==='outline'?'currentColor':'var(--accent)');p.setAttribute('stroke-width',cl==='outline'?'2':'4');p.setAttribute('vector-effect','non-scaling-stroke');frame.append(p)}const sparkle=el('span','✦','thumb-sparkle');sparkle.setAttribute('aria-hidden','true');surface.prepend(sparkle);b.append(surface,frame,pop,el('div',undefined,'thumb-shade'),el('strong',c.name));b.onclick=()=>render(i);$('thumbs').append(b)});const key=new URLSearchParams(location.search).get("chara");const target=key?characters.findIndex(c=>[c.slug,c.first,c.name].some(v=>typeof v==="string"&&v.toLowerCase()===key.toLowerCase())):-1;render(target>=0?target:0);if(key&&target<0){const notice=el("div","指定された探索者はまだ登録されていません。","navigation-notice");document.body.append(notice);setTimeout(()=>notice.remove(),6500)}}function showModal(dossier=false,roster=false){modal.classList.toggle('roster',roster);modal.classList.toggle('dossier',dossier);if(!modal.open)modal.showModal();modal.scrollTop=0}function profile(){
  const c=characters[current],body=$('modalbody');
  body.replaceChildren(el('div','/// CHARACTER INTELLIGENCE  /  '+pad(current+1),'dossier-kicker'));
  const head=el('div',undefined,'detailhead');
@@ -7262,6 +7330,28 @@ body.no-motion #spkSecret img { animation: none !important; }
 <script>
 /* 探索者サムネイル：画面回転時のスクロール軸を補正 */
 (()=>{const t=document.getElementById('thumbs');if(!t)return;const mq=matchMedia('(max-width:950px), (max-aspect-ratio:1/1)');mq.addEventListener('change',()=>requestAnimationFrame(()=>{const b=t.querySelector('.selected');t.scrollLeft=0;t.scrollTop=0;if(!b)return;const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect();if(getComputedStyle(t).flexDirection==='row')t.scrollLeft=br.left-tr.left-(t.clientWidth-br.width)/2;else t.scrollTop=br.top-tr.top-(t.clientHeight-br.height)/2;}));})();
+</script>
+<script id="overdrive-script">
+(()=>{const stage=document.getElementById('stage'),info=document.getElementById('info'),file=document.getElementById('fileNo');if(!stage||!info||!file)return;
+document.body.classList.add('od-grid-on','od-id-on','od-editorial-on');
+const layer=document.createElement('div');layer.className='od-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="od-grid"><svg class="tech-drawing" viewBox="0 0 1000 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g class="light"><path class="tech-line" d="M205 68h26m-13-13v26 M352 100h-28v35 M355 122h34m-17-12v24 M328 604h-24v-24 M635 92h30v30 M620 560h24m-12-12v24 M610 617h45v-24"/><text class="tech-label" x="238" y="71"></text></g><g class="dark"><path class="tech-line" d="M755 40h-17v17 M965 145h-27m13-13v26 M720 103h30m-15-15v30 M945 38h24v24 M947 176h22v-15"/><text class="tech-label" x="780" y="164"></text></g></svg></div><div class="od-id"><span class="od-code"></span><div class="od-barcode"></div></div>';stage.prepend(layer);
+const editorial=document.createElement('div');editorial.className='od-editorial';editorial.innerHTML='<span class="od-sheet"></span><b>◇ SPK / RECORD</b>';info.append(editorial);
+const defaults={AKIHO:'11796774',KAI:'14390368',TSUBASA:'14903246'};
+function sync(){if(typeof characters==='undefined'||!characters[current])return;const c=characters[current],raw=Object.hasOwn(c,'sheetId')?c.sheetId:defaults[String(c.first).toUpperCase()],id=String(raw??'').trim(),valid=/^\d+$/.test(id);layer.querySelector('.od-code').textContent='SPK / '+String(current+1).padStart(3,'0')+' / VISUAL ID';editorial.querySelector('.od-sheet').textContent=valid?'CHARACTER SHEET / '+id:'CHARACTER SHEET / —';const old=stage.querySelector('.od-mobile-sheet');if(old)old.remove();const target=stage.querySelector('.mobile-poster-identity');if(target&&valid){const m=document.createElement('div');m.className='od-mobile-sheet';m.textContent='CHARACTER SHEET / '+id;target.append(m)} }
+new MutationObserver(sync).observe(file,{childList:true,subtree:true,characterData:true});sync();})();
+</script>
+<script id="record-double-barcode-script">
+(()=>{const top=document.querySelector('.stage .signal-top'),file=document.getElementById('fileNo');if(!top||!file)return;
+const wrap=document.createElement('div');wrap.className='record-bars';wrap.setAttribute('aria-hidden','true');top.append(wrap);
+const defaults={AKIHO:'11796774',KAI:'14390368',TSUBASA:'14903246'};
+function bars(seed){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 180 25');svg.setAttribute('preserveAspectRatio','none');let n=2166136261;for(const c of seed)n=Math.imul(n^c.charCodeAt(0),16777619)>>>0;let x=0;while(x<180){n=(Math.imul(n,1664525)+1013904223)>>>0;const w=1+((n>>>16)%4),r=document.createElementNS(svg.namespaceURI,'rect');r.setAttribute('x',x);r.setAttribute('width',Math.min(w,180-x));r.setAttribute('height',25);r.setAttribute('fill','currentColor');svg.append(r);x+=w+1+((n>>>24)%3)}return svg}
+function sync(){if(typeof characters==='undefined'||!characters[current])return;const c=characters[current],id=String(Object.hasOwn(c,'sheetId')?c.sheetId??'':defaults[String(c.first).toUpperCase()]??'').trim(),valid=/^\d+$/.test(id),key=String(c.slug||c.first||c.name||'SPARKS');const label=document.createElement('span');label.className='record-bar-id';label.textContent=valid?id:'VISUAL ARCHIVE';wrap.replaceChildren(bars(key+'/archive'),bars(valid?id:key+'/visual'),label)}
+new MutationObserver(sync).observe(file,{childList:true,characterData:true,subtree:true});sync();})();
+</script>
+<script id="physical-record-sync">
+(()=>{const stage=document.getElementById('stage'),file=document.getElementById('fileNo');if(!stage||!file)return;
+function sync(){for(const e of [stage.querySelector('.tech-drawing'),stage.querySelector('.record-bars')]){if(!e)continue;e.classList.remove('record-animate');void e.getBoundingClientRect();if(!document.body.classList.contains('no-motion'))e.classList.add('record-animate')}}
+new MutationObserver(sync).observe(file,{childList:true,subtree:true,characterData:true});sync();})();
 </script>
 </body>
 </html>
