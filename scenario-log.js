@@ -206,6 +206,59 @@ const scenarioLog = [
   ],
   "comment": ""
 },
+{
+  "title": "父の不倫に感謝しています",
+  "status": "未通過",
+  "pcType": "新規",
+  "format": "タイマン",
+  "ho": "PC",
+  "start": "2027-01-01",
+  "end": "",
+  "url": "https://nyusayhin.booth.pm/items/5784146",
+  "report": "",
+  "system": "クトゥルフ神話TRPG",
+  "character": "",
+  "favorite": false,
+  "reportImage": "",
+  "ending": "",
+  "members": [
+    {
+      "role": "KPC",
+      "player": "透子",
+      "character": ""
+    }
+  ],
+  "comment": ""
+},
+{
+  "title": "墓穴に納まる",
+  "status": "未通過",
+  "pcType": "新規",
+  "format": "2PL",
+  "ho": "HO2",
+  "start": "2027-04-03",
+  "end": "2027-04-12",
+  "url": "https://vat0uq.booth.pm/items/3790406",
+  "report": "",
+  "system": "クトゥルフ神話TRPG",
+  "character": "",
+  "favorite": false,
+  "reportImage": "",
+  "ending": "",
+  "members": [
+    {
+      "role": "KP",
+      "player": "凍雨刃",
+      "character": ""
+    },
+    {
+      "role": "HO1 うつくしい妻",
+      "player": "ざわ",
+      "character": ""
+    }
+  ],
+  "comment": ""
+},
 ];
 /*
   ▼ 新規シナリオ追加用テンプレート
