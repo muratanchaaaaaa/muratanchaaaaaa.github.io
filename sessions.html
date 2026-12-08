@@ -468,4 +468,21 @@ $('sessionDetailClose').addEventListener('click',()=>$('sessionDetail').close())
 
 
 <script src="sparks-footer.js"></script>
+<style>
+/* ===== 通過記録：タグ内の文字を中央に揃える ===== */
+
+.card .tags .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.5;
+}
+
+/* 英数字タグの縦位置を微調整 */
+.card .tag.format,
+.card .tag.ho {
+  padding-top: 4px;
+  padding-bottom: 2px;
+}
+</style>
 </body></html>
