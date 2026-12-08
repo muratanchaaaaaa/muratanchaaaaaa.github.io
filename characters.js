@@ -211,7 +211,8 @@ const characters = [
     "relationships": [],
     "gallery": [],
     "secret": "",
-    "world": ""
+    "world": "",
+    "thumbBaseZoom": 1
   },
   {
     "first": "TSUBASA",
@@ -222,10 +223,10 @@ const characters = [
     "image": "images/TSUBASA.png",
     "thumbnail": "",
     "color": "#FF2800",
-    "thumbBaseZoom": 1.4,
-    "thumbZoom": 1.5,
+    "thumbBaseZoom": 1.44,
+    "thumbZoom": 1.7,
     "thumbPosition": "0%",
-    "thumbTop": 14,
+    "thumbTop": 16,
     "profile": {
       "職業": "白バイ隊員",
       "シナリオ": "火車×ドライブ",
@@ -256,7 +257,8 @@ const characters = [
     "relationships": [],
     "gallery": [],
     "secret": "",
-    "world": ""
+    "world": "",
+    "thumbX": 11
   },
   {
     "first": "ARUTO",
@@ -269,16 +271,16 @@ const characters = [
     "color": "#EFD18B",
     "artScale": 1.1,
     "thumbBaseZoom": 1.75,
-    "thumbZoom": 1.85,
+    "thumbZoom": 2.01,
     "thumbPosition": "0%",
-    "thumbTop": 16,
+    "thumbTop": 44,
     "profile": {
       "職業": "刑事部捜査第一課刑事",
       "シナリオ": "快刀乱魔",
       "HO": "HO2 鳥",
       "年齢": "22歳",
       "身長": "200cm",
-      "好きなもの": "バスケットボール"
+      "好きなもの": "バスケ"
     },
     "personality": {
       "MBTI": "ESFP（仮）",
@@ -304,7 +306,8 @@ const characters = [
     "relationships": [],
     "gallery": [],
     "secret": "",
-    "world": ""
+    "world": "",
+    "thumbX": 8
   },
   {
     "first": "RAIKOU",
@@ -350,7 +353,7 @@ const characters = [
     "first": "MEGURU",
     "last": "ITAGA",
     "name": "板荷 巡",
-    "quote": "「だーいじょうぶです！！能力分かんない内は危ないことはやらないッスよ！マジでラッキー引き寄せるんで、なんとかなります！！」",
+    "quote": "「だーいじょうぶです！！危ないことはやらないッスよ！マジでラッキー引き寄せるんで、なんとかなります！！」",
     "description": "自分の能力は分からないが、自分の目標は見失わない新人エージェント",
     "image": "images/meguru.png",
     "thumbnail": "",
@@ -459,7 +462,11 @@ const characters = [
     "relationships": [],
     "gallery": [],
     "secret": "",
-    "world": ""
+    "world": "",
+    "artScale": 1,
+    "thumbBaseZoom": 1.56,
+    "thumbZoom": 1.7,
+    "thumbTop": 26
   },
   {
     "first": "MIKOTO",
@@ -499,7 +506,8 @@ const characters = [
     "relationships": [],
     "gallery": [],
     "secret": "",
-    "world": ""
+    "world": "",
+    "thumbTop": 8
   },
   {
     "first": "MOMOZONO",
@@ -604,6 +612,11 @@ const characters = [
     ],
     "gallery": [],
     "secret": "",
-    "world": ""
-  }
+    "world": "",
+    "thumbBaseZoom": 1.47,
+    "thumbTop": 40,
+    "thumbX": 0,
+    "thumbZoom": 1.62,
+    "thumbPosition": "1"
+  },
 ];
