@@ -6921,6 +6921,31 @@ function all(){
 <script src="sparks-analysis.js"></script>
 <script src="sparks-footer.js"></script>
 <style>
+@media (max-width: 768px) {
+  .record-number,
+  .hero-number,
+  .bg-number,
+  .investigator-number {
+    color: transparent !important;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18) !important;
+    text-shadow: none !important;
+    filter: none !important;
+    background: none !important;
+    opacity: 0.9;
+  }
+
+  .record-number::before,
+  .record-number::after,
+  .hero-number::before,
+  .hero-number::after,
+  .bg-number::before,
+  .bg-number::after,
+  .investigator-number::before,
+  .investigator-number::after {
+    content: none !important;
+    display: none !important;
+  }
+}
 /* ===== 探索者一覧：背景の巨大英字を非表示 ===== */
 .roster-bg-name {
   display: none !important;
