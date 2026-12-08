@@ -91,4 +91,27 @@ header .lab-attention{border-left:3px solid var(--accent);padding:3px 18px;margi
   }
 }
 </style>
+<style>
+/* ===== SPARKS / イラスト保護 ===== */
+
+img, canvas {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+
+<script>
+/* ===== 右クリック・ドラッグ保存防止 ===== */
+
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, e => {
+    if (e.target instanceof Element &&
+        e.target.closest('img, canvas')) {
+      e.preventDefault();
+    }
+  });
+}
+</script>
 </body></html>

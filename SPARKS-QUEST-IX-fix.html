@@ -252,4 +252,28 @@ new MutationObserver(syncQuestDesk).observe($('game'),{attributes:true,attribute
 // Initialize once all functions and tables are ready.
 rollAll();
 
-</script><script>(()=>{const el=document.getElementById('log');if(el)new MutationObserver(()=>{el.scrollTop=el.scrollHeight}).observe(el,{childList:true,subtree:true,characterData:true});})();</script></body></html>
+</script><script>(()=>{const el=document.getElementById('log');if(el)new MutationObserver(()=>{el.scrollTop=el.scrollHeight}).observe(el,{childList:true,subtree:true,characterData:true});})();</script>
+<style>
+/* ===== SPARKS / イラスト保護 ===== */
+
+img, canvas {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+
+<script>
+/* ===== 右クリック・ドラッグ保存防止 ===== */
+
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, e => {
+    if (e.target instanceof Element &&
+        e.target.closest('img, canvas')) {
+      e.preventDefault();
+    }
+  });
+}
+</script>
+</body></html>

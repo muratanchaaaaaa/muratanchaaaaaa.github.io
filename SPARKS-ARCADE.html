@@ -185,4 +185,28 @@ open=function(id){document.body.classList.toggle('od-sf',id==='drive');originalO
 const arcPreviousOpen=open;
 open=function(id){document.body.classList.toggle('arc-sf',id==='arcana');arcPreviousOpen(id);if(id!=='arcana')return;const setup=root.querySelector('.panel');if(setup)setup.classList.add('arc-setup');const hero=E('section','arc-hero');hero.innerHTML=`<div class="arc-kicker">SPARKS / IF SIMULATION 03 — CONSTELLATION OF WILLS</div><h2>MURANANCE</h2><div class="arc-sub">CHEMISTRY OF SOULS / 星力カードバトル</div><p>異なる意志が交わるとき、星は共鳴する。<br>3人の探索者を編成し、カードをつないで全5戦を突破せよ。</p><div class="arc-steps"><span><b>01</b> 仲間を選ぶ</span><span><b>02</b> カードをつなぐ</span><span><b>03</b> 信念を覚醒</span></div><svg viewBox="0 0 400 340" aria-hidden="true"><g transform="translate(210 170)" fill="none" stroke="#e6c58e"><circle r="149" stroke-dasharray="2 6"/><circle r="132" opacity=".6"/><circle r="107" stroke-dasharray="35 10"/><circle r="65" opacity=".5"/><path d="M0 -132L114 66H-114ZM0 132L-114 -66H114Z" opacity=".7"/><path d="M0 -132L114 66L-114 66Z" stroke="#b5e9ee" stroke-width="2"/><path d="M-149 0H149M0 -149V149" opacity=".2"/><g fill="#f5d497"><circle cy="-132" r="6"/><circle cx="114" cy="66" r="6"/><circle cx="-114" cy="66" r="6"/></g><g fill="#e8cf9b" stroke="none" font-family="Georgia" font-size="35"><text x="-15" y="12">✦</text><text x="-7" y="-150" font-size="17">I</text><text x="130" y="82" font-size="17">II</text><text x="-155" y="82" font-size="17">III</text></g></g></svg>`;root.prepend(hero);};
 const requested=new URLSearchParams(location.search).get("game");document.title=(requested==="drive"?"OVER MURAIVE":requested==="arcana"?"MURANANCE":"GAME LAB")+" | SPARKS";if(["drive","arcana"].includes(requested))open(requested);else location.replace("games.html");
-</script></body></html>
+</script>
+<style>
+/* ===== SPARKS / イラスト保護 ===== */
+
+img, canvas {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+
+<script>
+/* ===== 右クリック・ドラッグ保存防止 ===== */
+
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, e => {
+    if (e.target instanceof Element &&
+        e.target.closest('img, canvas')) {
+      e.preventDefault();
+    }
+  });
+}
+</script>
+</body></html>
