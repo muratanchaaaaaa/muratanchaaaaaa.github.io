@@ -49,13 +49,29 @@ const scenarioLog = [
   {"title": "冬に夜逃げは寒すぎる", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "PC", "start": "2026-03-31", "end": "2026-06-02", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "懐胎", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2026-04-01", "end": "2026-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "Good morning ALL", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-05-01", "end": "2026-05-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "Radiant Abyss", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO2", "start": "2026-06-06", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "OTHELLO - the Dee of Nara -", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-06-21", "end": "2026-06-28", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "GODARCA", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HOⅷ / HOⅹ", "start": "2026-07-05", "end": "2026-07-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Radiant Abyss", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO2", "start": "2026-06-06", "end": "2026-10-31", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
+  {"title": "OTHELLO - the Dee of Nara -", 
+"status": "通過", "pcType": "新規", 
+"format": "2PL", 
+"ho": "HO1", 
+"start": "2026-06-21", 
+"end": "2026-06-28", 
+"url": "https://daiten.booth.pm/items/6857132", 
+"report": "https://x.com/muratrpg/status/2071281177303064885?a=LJNpLVcY3MCYoweizmM&s=20", 
+"reportImage": "reports/osedon.jpe",
+　"members": [
+  　{"role": "KP", "player": "綿山さん"},
+  　{"role": "HO2 あなたは拾った", "player": "かがりさん", "character": "潛媒 宗真 "}
+　],
+"system": "クトゥルフ神話TRPG", 
+"character": "", 
+"favorite": false
+},
+  {"title": "GODARCA", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HOⅷ / HOⅹ", "start": "2026-07-05", "end": "2026-07-31", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
   {"title": "Zodiac school", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HO子", "start": "2026-08-01", "end": "2026-08-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "THESEUS", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO3", "start": "2026-08-15", "end": "2026-10-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "THESEUS", "status": "進行中", "pcType": "新規", "format": "4PL", "ho": "HO3", "start": "2026-08-15", "end": "2026-10-31", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
   {"title": "ムーンリットミュージアム", "status": "通過", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2026-07-26", "end": "2026-07-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "Paranormal Crime", "status": "進行中", "pcType": "新規", "format": "6PL", "ho": "HO5", "start": "2026-10-06", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "Paranormal Crime", "status": "進行中", "pcType": "新規", "format": "6PL", "ho": "HO5", "start": "2026-10-06", "end": "2027-03-31", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
   {"title": "鰯と柊", 
 "status": "通過", 
 "pcType": "新規", 
@@ -135,7 +151,7 @@ const scenarioLog = [
 　],
   "comment": ``
 },
-  {"title": "六色の殺人", "status": "未通過", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2026-12-02", "end": "2026-12-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "六色の殺人", "status": "未通過", "pcType": "継続", "format": "可変", "ho": "PC", "start": "2026-12-02", "end": "2026-12-31", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
   {"title": "火車×ドライブ", 
 "status": "通過中", 
 "pcType": "新規", 
@@ -155,11 +171,26 @@ const scenarioLog = [
 　],
   "comment": ``
 },
-  {"title": "シリウスの篝火", "status": "未通過", "pcType": "新規", "format": "4PL", "ho": "", "start": "2027-02-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "ホテルアンデルセンへようこそ", "status": "未通過", "pcType": "新規", "format": "6PL", "ho": "HO4", "start": "2027-02-01", "end": "2027-04-30", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "夕焼けの街", "status": "未通過", "pcType": "新規", "format": "2PL", "ho": "PC", "start": "2027-03-01", "end": "2027-03-31", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-{
-  "title": "The Hog Game",
+  {"title": "シリウスの篝火", "status": "未通過", "pcType": "新規", "format": "4PL", "ho": "", "start": "2027-02-01", "end": "2027-03-31", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
+  {"title": "ホテルアンデルセンへようこそ", "status": "未通過", "pcType": "新規", "format": "6PL", "ho": "HO4", "start": "2027-02-01", "end": "2027-04-30", "url": "", "report": "", "system": "クトゥルフ神話TRPG", "character": "", "favorite": false},
+  {"title": "夕焼けの街", 
+"status": "未通過", 
+"pcType": "新規", 
+"format": "2PL", 
+"ho": "PC", 
+"start": "2027-03-01", 
+"end": "2027-03-31", 
+"url": "https://nakao-trpg.booth.pm/items/2430763", 
+"report": "", 
+"system": "新クトゥルフ神話TRPG", 
+"character": "", 
+"favorite": false, 
+　"members": [
+  　{"role": "KP", "player": "。（半濁点）さん"},
+  　{"role": "PC", "player": "かがりさん", "character": ""}
+　],
+},
+ {"title": "The Hog Game",
   "status": "通過中",
   "pcType": "継続",
   "format": "タイマン",
@@ -176,7 +207,7 @@ const scenarioLog = [
   "members": [
     {
       "role": "PC",
-      "player": "かがり",
+      "player": "かがりさん",
       "character": "桜庭 裕斗"
     }
   ],
@@ -200,7 +231,7 @@ const scenarioLog = [
   "members": [
     {
       "role": "PC2",
-      "player": "かがり",
+      "player": "かがりさん",
       "character": "桜庭 裕斗"
     }
   ],
@@ -224,7 +255,7 @@ const scenarioLog = [
   "members": [
     {
       "role": "KPC",
-      "player": "透子",
+      "player": "透子さん",
       "character": ""
     }
   ],
@@ -248,12 +279,12 @@ const scenarioLog = [
   "members": [
     {
       "role": "KP",
-      "player": "凍雨刃",
+      "player": "凍雨刃さん",
       "character": ""
     },
     {
       "role": "HO1 うつくしい妻",
-      "player": "ざわ",
+      "player": "ざわさん",
       "character": ""
     }
   ],
