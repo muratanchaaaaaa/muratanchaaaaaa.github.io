@@ -426,4 +426,19 @@ header nav{align-self:stretch;align-items:stretch;gap:0;height:auto}header nav>a
   }
 }
 </style>
+<!-- ===== GAME LAB：さり気ない入口 ===== -->
+<style>
+.sparks-game-lab-entry { display:flex;justify-content:flex-end;padding:12px 5%; }
+.sparks-game-lab-entry a {color:inherit;text-decoration:none;font:11px monospace;letter-spacing:2px;border-bottom:1px solid #ffffff30;padding:8px 0;}
+.sparks-game-lab-entry a:hover {color:var(--accent,#81ff00);border-color:var(--accent,#81ff00);}
+</style>
+<script>
+(()=>{
+ if(document.querySelector('.sparks-game-lab-entry'))return;
+ const entry=document.createElement('div');entry.className='sparks-game-lab-entry';
+ const a=document.createElement('a');a.href='games.html';a.textContent='✦ GAME LAB / EXTRA ↗';entry.append(a);
+ const footer=document.querySelector('footer');if(footer)footer.before(entry);else document.body.append(entry);
+})();
+</script>
+
 </body></html>
