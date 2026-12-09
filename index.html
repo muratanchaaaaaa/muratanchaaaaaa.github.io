@@ -7481,7 +7481,7 @@ new MutationObserver(sync).observe(file,{childList:true,subtree:true,characterDa
     if (!/^\d+$/.test(num) || node.dataset.svgNumber === num) return;
     if (!cache.has(num)) {
       const paths = [...num].map((d,i) => `<path d="${glyphs[d]}" transform="translate(${i*1006} 0)"/>`).join('');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -1530 ${num.length*1006+200} 1680" preserveAspectRatio="none"><g transform="scale(1 -1)" fill="none" stroke="white" stroke-width="${stroke}" stroke-opacity="${alpha}" stroke-linejoin="round">${paths}</g></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -1530 ${num.length*1006+400} 1680" preserveAspectRatio="none"><g transform="scale(1 -1)" fill="none" stroke="white" stroke-width="${stroke}" stroke-opacity="${alpha}" stroke-linejoin="round">${paths}</g></svg>`;
       cache.set(num, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
     }
     node.style.setProperty('--spk-number-svg', cache.get(num));
