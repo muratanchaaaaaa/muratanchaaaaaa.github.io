@@ -292,14 +292,14 @@ const characters = [
     },
     "statusMax": 20,
     "status": {
-      "STR": 15,
-      "CON": 19,
-      "POW": 19,
-      "DEX": 19,
-      "APP": 13,
-      "SIZ": 14,
-      "INT": 15,
-      "EDU": 16
+      "STR": 21,
+      "CON": 16,
+      "POW": 16,
+      "DEX": 4,
+      "APP": 12,
+      "SIZ": 18,
+      "INT": 12,
+      "EDU": 12
     },
     "expressions": [],
     "costumes": [],
