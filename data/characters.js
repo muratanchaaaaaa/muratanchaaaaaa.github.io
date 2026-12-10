@@ -116,6 +116,396 @@ const characters = [
         "y": 30.118285093982607,
         "zoom": 1.75
       }
+    },
+    "thumbZoom": 1.22,
+    "thumbBaseZoom": 1.08,
+    "thumbTop": 24
+  },
+  {
+    "first": "ISSEI",
+    "last": "SAIDO",
+    "name": "道祖土 壱成",
+    "quote": "「最後に立ってた奴が勝者だ！！」",
+    "description": "犯罪組織に所属する、屈強な肉体を持つ元総合格闘家。",
+    "image": "images/259_2.png",
+    "thumbnail": "",
+    "color": "#2E4D3B",
+    "profile": {
+      "年齢": "25",
+      "職業": " 元総合格闘家",
+      "身長": "180",
+      "シナリオ": "かいぶつたちとマホラカルト",
+      "HO": "HO3 鬼"
+    },
+    "personality": {
+      "MBTI": "ISTP寄り",
+      "アライメント": "Neutral寄り・善性を残す",
+      "エニアグラム": "9w8 または 6w5",
+      "アーキタイプ": "傷を負った戦士"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 17,
+      "CON": 18,
+      "POW": 16,
+      "DEX": 14,
+      "APP": 12,
+      "SIZ": 14,
+      "INT": 9,
+      "EDU": 16
+    },
+    "expressions": [],
+    "costumes": [
+      {
+        "name": "継続立ち絵2",
+        "image": "images/42_3.png",
+        "artScale": 0.75
+      }
+    ],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "slug": "https://x.com/muratrpg/status/1978013300396097792?a=AyHD5VEUI5B9_ZDZHN4&s=20",
+    "sheetId": "12044768",
+    "artScale": 1,
+    "sheetStats": {},
+    "skills": [],
+    "imageMaster": {
+      "face": {
+        "x": 56.95611034650259,
+        "y": 9.505470179489414,
+        "zoom": 5
+      },
+      "bust": {
+        "x": 52.582767637835225,
+        "y": 14.83741770995682,
+        "zoom": 3.3
+      },
+      "knee": {
+        "x": 49.44236298684325,
+        "y": 31.893161966999266,
+        "zoom": 1.45
+      },
+      "thumb": {
+        "x": 51.76963963940947,
+        "y": 14.08809386046376,
+        "zoom": 3.5
+      }
+    }
+  },
+  {
+    "first": "HITOTONOYA",
+    "last": "HITOTONOYA",
+    "name": "神鳥谷 将嗣",
+    "quote": "「ハハッ、なんだよ征太郎、今日のメシ。野菜デカすぎだろ、コレ」",
+    "description": "自堕落で俗世間から離れている冴えないバツイチの元警察官",
+    "image": "images/masashi.png",
+    "thumbnail": "images/masashi.png",
+    "color": "#464c5d",
+    "profile": {
+      "年齢": "35",
+      "職業": "土木作業員",
+      "身長": "174",
+      "シナリオ": "光彩奪目",
+      "HO": "HO1 元警察官",
+      "好きなもの": "温泉、美味しい食事、酒、征太郎と過ごす時間"
+    },
+    "personality": {
+      "MBTI": "ISFP（仮）",
+      "アライメント": "Neutral Good（仮・True Neutralも候補）",
+      "エニアグラム": "9w8（仮）",
+      "アーキタイプ": "養育者・庶民",
+      "道徳基盤": "ケア・忠誠・自由",
+      "性格考察": "無精で飾らず、普段は大らかで現実的。食事や温泉など身近な楽しみを愛する。征太郎には甘いが、生活や将来に関わることには保護者として責任を持つ。大切な日常が脅かされると強固な意志と実行力を発揮する。"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 15,
+      "CON": 14,
+      "POW": 14,
+      "DEX": 13,
+      "APP": 11,
+      "SIZ": 13,
+      "INT": 13,
+      "EDU": 17
+    },
+    "expressions": [],
+    "costumes": [
+      {
+        "name": "セッション使用立ち絵",
+        "image": "images/masashi_01.png",
+        "artScale": 0.7
+      },
+      {
+        "name": "継続01",
+        "image": "images/masashi_02.png",
+        "artScale": 0.7
+      }
+    ],
+    "relationships": [
+      {
+        "name": "燕 征太郎",
+        "role": "家族・養育してきた子",
+        "description": "6年前から引き取り、共に生活している大切な家族。日頃は軽口を交わしながら、成長と将来を気に掛けている。",
+        "image": ""
+      }
+    ],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "thumbBaseZoom": 1.35,
+    "thumbTop": 12,
+    "thumbX": 0,
+    "thumbZoom": 1.71,
+    "thumbPosition": "1",
+    "sheetStats": {},
+    "skills": [],
+    "imageMaster": {
+      "face": {
+        "x": 50.59481394774085,
+        "y": 14.52420670144637,
+        "zoom": 5
+      },
+      "bust": {
+        "x": 48.96523411545862,
+        "y": 19.919388007299574,
+        "zoom": 3.3
+      },
+      "knee": {
+        "x": 45.903931337901405,
+        "y": 37.46397780339537,
+        "zoom": 1.45
+      },
+      "full": {
+        "x": 52.8915039946702,
+        "y": 50.51633406501065,
+        "zoom": 1.35
+      },
+      "thumb": {
+        "x": 47.52160552569959,
+        "y": 23.881317656508724,
+        "zoom": 2.5
+      }
+    },
+    "thumbY": -4
+  },
+  {
+    "first": "DAN",
+    "last": "KOUOKA",
+    "name": "幸岡 暖",
+    "quote": "「……俺の勝手な考えに、2人を巻き込みたくなかったんだ…」",
+    "description": "穏やかで少々引っ込み思案な青年。人付き合いはやや苦手だが、面倒見がよく、幼馴染たちへの愛情は人一倍……どころではない。",
+    "image": "images/dan01.png",
+    "thumbnail": "images/dan01.png",
+    "color": "#99423D",
+    "profile": {
+      "年齢": "23",
+      "職業": "スポーツメンタルトレーニング指導士",
+      "身長": "180",
+      "シナリオ": "救世主",
+      "HO": "HO3 始祖の預言者",
+      "読み仮名": "こうおか　だん",
+      "性別": "男"
+    },
+    "personality": {
+      "MBTI": "ISFJ",
+      "アライメント": "Neutral Good",
+      "エニアグラム": "2w1",
+      "アーキタイプ": "養育者・保護者"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 13,
+      "CON": 11,
+      "POW": 14,
+      "DEX": 13,
+      "APP": 10,
+      "SIZ": 15,
+      "INT": 16,
+      "EDU": 15
+    },
+    "expressions": [],
+    "costumes": [
+      {
+        "name": "本編使用立ち絵",
+        "image": "images/dan02.png",
+        "artScale": 0.83
+      },
+      {
+        "name": "継続IF学生服",
+        "image": "images/dan03.png"
+      }
+    ],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "sheetStats": {},
+    "skills": [],
+    "slug": "https://x.com/muratrpg/status/1973324633618391056?a=uhIuQe35JhBjn-fPwpA&s=20",
+    "sheetId": "12334811",
+    "imageMaster": {
+      "face": {
+        "x": 47.13352199589797,
+        "y": 9.674191806525522,
+        "zoom": 5.2
+      },
+      "bust": {
+        "x": 49.986555254570426,
+        "y": 15.07953510927437,
+        "zoom": 3.35
+      },
+      "knee": {
+        "x": 50.70226893722772,
+        "y": 31.764483150409355,
+        "zoom": 0.9
+      },
+      "thumb": {
+        "x": 52.454639425543334,
+        "y": 14.300524469217178,
+        "zoom": 3.5
+      }
+    },
+    "thumbBaseZoom": 1.02
+  },
+  {
+    "first": "RAIKOU",
+    "last": "UTHUNOMIYA",
+    "name": "宇都宮 頼功",
+    "quote": "「ばーっちりよ、こいつらならなんも心配ないね」",
+    "description": "高い視座から仲間を鼓舞する、雷をまとったオールラウンダー",
+    "image": "images/raikou.png",
+    "thumbnail": "",
+    "color": "#7fff00",
+    "profile": {
+      "職業": "怪事庁所属職員",
+      "シナリオ": "東京ゴーストマティカ",
+      "HO": "HO1 雷"
+    },
+    "personality": {
+      "MBTI": "ENTJ（仮）",
+      "アライメント": "Lawful Good（仮）",
+      "エニアグラム": "3w2／1w2（候補）",
+      "アーキタイプ": "支配者・英雄",
+      "道徳基盤": "公正・忠誠・権威",
+      "性格考察": "明朗で社交的な合理主義者。全体を俯瞰し、自分自身を含めた能力や役割を適切に活用することに誇りを持つ。"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 15,
+      "CON": 19,
+      "POW": 19,
+      "DEX": 19,
+      "APP": 13,
+      "SIZ": 14,
+      "INT": 15,
+      "EDU": 16
+    },
+    "expressions": [],
+    "costumes": [],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "sheetStats": {},
+    "skills": [],
+    "imageMaster": {
+      "face": {
+        "x": 50.25706940874036,
+        "y": 10.509220206717783,
+        "zoom": 5
+      },
+      "bust": {
+        "x": 47.93706594684198,
+        "y": 17.39091841234201,
+        "zoom": 2.7
+      },
+      "knee": {
+        "x": 47.875694963073606,
+        "y": 33.54711522539559,
+        "zoom": 1.45
+      },
+      "thumb": {
+        "x": 49.14309361584571,
+        "y": 14.937826577703431,
+        "zoom": 3.5
+      }
+    },
+    "thumbZoom": 1.2,
+    "thumbBaseZoom": 1.1
+  },
+  {
+    "first": "ARUTO",
+    "last": "HITOTONOYA",
+    "name": "神鳥谷 亜琉斗",
+    "quote": "「待たせたなァ！！！こっから行くッスよ！！！」",
+    "description": "約2mの身体で大太刀を振り回す刑事部捜査第一課の新人刑事。",
+    "image": "images/aruto.png",
+    "thumbnail": "",
+    "color": "#EFD18B",
+    "artScale": 1.1,
+    "thumbBaseZoom": 1.75,
+    "thumbZoom": 2.01,
+    "thumbPosition": "0%",
+    "thumbTop": 44,
+    "profile": {
+      "職業": "刑事部捜査第一課刑事",
+      "シナリオ": "快刀乱魔",
+      "HO": "HO2 鳥",
+      "年齢": "22歳",
+      "身長": "200cm",
+      "好きなもの": "バスケ"
+    },
+    "personality": {
+      "MBTI": "ESFP（仮）",
+      "アライメント": "Lawful Good（仮）",
+      "エニアグラム": "7w6（仮）",
+      "アーキタイプ": "仲間・英雄",
+      "道徳基盤": "ケア・忠誠",
+      "性格考察": "明朗快活で素直な新人刑事。先輩への敬意と向上心を持ち、仲間への感謝を率直に伝える。"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 21,
+      "CON": 16,
+      "POW": 16,
+      "DEX": 4,
+      "APP": 12,
+      "SIZ": 18,
+      "INT": 12,
+      "EDU": 12
+    },
+    "expressions": [],
+    "costumes": [],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "thumbX": 8,
+    "sheetStats": {},
+    "skills": [],
+    "imageMaster": {
+      "face": {
+        "x": 45.45640264640157,
+        "y": 11.835158428269583,
+        "zoom": 6
+      },
+      "bust": {
+        "x": 45.79292590258562,
+        "y": 17.029493371053544,
+        "zoom": 3.6
+      },
+      "knee": {
+        "x": 45.696702863865674,
+        "y": 34.005524952829894,
+        "zoom": 1.6
+      },
+      "thumb": {
+        "x": 45.25817018070681,
+        "y": 16.95595306976812,
+        "zoom": 3.5
+      }
     }
   },
   {
@@ -129,9 +519,9 @@ const characters = [
     "color": "#124C67",
     "artScale": 1.1,
     "thumbBaseZoom": 1.75,
-    "thumbZoom": 1.75,
+    "thumbZoom": 1.83,
     "thumbPosition": "0%",
-    "thumbTop": 16,
+    "thumbTop": 45,
     "thumbX": 12,
     "thumbY": -20,
     "profile": {
@@ -224,279 +614,6 @@ const characters = [
     }
   },
   {
-    "first": "ERNEST",
-    "last": "ARCLIGHT",
-    "name": "アーネスト・アークライト",
-    "quote": "「改めてお疲れ、よくやってくれたね。相棒」",
-    "description": "人類防衛軍のパイロット。相棒と共に空を駆ける、朗らかで好奇心旺盛な青年。",
-    "image": "images/ernest.png",
-    "thumbnail": "",
-    "color": "#4169E1",
-    "profile": {
-      "職業": "人類防衛軍火星支部所属パイロット",
-      "シナリオ": "OVER STARS",
-      "HO": "HO1 パイロット"
-    },
-    "personality": {
-      "MBTI": "ENFP（仮）",
-      "アライメント": "Neutral Good（仮）",
-      "エニアグラム": "7w6（仮）",
-      "アーキタイプ": "探求者",
-      "道徳基盤": "ケア・自由",
-      "性格考察": "朗らかで好奇心旺盛。未知との出会いを喜び、他者との共闘によって可能性が広がると考える。"
-    },
-    "statusMax": 20,
-    "status": {
-      "STR": 13,
-      "CON": 9,
-      "POW": 15,
-      "DEX": 11,
-      "APP": 15,
-      "SIZ": 13,
-      "INT": 15,
-      "EDU": 15
-    },
-    "expressions": [],
-    "costumes": [],
-    "relationships": [],
-    "gallery": [],
-    "secret": "",
-    "world": "",
-    "thumbBaseZoom": 1,
-    "sheetStats": {},
-    "skills": [],
-    "imageMaster": {
-      "face": {
-        "x": 41.93651967402744,
-        "y": 9.661463713028308,
-        "zoom": 5.1
-      },
-      "bust": {
-        "x": 46.505412309573515,
-        "y": 14.326353840102309,
-        "zoom": 3.5
-      },
-      "knee": {
-        "x": 49.242343086105784,
-        "y": 30.60713784441711,
-        "zoom": 1.6
-      },
-      "thumb": {
-        "x": 45.67541003747159,
-        "y": 14.24741937209178,
-        "zoom": 3.5
-      }
-    }
-  },
-  {
-    "first": "TSUBASA",
-    "last": "IKARUGI",
-    "name": "鵤木 翼",
-    "quote": "「やってみろよ！！乗りこなしてやっからさあ！！」",
-    "description": "火車の相棒と共に犯罪に立ち向かう熱血漢の白バイ警官。熱い心と正義に燃える。",
-    "image": "images/TSUBASA.png",
-    "thumbnail": "",
-    "color": "#FF2800",
-    "thumbBaseZoom": 1.44,
-    "thumbZoom": 1.7,
-    "thumbPosition": "0%",
-    "thumbTop": 16,
-    "profile": {
-      "職業": "白バイ隊員",
-      "シナリオ": "火車×ドライブ",
-      "HO": "HO1 白バイ隊員",
-      "身長": "177cm"
-    },
-    "personality": {
-      "MBTI": "ESFP（仮）",
-      "アライメント": "Lawful Good（仮）",
-      "エニアグラム": "8w7（仮）",
-      "アーキタイプ": "英雄",
-      "道徳基盤": "ケア・公正",
-      "性格考察": "豪快で威勢がよく、現場での実践を重視する。人を守るために交通ルールの意義を伝える熱血漢。"
-    },
-    "statusMax": 20,
-    "status": {
-      "STR": 16,
-      "CON": 18,
-      "POW": 13,
-      "DEX": 17,
-      "APP": 11,
-      "SIZ": 14,
-      "INT": 13,
-      "EDU": 15
-    },
-    "expressions": [],
-    "costumes": [],
-    "relationships": [],
-    "gallery": [],
-    "secret": "",
-    "world": "",
-    "thumbX": 11,
-    "sheetId": "14903246",
-    "sheetStats": {},
-    "skills": [],
-    "imageMaster": {
-      "face": {
-        "x": 41.64442017784045,
-        "y": 10.503610169253982,
-        "zoom": 5.3
-      },
-      "bust": {
-        "x": 42.2776554426016,
-        "y": 18.767808968361027,
-        "zoom": 2.7
-      },
-      "knee": {
-        "x": 42.10782514269802,
-        "y": 31.25748331430036,
-        "zoom": 1.6
-      },
-      "thumb": {
-        "x": 42.08318074731518,
-        "y": 15.150262317240976,
-        "zoom": 3.5
-      }
-    }
-  },
-  {
-    "first": "ARUTO",
-    "last": "HITOTONOYA",
-    "name": "神鳥谷 亜琉斗",
-    "quote": "「待たせたなァ！！！こっから行くッスよ！！！」",
-    "description": "約2mの身体で大太刀を振り回す刑事部捜査第一課の新人刑事。",
-    "image": "images/aruto.png",
-    "thumbnail": "",
-    "color": "#EFD18B",
-    "artScale": 1.1,
-    "thumbBaseZoom": 1.75,
-    "thumbZoom": 2.01,
-    "thumbPosition": "0%",
-    "thumbTop": 44,
-    "profile": {
-      "職業": "刑事部捜査第一課刑事",
-      "シナリオ": "快刀乱魔",
-      "HO": "HO2 鳥",
-      "年齢": "22歳",
-      "身長": "200cm",
-      "好きなもの": "バスケ"
-    },
-    "personality": {
-      "MBTI": "ESFP（仮）",
-      "アライメント": "Lawful Good（仮）",
-      "エニアグラム": "7w6（仮）",
-      "アーキタイプ": "仲間・英雄",
-      "道徳基盤": "ケア・忠誠",
-      "性格考察": "明朗快活で素直な新人刑事。先輩への敬意と向上心を持ち、仲間への感謝を率直に伝える。"
-    },
-    "statusMax": 20,
-    "status": {
-      "STR": 21,
-      "CON": 16,
-      "POW": 16,
-      "DEX": 4,
-      "APP": 12,
-      "SIZ": 18,
-      "INT": 12,
-      "EDU": 12
-    },
-    "expressions": [],
-    "costumes": [],
-    "relationships": [],
-    "gallery": [],
-    "secret": "",
-    "world": "",
-    "thumbX": 8,
-    "sheetStats": {},
-    "skills": [],
-    "imageMaster": {
-      "face": {
-        "x": 45.45640264640157,
-        "y": 11.835158428269583,
-        "zoom": 6
-      },
-      "bust": {
-        "x": 45.79292590258562,
-        "y": 17.029493371053544,
-        "zoom": 3.6
-      },
-      "knee": {
-        "x": 45.696702863865674,
-        "y": 34.005524952829894,
-        "zoom": 1.6
-      },
-      "thumb": {
-        "x": 45.25817018070681,
-        "y": 16.95595306976812,
-        "zoom": 3.5
-      }
-    }
-  },
-  {
-    "first": "RAIKOU",
-    "last": "UTHUNOMIYA",
-    "name": "宇都宮 頼功",
-    "quote": "「ばーっちりよ、こいつらならなんも心配ないね」",
-    "description": "高い視座から仲間を鼓舞する、雷をまとったオールラウンダー",
-    "image": "images/raikou.png",
-    "thumbnail": "",
-    "color": "#7fff00",
-    "profile": {
-      "職業": "怪事庁所属職員",
-      "シナリオ": "東京ゴーストマティカ",
-      "HO": "HO1 雷"
-    },
-    "personality": {
-      "MBTI": "ENTJ（仮）",
-      "アライメント": "Lawful Good（仮）",
-      "エニアグラム": "3w2／1w2（候補）",
-      "アーキタイプ": "支配者・英雄",
-      "道徳基盤": "公正・忠誠・権威",
-      "性格考察": "明朗で社交的な合理主義者。全体を俯瞰し、自分自身を含めた能力や役割を適切に活用することに誇りを持つ。"
-    },
-    "statusMax": 20,
-    "status": {
-      "STR": 15,
-      "CON": 19,
-      "POW": 19,
-      "DEX": 19,
-      "APP": 13,
-      "SIZ": 14,
-      "INT": 15,
-      "EDU": 16
-    },
-    "expressions": [],
-    "costumes": [],
-    "relationships": [],
-    "gallery": [],
-    "secret": "",
-    "world": "",
-    "sheetStats": {},
-    "skills": [],
-    "imageMaster": {
-      "face": {
-        "x": 50.25706940874036,
-        "y": 10.509220206717783,
-        "zoom": 5
-      },
-      "bust": {
-        "x": 47.93706594684198,
-        "y": 17.39091841234201,
-        "zoom": 2.7
-      },
-      "knee": {
-        "x": 47.875694963073606,
-        "y": 33.54711522539559,
-        "zoom": 1.45
-      },
-      "thumb": {
-        "x": 49.14309361584571,
-        "y": 14.937826577703431,
-        "zoom": 3.5
-      }
-    }
-  },
-  {
     "first": "MEGURU",
     "last": "ITAGA",
     "name": "板荷 巡",
@@ -549,7 +666,9 @@ const characters = [
         "y": 14.459855008338723,
         "zoom": 3.5
       }
-    }
+    },
+    "thumbBaseZoom": 1.06,
+    "thumbZoom": 1.19
   },
   {
     "first": "Matthias",
@@ -615,7 +734,8 @@ const characters = [
         "y": 14.619175657737994,
         "zoom": 3.5
       }
-    }
+    },
+    "thumbBaseZoom": 1
   },
   {
     "first": "KANMA",
@@ -659,9 +779,9 @@ const characters = [
     "secret": "",
     "world": "",
     "artScale": 1,
-    "thumbBaseZoom": 1.56,
-    "thumbZoom": 1.7,
-    "thumbTop": 26,
+    "thumbBaseZoom": 1.72,
+    "thumbZoom": 1.89,
+    "thumbTop": 30,
     "sheetStats": {},
     "skills": [],
     "imageMaster": {
@@ -753,6 +873,71 @@ const characters = [
     }
   },
   {
+    "first": "ERNEST",
+    "last": "ARCLIGHT",
+    "name": "アーネスト・アークライト",
+    "quote": "「改めてお疲れ、よくやってくれたね。相棒」",
+    "description": "人類防衛軍のパイロット。相棒と共に空を駆ける、朗らかで好奇心旺盛な青年。",
+    "image": "images/ernest.png",
+    "thumbnail": "",
+    "color": "#4169E1",
+    "profile": {
+      "職業": "人類防衛軍火星支部所属パイロット",
+      "シナリオ": "OVER STARS",
+      "HO": "HO1 パイロット"
+    },
+    "personality": {
+      "MBTI": "ENFP（仮）",
+      "アライメント": "Neutral Good（仮）",
+      "エニアグラム": "7w6（仮）",
+      "アーキタイプ": "探求者",
+      "道徳基盤": "ケア・自由",
+      "性格考察": "朗らかで好奇心旺盛。未知との出会いを喜び、他者との共闘によって可能性が広がると考える。"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 13,
+      "CON": 9,
+      "POW": 15,
+      "DEX": 11,
+      "APP": 15,
+      "SIZ": 13,
+      "INT": 15,
+      "EDU": 15
+    },
+    "expressions": [],
+    "costumes": [],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "thumbBaseZoom": 1,
+    "sheetStats": {},
+    "skills": [],
+    "imageMaster": {
+      "face": {
+        "x": 41.93651967402744,
+        "y": 9.661463713028308,
+        "zoom": 5.1
+      },
+      "bust": {
+        "x": 46.505412309573515,
+        "y": 14.326353840102309,
+        "zoom": 3.5
+      },
+      "knee": {
+        "x": 49.242343086105784,
+        "y": 30.60713784441711,
+        "zoom": 1.6
+      },
+      "thumb": {
+        "x": 45.67541003747159,
+        "y": 14.24741937209178,
+        "zoom": 3.5
+      }
+    }
+  },
+  {
     "first": "MOMOZONO",
     "last": "Angelo TAIGA",
     "name": "桃園・A・大河",
@@ -818,251 +1003,77 @@ const characters = [
         "y": 15.044046930231879,
         "zoom": 3.5
       }
-    }
+    },
+    "thumbBaseZoom": 1.01,
+    "thumbTop": 17
   },
   {
-    "first": "HITOTONOYA",
-    "last": "HITOTONOYA",
-    "name": "神鳥谷 将嗣",
-    "quote": "「ハハッ、なんだよ征太郎、今日のメシ。野菜デカすぎだろ、コレ」",
-    "description": "自堕落で俗世間から離れている冴えないバツイチの元警察官",
-    "image": "images/masashi.png",
-    "thumbnail": "images/masashi.png",
-    "color": "#464c5d",
-    "profile": {
-      "年齢": "35",
-      "職業": "土木作業員",
-      "身長": "174",
-      "シナリオ": "光彩奪目",
-      "HO": "HO1 元警察官",
-      "好きなもの": "温泉、美味しい食事、酒、征太郎と過ごす時間"
-    },
-    "personality": {
-      "MBTI": "ISFP（仮）",
-      "アライメント": "Neutral Good（仮・True Neutralも候補）",
-      "エニアグラム": "9w8（仮）",
-      "アーキタイプ": "養育者・庶民",
-      "道徳基盤": "ケア・忠誠・自由",
-      "性格考察": "無精で飾らず、普段は大らかで現実的。食事や温泉など身近な楽しみを愛する。征太郎には甘いが、生活や将来に関わることには保護者として責任を持つ。大切な日常が脅かされると強固な意志と実行力を発揮する。"
-    },
-    "statusMax": 20,
-    "status": {
-      "STR": 15,
-      "CON": 14,
-      "POW": 14,
-      "DEX": 13,
-      "APP": 11,
-      "SIZ": 13,
-      "INT": 13,
-      "EDU": 17
-    },
-    "expressions": [],
-    "costumes": [
-      {
-        "name": "セッション使用立ち絵",
-        "image": "images/masashi_01.png",
-        "artScale": 0.7
-      },
-      {
-        "name": "継続01",
-        "image": "images/masashi_02.png",
-        "artScale": 0.7
-      }
-    ],
-    "relationships": [
-      {
-        "name": "燕 征太郎",
-        "role": "家族・養育してきた子",
-        "description": "6年前から引き取り、共に生活している大切な家族。日頃は軽口を交わしながら、成長と将来を気に掛けている。",
-        "image": ""
-      }
-    ],
-    "gallery": [],
-    "secret": "",
-    "world": "",
-    "thumbBaseZoom": 1.47,
-    "thumbTop": 40,
-    "thumbX": 0,
-    "thumbZoom": 1.62,
-    "thumbPosition": "1",
-    "sheetStats": {},
-    "skills": [],
-    "thumbY": 60,
-    "imageMaster": {
-      "face": {
-        "x": 50.59481394774085,
-        "y": 14.52420670144637,
-        "zoom": 5
-      },
-      "bust": {
-        "x": 48.96523411545862,
-        "y": 19.919388007299574,
-        "zoom": 3.3
-      },
-      "knee": {
-        "x": 45.903931337901405,
-        "y": 37.46397780339537,
-        "zoom": 1.45
-      },
-      "full": {
-        "x": 52.8915039946702,
-        "y": 50.51633406501065,
-        "zoom": 1.35
-      },
-      "thumb": {
-        "x": 47.52160552569959,
-        "y": 23.881317656508724,
-        "zoom": 2.5
-      }
-    }
-  },
-  {
-    "first": "ISSEI",
-    "last": "SAIDO",
-    "name": "道祖土 壱成",
-    "quote": "「最後に立ってた奴が勝者だ！！」",
-    "description": "犯罪組織に所属する、屈強な肉体を持つ元総合格闘家。",
-    "image": "images/259_2.png",
+    "first": "TSUBASA",
+    "last": "IKARUGI",
+    "name": "鵤木 翼",
+    "quote": "「やってみろよ！！乗りこなしてやっからさあ！！」",
+    "description": "火車の相棒と共に犯罪に立ち向かう熱血漢の白バイ警官。熱い心と正義に燃える。",
+    "image": "images/TSUBASA.png",
     "thumbnail": "",
-    "color": "#2E4D3B",
+    "color": "#FF2800",
+    "thumbBaseZoom": 1.44,
+    "thumbZoom": 1.7,
+    "thumbPosition": "0%",
+    "thumbTop": 16,
     "profile": {
-      "年齢": "25",
-      "職業": " 元総合格闘家",
-      "身長": "180",
-      "シナリオ": "かいぶつたちとマホラカルト",
-      "HO": "HO3 鬼"
+      "職業": "白バイ隊員",
+      "シナリオ": "火車×ドライブ",
+      "HO": "HO1 白バイ隊員",
+      "身長": "177cm"
     },
     "personality": {
-      "MBTI": "ISTP寄り",
-      "アライメント": "Neutral寄り・善性を残す",
-      "エニアグラム": "9w8 または 6w5",
-      "アーキタイプ": "傷を負った戦士"
+      "MBTI": "ESFP（仮）",
+      "アライメント": "Lawful Good（仮）",
+      "エニアグラム": "8w7（仮）",
+      "アーキタイプ": "英雄",
+      "道徳基盤": "ケア・公正",
+      "性格考察": "豪快で威勢がよく、現場での実践を重視する。人を守るために交通ルールの意義を伝える熱血漢。"
     },
     "statusMax": 20,
     "status": {
-      "STR": 17,
+      "STR": 16,
       "CON": 18,
-      "POW": 16,
-      "DEX": 14,
-      "APP": 12,
+      "POW": 13,
+      "DEX": 17,
+      "APP": 11,
       "SIZ": 14,
-      "INT": 9,
-      "EDU": 16
-    },
-    "expressions": [],
-    "costumes": [
-      {
-        "name": "継続立ち絵2",
-        "image": "images/42_3.png",
-        "artScale": 0.75
-      }
-    ],
-    "relationships": [],
-    "gallery": [],
-    "secret": "",
-    "world": "",
-    "slug": "https://x.com/muratrpg/status/1978013300396097792?a=AyHD5VEUI5B9_ZDZHN4&s=20",
-    "sheetId": "12044768",
-    "artScale": 1,
-    "sheetStats": {},
-    "skills": [],
-    "imageMaster": {
-      "face": {
-        "x": 56.95611034650259,
-        "y": 9.505470179489414,
-        "zoom": 5
-      },
-      "bust": {
-        "x": 52.582767637835225,
-        "y": 14.83741770995682,
-        "zoom": 3.3
-      },
-      "knee": {
-        "x": 49.44236298684325,
-        "y": 31.893161966999266,
-        "zoom": 1.45
-      },
-      "thumb": {
-        "x": 51.76963963940947,
-        "y": 14.08809386046376,
-        "zoom": 3.5
-      }
-    }
-  },
-  {
-    "first": "DAN",
-    "last": "KOUOKA",
-    "name": "幸岡 暖",
-    "quote": "「……俺の勝手な考えに、2人を巻き込みたくなかったんだ…」",
-    "description": "穏やかで少々引っ込み思案な青年。人付き合いはやや苦手だが、面倒見がよく、幼馴染たちへの愛情は人一倍……どころではない。",
-    "image": "images/dan01.png",
-    "thumbnail": "images/dan01.png",
-    "color": "#99423D",
-    "profile": {
-      "年齢": "23",
-      "職業": "スポーツメンタルトレーニング指導士",
-      "身長": "180",
-      "シナリオ": "救世主",
-      "HO": "HO3 始祖の預言者",
-      "読み仮名": "こうおか　だん",
-      "性別": "男"
-    },
-    "personality": {
-      "MBTI": "ISFJ",
-      "アライメント": "Neutral Good",
-      "エニアグラム": "2w1",
-      "アーキタイプ": "養育者・保護者"
-    },
-    "statusMax": 20,
-    "status": {
-      "STR": 13,
-      "CON": 11,
-      "POW": 14,
-      "DEX": 13,
-      "APP": 10,
-      "SIZ": 15,
-      "INT": 16,
+      "INT": 13,
       "EDU": 15
     },
     "expressions": [],
-    "costumes": [
-      {
-        "name": "本編使用立ち絵",
-        "image": "images/dan02.png",
-        "artScale": 0.83
-      },
-      {
-        "name": "継続IF学生服",
-        "image": "images/dan03.png"
-      }
-    ],
+    "costumes": [],
     "relationships": [],
     "gallery": [],
     "secret": "",
     "world": "",
+    "thumbX": 11,
+    "sheetId": "14903246",
     "sheetStats": {},
     "skills": [],
-    "slug": "https://x.com/muratrpg/status/1973324633618391056?a=uhIuQe35JhBjn-fPwpA&s=20",
-    "sheetId": "12334811",
     "imageMaster": {
       "face": {
-        "x": 47.13352199589797,
-        "y": 9.674191806525522,
-        "zoom": 5.2
+        "x": 41.64442017784045,
+        "y": 10.503610169253982,
+        "zoom": 5.3
       },
       "bust": {
-        "x": 49.986555254570426,
-        "y": 15.07953510927437,
-        "zoom": 3.35
+        "x": 42.2776554426016,
+        "y": 18.767808968361027,
+        "zoom": 2.7
       },
       "knee": {
-        "x": 50.70226893722772,
-        "y": 31.764483150409355,
-        "zoom": 0.9
+        "x": 42.10782514269802,
+        "y": 31.25748331430036,
+        "zoom": 1.6
       },
       "thumb": {
-        "x": 52.454639425543334,
-        "y": 14.300524469217178,
+        "x": 42.08318074731518,
+        "y": 15.150262317240976,
         "zoom": 3.5
       }
     }
