@@ -40,7 +40,7 @@ const scenarioLog = [
   {"title": "煙に溶かされて", "status": "進行中", "pcType": "継続", "format": "タイマン", "ho": "KPC", "start": "2026-01-17", "end": "2026-02-28", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "Q12", "status": "通過", "pcType": "継続", "format": "KPレス", "ho": "PC", "start": "2026-01-19", "end": "", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "十二星座館殺人事件", "status": "通過", "pcType": "新規", "format": "多人数", "ho": "HO山羊座", "start": "2026-01-31", "end": "2026-02-25", "url": "", "report": "", "system": "", "character": "", "favorite": false},
-  {"title": "ステュディオーロに座るのは", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-08", "end": "2026-02-11", "url": "", "report": "", "system": "", "character": "", "favorite": false},
+  {"title": "ステュディオーロに座るのは", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-08", "end": "2026-02-11", "url": "", "report": "", "system": "", "character": "道祖土 壱成", "favorite": false},
   {"title": "シンデレラ・バディ", "status": "通過", "pcType": "継続", "format": "2PL", "ho": "PC", "start": "2026-02-22", "end": "2026-02-28", "url": "", "report": "", "system": "", "character": "宝木 暁星", "favorite": false},
   {"title": "蒼天のシラユリ", "status": "通過", "pcType": "新規", "format": "2PL", "ho": "HO1", "start": "2026-03-01", "end": "2026-03-07", "url": "", "report": "", "system": "", "character": "", "favorite": false},
   {"title": "東京ゴーストマティカ", "status": "通過", "pcType": "新規", "format": "4PL", "ho": "HO1", "start": "2026-03-08", "end": "2026-04-12", "url": "", "report": "", "system": "", "character": "", "favorite": false},
