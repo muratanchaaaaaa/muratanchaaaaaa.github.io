@@ -258,7 +258,7 @@ const characters = [
     "thumbTop": 12,
     "thumbX": 0,
     "thumbZoom": 1.71,
-    "thumbPosition": "1",
+    "thumbPosition": "0%",
     "sheetStats": {},
     "skills": [],
     "imageMaster": {
