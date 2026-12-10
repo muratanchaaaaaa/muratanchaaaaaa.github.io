@@ -1,0 +1,144 @@
+{
+  "changes": [
+    [
+      ".gitinore",
+      ".gitignore",
+      "644ee43c21d85ee92dec04103d41b982678f7636344dac3fff12f9d95c41a1c7"
+    ],
+    [
+      "characters.js",
+      "data/characters.js",
+      "ad6884c8e260b219442b58bf4a3e88dd3052ef03c17a9c43a40a13c4a2841684"
+    ],
+    [
+      "display.html",
+      "display.html",
+      "0befaf38ee14f28fc407bcf3074ddfe74b9374b065f49488ad16e48c473a35c0"
+    ],
+    [
+      "games.html",
+      "games.html",
+      "343de5c77d7cbc5b4fd6c88d7d01c4b75548f5c8bfcfc8f4d5dca04fa42e8eaf"
+    ],
+    [
+      "index.html",
+      "index.html",
+      "ef37290dc4c7869798a8ae17fb87bb17656ab54a04c91bd2c68e2b39473fe8bf"
+    ],
+    [
+      "profile.html",
+      "profile.html",
+      "1fb2df0cad7622c6186df3d6ebbbad6f2c15e9d7710cb6b9a8f0dd0c90db96b5"
+    ],
+    [
+      "scenario-log.js",
+      "data/scenario-log.js",
+      "2f7709e7e796279a61a16de8a82901cd618fe4c25e4e687481acb83d2f8fe07e"
+    ],
+    [
+      "sessions.html",
+      "sessions.html",
+      "dbe907cbaa1a37e29eec6e32d38e156d1c051a5c87612a5085e971446782f191"
+    ],
+    [
+      "sparks-admin-record.html",
+      "tools/sparks-admin-record.html",
+      "481168518d6fd2ce5816a3914208c1a00e957b68ba4434471c9965c0bdeb3f6a"
+    ],
+    [
+      "SPARKS-ARCADE.html",
+      "games/SPARKS-ARCADE.html",
+      "4287406c0e7bc83bcd0a99150c8d9d3060ba28d5df11e8e4ab8131cd72744a60"
+    ],
+    [
+      "sparks-card-crops.js",
+      "data/sparks-card-crops.js",
+      "8d2d9536640ac42996094788c16e5d2845527251d4a745424f3d683064f8e8c4"
+    ],
+    [
+      "sparks-footer.js",
+      "scripts/sparks-footer.js",
+      "35a535935dcc13f328104bde0b7f33d70198fc7504af2f0685ae11a7bf84ffc5"
+    ],
+    [
+      "sparks-game-data.js",
+      "data/sparks-game-data.js",
+      "8d3321b87f0bface36caa3e1f1be384f8d3421a59727a6f4b013ab0145fc550f"
+    ],
+    [
+      "SPARKS-HEART.html",
+      "games/SPARKS-HEART.html",
+      "773309a8166bee54229280345da93854fdfe25b5a689ec76c67b24cc809b97bb"
+    ],
+    [
+      "sparks-image-master.js",
+      "scripts/sparks-image-master.js",
+      "2d79fd235ffa501e62115c2ed5b3966dead8fa305d45f5984ff2796468cd2aaa"
+    ],
+    [
+      "sparks-party-banners.js",
+      "data/sparks-party-banners.js",
+      "e58d53d70d0b6c4186800ad8510de994f9cfe98c6feb8c80b65194a03a7d81a8"
+    ],
+    [
+      "SPARKS-QUEST-IX-fix.html",
+      "games/SPARKS-QUEST-IX-fix.html",
+      "7851341dec9ce0e3d049c28b3c44cbddd44d09e20da2f39158ab766c5e6cc22a"
+    ],
+    [
+      "SPARKS-QUEST-ROGUE.html",
+      "games/SPARKS-QUEST-ROGUE.html",
+      "91e77038f4d1ab775f79280cfa071e9b21793972e2466a07198f0ae8c4565afb"
+    ],
+    [
+      "starkeeper.html",
+      "games/starkeeper.html",
+      "c433ad73d1eb7d87f28e52b0e03a8ab2e3a81ce18c0bed0b10238502af37b543"
+    ],
+    [
+      "survivors.html",
+      "games/survivors.html",
+      "4389b891efc44f4a213c4617956a6ca9b190484a44d575b4169fc00108411bd4"
+    ],
+    [
+      "便利ツールたち/atelier_v05_corrected.html",
+      "tools/atelier_v05_corrected.html",
+      "d9eda2966f1f07cf647aa7a949f4fdfadaa382a31aaa9d972f4e0e42e8a8f485"
+    ],
+    [
+      "便利ツールたち/SPARKS-LOG-STUDIO.html",
+      "tools/SPARKS-LOG-STUDIO.html",
+      "28cee351534aaaff98fb268dd5891120fee65837f21fbd86c394999f40237861"
+    ],
+    [
+      "便利ツールたち/SPARKS-OBSERVATORY.html",
+      "tools/SPARKS-OBSERVATORY.html",
+      "476d6f921f28072299e3e06d88a64c21e97884934ecf390684490c90cea5dd1f"
+    ]
+  ],
+  "new_hashes": {
+    ".gitignore": "b769ae7f71c80ed1ea4bda63a205ecda55b0fbf5b7e3c3c4b35f0afb8450833d",
+    "data/characters.js": "ad6884c8e260b219442b58bf4a3e88dd3052ef03c17a9c43a40a13c4a2841684",
+    "display.html": "b8d7b4059c62b548e89ef32b0786d87cf5a1b735d21fc9bab9f04e0693e24cbc",
+    "games.html": "59a576b5ef7011e9db4e1b54ad196bfe855a1f87bd3f2c69e92f123542b8cb85",
+    "index.html": "44258b6f8d48ff09c0e8670006c301c1c322dc7931e89446d13de4ac4c97a8ea",
+    "profile.html": "c42f3337ad14cffbecd02c7f7f9f5d7a786f116d7a1409503922d080f32bd44c",
+    "data/scenario-log.js": "2f7709e7e796279a61a16de8a82901cd618fe4c25e4e687481acb83d2f8fe07e",
+    "sessions.html": "e9ab16b4fd60ca932829727cc42dd45f931993f1422956ff9690963e5425c6ed",
+    "tools/sparks-admin-record.html": "1b6e661b7d07cdadf571e26f87e2e0d1153d327c987f4dcfd8f6ebb6e881b730",
+    "games/SPARKS-ARCADE.html": "048a2818718655fb615dc2d34aa098a0fb5c5fc9c9e6421749e7850314d6ebd0",
+    "data/sparks-card-crops.js": "8d2d9536640ac42996094788c16e5d2845527251d4a745424f3d683064f8e8c4",
+    "scripts/sparks-footer.js": "35a535935dcc13f328104bde0b7f33d70198fc7504af2f0685ae11a7bf84ffc5",
+    "data/sparks-game-data.js": "8d3321b87f0bface36caa3e1f1be384f8d3421a59727a6f4b013ab0145fc550f",
+    "games/SPARKS-HEART.html": "b2f6edd13e8e04ef841f2da20cf63fee0d34c0c6e4f4cd7a0e279f480a04e716",
+    "scripts/sparks-image-master.js": "2d79fd235ffa501e62115c2ed5b3966dead8fa305d45f5984ff2796468cd2aaa",
+    "data/sparks-party-banners.js": "e58d53d70d0b6c4186800ad8510de994f9cfe98c6feb8c80b65194a03a7d81a8",
+    "games/SPARKS-QUEST-IX-fix.html": "203f8936f5c3ed91be6bcc74d02cb52dbdecd17142cdfecd4e15b7f4adb518d7",
+    "games/SPARKS-QUEST-ROGUE.html": "fe06334a24ac20d908c131b6a1fd0eee5363d65fde42ddd841f0c331217e97eb",
+    "games/starkeeper.html": "d3f5adb8a91edcc997aa8ce4b7958891770423c0ac0fbf3289580019f83429dd",
+    "games/survivors.html": "a6990bc8cb44dff8a537214bc0db92dfc6f813e4070c48e380b2ac4c724985b1",
+    "tools/atelier_v05_corrected.html": "d9eda2966f1f07cf647aa7a949f4fdfadaa382a31aaa9d972f4e0e42e8a8f485",
+    "tools/SPARKS-LOG-STUDIO.html": "28cee351534aaaff98fb268dd5891120fee65837f21fbd86c394999f40237861",
+    "tools/SPARKS-OBSERVATORY.html": "476d6f921f28072299e3e06d88a64c21e97884934ecf390684490c90cea5dd1f"
+  }
+}
