@@ -119,7 +119,7 @@ const characters = [
     },
     "thumbZoom": 1.22,
     "thumbBaseZoom": 1.08,
-    "thumbTop": 24
+    "thumbTop": 17
   },
   {
     "first": "ISSEI",
