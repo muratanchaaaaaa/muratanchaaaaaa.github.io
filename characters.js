@@ -480,7 +480,7 @@ const characters = [
     "profile": {
       "職業": "外資系サラリーマン",
       "シナリオ": "渡る世間は殺人鬼ばかり",
-      "HO": "𝙃𝙊𝟰 ねがう殺人鬼「大量殺人」"
+      "HO": "HO4 ねがう殺人鬼「大量殺人」"
     },
     "personality": {
       "MBTI": "INTJ（仮）",
@@ -618,5 +618,54 @@ const characters = [
     "thumbX": 0,
     "thumbZoom": 1.62,
     "thumbPosition": "1"
+  },
+  {
+    "first": "ISSEI",
+    "last": "SAIDO",
+    "name": "道祖土 壱成",
+    "quote": "「最後に立ってた奴が勝者だ！！」",
+    "description": "犯罪組織に所属する、屈強な肉体を持つ元総合格闘家。",
+    "image": "images/259_2.png",
+    "thumbnail": "",
+    "color": "#2E4D3B",
+    "profile": {
+      "年齢": "25",
+      "職業": " 元総合格闘家",
+      "身長": "180",
+      "シナリオ": "かいぶつたちとマホラカルト",
+      "HO": "HO3 鬼"
+    },
+    "personality": {
+      "MBTI": "ISTP寄り",
+      "アライメント": "Neutral寄り・善性を残す",
+      "エニアグラム": "9w8 または 6w5",
+      "アーキタイプ": "傷を負った戦士"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 17,
+      "CON": 18,
+      "POW": 16,
+      "DEX": 14,
+      "APP": 12,
+      "SIZ": 14,
+      "INT": 9,
+      "EDU": 16
+    },
+    "expressions": [],
+    "costumes": [
+      {
+        "name": "継続立ち絵2",
+        "image": "images/42_3.png",
+        "artScale": 0.6
+      }
+    ],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "slug": "https://x.com/muratrpg/status/1978013300396097792?a=AyHD5VEUI5B9_ZDZHN4&s=20",
+    "sheetId": "12044768",
+    "artScale": 1
   },
 ];
