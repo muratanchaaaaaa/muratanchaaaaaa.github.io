@@ -657,7 +657,7 @@ const characters = [
       {
         "name": "継続立ち絵2",
         "image": "images/42_3.png",
-        "artScale": 0.6
+        "artScale": 0.75
       }
     ],
     "relationships": [],
