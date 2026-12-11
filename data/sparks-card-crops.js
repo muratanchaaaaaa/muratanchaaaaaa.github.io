@@ -2,8 +2,8 @@ window.SPARKS_CARD_CROPS = {
   "AKIHO": {
     "src": "images/akiho.png",
     "x": 56,
-    "y": 4,
-    "zoom": 3.3
+    "y": 3,
+    "zoom": 2.85
   },
   "KAI": {
     "src": "images/kai.png",
@@ -55,9 +55,9 @@ window.SPARKS_CARD_CROPS = {
   },
   "MIKOTO": {
     "src": "images/mikoto.png",
-    "x": 50,
+    "x": 59,
     "y": 0,
-    "zoom": 2.6
+    "zoom": 2.9
   },
   "MOMOZONO": {
     "src": "images/taiga.png",
@@ -70,5 +70,23 @@ window.SPARKS_CARD_CROPS = {
     "x": 50,
     "y": 8,
     "zoom": 2.55
+  },
+  "ISSEI": {
+    "src": "images/259_2.png",
+    "x": 56,
+    "y": 0,
+    "zoom": 2.75
+  },
+  "MASASHI": {
+    "src": "images/masashi.png",
+    "x": 50,
+    "y": 7,
+    "zoom": 2.55
+  },
+  "DAN": {
+    "src": "images/dan01.png",
+    "x": 47,
+    "y": 1,
+    "zoom": 2.4
   }
 };

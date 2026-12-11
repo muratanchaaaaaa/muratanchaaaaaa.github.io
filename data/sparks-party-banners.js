@@ -106,5 +106,32 @@ window.SPARKS_PARTY_BANNERS = {
     "opacity": 0.35,
     "width": 52,
     "mobileWidth": 85
+  },
+  "ISSEI": {
+    "src": "images/259_2.png",
+    "x": 50,
+    "y": 8,
+    "zoom": 3.05,
+    "opacity": 0.35,
+    "width": 52,
+    "mobileWidth": 85
+  },
+  "MASASHI": {
+    "src": "images/masashi.png",
+    "x": 49,
+    "y": 12,
+    "zoom": 3.2,
+    "opacity": 0.35,
+    "width": 53,
+    "mobileWidth": 85
+  },
+  "DAN": {
+    "src": "images/dan01.png",
+    "x": 28,
+    "y": 6,
+    "zoom": 2,
+    "opacity": 0.35,
+    "width": 52,
+    "mobileWidth": 85
   }
 };
