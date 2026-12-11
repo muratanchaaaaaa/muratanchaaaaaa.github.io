@@ -71,21 +71,22 @@ const characters = [
         "name": "私服02",
         "image": "images/akiho_sifuku02.png",
         "artScale": 0.65
+      },
+      {
+        "name": "継続02",
+        "image": "images/akiho_02.png",
+        "artScale": 0.94
       }
     ],
     "relationships": [
       {
         "name": "柏葉 曙光",
         "role": "相棒",
-        "description": "一番一緒に戦いたい人。",
-        "image": ""
+        "description": "看護学生。23歳、175cm。\nダウナーな元ヤン。穏やかな性格の中に火種を内包している。",
+        "image": "images/-.png"
       }
     ],
     "gallery": [
-      {
-        "name": "ディスプレイ",
-        "image": "images/akiho_dis.jpg"
-      },
       {
         "name": "通過4日目絵",
         "image": "images/kaiko_4nitime.jpg"
