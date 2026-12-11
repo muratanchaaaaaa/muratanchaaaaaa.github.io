@@ -195,7 +195,7 @@ const characters = [
     }
   },
   {
-    "first": "HITOTONOYA",
+    "first": "MASASHI",
     "last": "HITOTONOYA",
     "name": "神鳥谷 将嗣",
     "quote": "「ハハッ、なんだよ征太郎、今日のメシ。野菜デカすぎだろ、コレ」",
