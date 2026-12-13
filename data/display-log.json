@@ -56,20 +56,20 @@
     "color": "#df5988"
   },
   {
-    "title": "OTHELLO",
-    "name": "九石 櫂",
-    "chara": "KAI",
-    "image": "display/othello.jpg",
-    "xUrl": "https://x.com/muratrpg/status/2068532920734859367?a=GY9WnssuIwIrJMuonH0&s=20",
-    "color": "#5279ef"
-  },
-  {
     "title": "Good morning ALL",
     "name": "鴫内 旭",
     "chara": "",
     "image": "display/good-morning-all.jpg",
     "xUrl": "https://x.com/muratrpg/status/2066941782995431675?a=pv4yB9tDaBGhDkYx2A0&s=20",
     "color": "#8da4cc"
+  },
+  {
+    "title": "OTHELLO",
+    "name": "九石 櫂",
+    "chara": "KAI",
+    "image": "display/othello.jpg",
+    "xUrl": "https://x.com/muratrpg/status/2068532920734859367?a=GY9WnssuIwIrJMuonH0&s=20",
+    "color": "#5279ef"
   },
   {
     "title": "傀逅",
