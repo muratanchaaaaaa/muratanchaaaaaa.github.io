@@ -86,7 +86,7 @@ function drawField(){ctx.imageSmoothingEnabled=false;for(let y=0;y<H;y++)for(let
 function log(s){$('log').textContent=s;$('coins').textContent='G '+gold+' / 星 '+stars+' / 3';renderParty()}
 function resetGame(){party.forEach(i=>{if(JunWild.is(data[i]))roll(i,'random')});stats=party.map(i=>({hp:job(i).hp,max:job(i).hp,mp:job(i).mp,maxmp:job(i).mp}));turn=0;guard=0;boost=0;gold=0;stars=0;pos={x:3,y:3};trail=party.slice(1).map(()=>({...pos}));enemy=null;steps=0;chests=new Set();battleUI();log('星の旅団は　冒険に出た！\n3つの星を集めよう。村でHPを回復できる。');drawField()}
 $('start').onclick=()=>{if(!party.length)return;playing=true;$('setup').hidden=true;$('game').hidden=false;resetGame()};function back(){playing=false;enemy=null;$('game').hidden=true;$('setup').hidden=false;render()}
-function battleUI(){$('battle').hidden=!enemy;$('controls').hidden=!!enemy;if(enemy){$('enemy').textContent='STAR SLIME / HP '+enemy.hp;commands()}drawField()}
+function battleUI(){$('battle').hidden=!enemy;$('controls').hidden=false;if(enemy){$('enemy').textContent='STAR SLIME / HP '+enemy.hp;commands()}drawField()}
 function move(dx,dy){if(!playing||enemy)return;let x=pos.x+dx,y=pos.y+dy,t=tile(x,y);if(t==='#'||t==='t'){log('木が道をふさいでいる。');return}trail=[{...pos},...trail].slice(0,party.length-1);pos={x,y};steps++;if(t==='v'){stats.forEach(s=>{s.hp=s.max;s.mp=s.maxmp});log('星の村に着いた。仲間全員のHPが回復した！')}else if(t==='c'&&!chests.has(x+','+y)){chests.add(x+','+y);stars++;gold+=15;log(stars===3?'すべての星を集めた！ 星の旅団の冒険は大成功！':'宝箱を開けた！ 星を1つ、15Gを手に入れた。')}else if(steps%7===0){enemy={hp:18+party.length*9};turn=stats.findIndex(s=>s.hp>0);guard=0;boost=0;battleUI();log('星スライムが　あらわれた！')}else log('星降る草原を　進んでいる。');drawField()}
 function commands(){let j=job(party[turn]),st=stats[turn];$('turns').innerHTML='';if(!j||!st)return;let title=document.createElement('div');title.textContent=name(data[party[turn]])+' のターン / '+j.n;$('turns').append(title);for(let [label,kind] of [['▶ たたかう','attack'],[j.icon+' '+j.skill+' (MP 3)','skill'],['■ ぼうぎょ','guard']]){let b=document.createElement('button');b.textContent=label;b.disabled=kind==='skill'&&st.mp<3;b.onclick=()=>act(kind);$('turns').append(b)}}
 function act(kind){if(!enemy)return;let st=stats[turn],j=job(party[turn]),who=name(data[party[turn]]),msg=who+'：',d=0;if(kind==='guard'){guard+=5;msg+='防御！'}else if(kind==='attack'){d=j.atk+Math.floor(Math.random()*4)+boost;msg+='攻撃！'}else{if(st.mp<3)return;st.mp-=3;msg+=j.skill+'！';if(j.role==='回復'){let low=stats.filter(s=>s.hp>0).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];let amount=Math.min(low.max-low.hp,14);low.hp+=amount;msg+=' HP '+amount+' 回復。'}else if(j.role==='防御'){guard+=12;d=4;msg+=' 仲間を守る！'}else if(j.role==='支援'){boost=4;d=j.atk;msg+=' 全員の攻撃力アップ！'}else d=j.atk+8+Math.floor(Math.random()*6)+boost}if(d){enemy.hp-=d;msg+=' '+d+' ダメージ！'}if(enemy.hp<=0){enemy=null;gold+=10;battleUI();log(msg+'\n星スライムをたおした！ 10G獲得。');return}let next=stats.findIndex((s,i)=>i>turn&&s.hp>0);if(next<0){let alive=stats.map((s,i)=>s.hp>0?i:-1).filter(i=>i>=0),target=alive[Math.floor(Math.random()*alive.length)],hurt=Math.max(0,8+party.length*2-guard);stats[target].hp=Math.max(0,stats[target].hp-hurt);msg+='\n敵の反撃！ '+name(data[party[target]])+' に '+hurt+' ダメージ。';guard=0;if(stats.every(s=>s.hp===0)){enemy=null;pos={x:2,y:2};trail=party.slice(1).map(()=>({...pos}));stats.forEach(s=>{s.hp=s.max;s.mp=s.maxmp});gold=Math.floor(gold/2);battleUI();log(msg+'\n旅団は力尽きた……村で回復した。所持金半分。');return}next=stats.findIndex(s=>s.hp>0)}turn=next;battleUI();log(msg)}
@@ -380,4 +380,87 @@ const priorParty05=renderParty;renderParty=function(){priorParty05();if(!playing
 // Initialize once all functions and tables are ready.
 rollAll();
 
-</script><script type="text/plain" id="reverse22code1">(()=>{const el=document.getElementById('log');if(el)new MutationObserver(()=>{el.scrollTop=el.scrollHeight}).observe(el,{childList:true,subtree:true,characterData:true});})();</script><style id="mobile-cutin06">#cutin .face canvas{width:100%;height:100%;object-fit:fill;object-position:center;max-width:none}#cutin.duo .face{min-height:0;min-width:0}#cutin.duo{grid-template-rows:minmax(0,1fr)}@media(max-width:750px){#cutin.duo .duotext{padding:7px 3%;}#cutin.duo .face{clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}#cutin.duo .face.second{clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}}</style><script src="scripts/sparks-reflections.js"></script><script>(async()=>{window.SparksReverseGuests=[];if(new URLSearchParams(location.search).get('side')==='reverse'){try{window.SparksReverseGuests=await Reflections.roster([])}catch(e){console.warn('相棒の読み込み失敗',e)}}for(const t of document.querySelectorAll('script[id^="reverse22code"]')){const x=document.createElement('script');x.textContent=t.textContent;t.after(x);}})();</script><script>(()=>{if(new URLSearchParams(location.search).get('side')!=='reverse')return;const fix=a=>{if(!a||!a.getAttribute('href'))return;let u;try{u=new URL(a.getAttribute('href'),document.baseURI)}catch{return}if(u.origin!==location.origin)return;if(/\/index\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/index\.html$/,'reflections.html');}else if(/\/games\.html$|\/games\/[^/]+\.html$/.test(u.pathname)){u.searchParams.set('side','reverse')}else return;if(a.href!==u.href)a.href=u.href};const scan=()=>document.querySelectorAll('a[href]').forEach(fix);scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});})();</script><script>(()=>{const controls=document.getElementById('controls');const measure=()=>{if(!controls.hidden&&controls.offsetHeight)document.body.style.setProperty('--quest-controls-height',controls.offsetHeight+'px')};if(window.ResizeObserver)new ResizeObserver(measure).observe(controls);window.addEventListener('resize',measure);measure()})();</script></body></html>
+</script><script type="text/plain" id="reverse22code1">(()=>{const el=document.getElementById('log');if(el)new MutationObserver(()=>{el.scrollTop=el.scrollHeight}).observe(el,{childList:true,subtree:true,characterData:true});})();</script><style id="mobile-cutin06">#cutin .face canvas{width:100%;height:100%;object-fit:fill;object-position:center;max-width:none}#cutin.duo .face{min-height:0;min-width:0}#cutin.duo{grid-template-rows:minmax(0,1fr)}@media(max-width:750px){#cutin.duo .duotext{padding:7px 3%;}#cutin.duo .face{clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}#cutin.duo .face.second{clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}}</style><script src="scripts/sparks-reflections.js"></script><script>(async()=>{window.SparksReverseGuests=[];if(new URLSearchParams(location.search).get('side')==='reverse'){try{window.SparksReverseGuests=await Reflections.roster([])}catch(e){console.warn('相棒の読み込み失敗',e)}}for(const t of document.querySelectorAll('script[id^="reverse22code"]')){const x=document.createElement('script');x.textContent=t.textContent;t.after(x);}})();</script><script>(()=>{if(new URLSearchParams(location.search).get('side')!=='reverse')return;const fix=a=>{if(!a||!a.getAttribute('href'))return;let u;try{u=new URL(a.getAttribute('href'),document.baseURI)}catch{return}if(u.origin!==location.origin)return;if(/\/index\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/index\.html$/,'reflections.html');}else if(/\/games\.html$|\/games\/[^/]+\.html$/.test(u.pathname)){u.searchParams.set('side','reverse')}else return;if(a.href!==u.href)a.href=u.href};const scan=()=>document.querySelectorAll('a[href]').forEach(fix);scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});})();</script><script>(()=>{const controls=document.getElementById('controls');const measure=()=>{if(!controls.hidden&&controls.offsetHeight)document.body.style.setProperty('--quest-controls-height',controls.offsetHeight+'px')};if(window.ResizeObserver)new ResizeObserver(measure).observe(controls);window.addEventListener('resize',measure);measure()})();</script><style>
+#controls>.actions button{height:44px!important;line-height:1.2!important;overflow:auto} #controls>.actions{grid-template-rows:44px 44px!important}
+#controls .mqPick{display:none}
+#controls.mqCombat>.actions{display:none!important}
+#controls.mqCombat .mqPick{display:grid;grid-template-rows:44px 44px;gap:4px;min-width:0}
+#controls .mqPick button{padding:2px 4px;font-size:12px;line-height:1.25;overflow:auto;touch-action:manipulation}
+#mqOK{background:#ffedb0;color:#10172e}
+#game #battle button.mqCursor{background:#fff2c2;color:#10172e;border-color:#fff9da}
+#game #battle{scroll-margin-bottom:calc(var(--quest-controls-height,110px) + 6px)}
+@media(max-width:800px){
+#game .playcolumn #battle:not([hidden]){max-height:clamp(116px,25dvh,208px);overflow-y:auto;overflow-x:hidden;scroll-padding:4px}
+#game #battle>.actions{margin:0;gap:5px}
+#game #turns{gap:5px}
+#game #battle button{min-height:44px;touch-action:manipulation}
+#game #battle:not([hidden]) #turns>div{padding:2px 0}
+}
+</style>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),dock=el('controls'),battle=el('battle'),turns=el('turns')
+ const pick=document.createElement('div')
+ pick.className='mqPick'
+ pick.innerHTML='<button type="button" id="mqOK" aria-live="polite"></button><button type="button" id="mqList">技一覧 ▾</button>'
+ dock.prepend(pick)
+ const ok=el('mqOK'),list=el('mqList')
+ let current=null,active=false
+ const items=()=>Array.from(battle.querySelectorAll('button')).filter(b=>b.offsetHeight&&!b.closest('[hidden]'))
+ function reveal(){
+  if(!current)return
+  const b=battle.getBoundingClientRect(),r=current.getBoundingClientRect()
+  if(r.bottom>b.bottom-6)battle.scrollTop+=r.bottom-b.bottom+6
+  else if(r.top<b.top+6)battle.scrollTop+=r.top-b.top-6
+ }
+ function select(b){
+  current?.classList.remove('mqCursor');current=b
+  ok.disabled=!b
+  ok.textContent=b?'決定　'+b.textContent:'選択待ち'
+  b?.classList.add('mqCursor')
+  reveal()
+ }
+ function align(){
+  if(battle.hidden)return
+  const b=battle.getBoundingClientRect(),y=dock.getBoundingClientRect().top-6
+  if(b.bottom>y||b.top<0)window.scrollBy({top:b.bottom-y,behavior:'instant'})
+ }
+ function refresh(){
+  const entering=!active&&!battle.hidden
+  active=!battle.hidden
+  dock.classList.toggle('mqCombat',active)
+  if(!active){select(null);return}
+  battle.scrollTop=0;select(items().find(b=>!b.disabled))
+  if(entering)requestAnimationFrame(align)
+ }
+ function nav(dx,dy){
+  const all=items(),i=all.indexOf(current)
+  if(i<0){refresh();return}
+  const columns=getComputedStyle(turns).gridTemplateColumns.split(' ').length
+  const step=dx||dy*columns
+  for(const stride of [step,Math.sign(step)]){
+   for(let n=1;n<=all.length;n++){
+    const b=all[(i+n*stride+all.length*columns)%all.length]
+    if(b!==current&&!b.disabled){select(b);return}
+   }
+  }
+ }
+ dock.querySelectorAll('.dpad button').forEach((b,i)=>{
+  const old=b.onclick
+  b.onclick=e=>battle.hidden?old.call(b,e):nav(...[[0,-1],[-1,0],[0,1],[1,0]][i])
+ })
+ ok.onclick=()=>{if(!battle.hidden&&current?.isConnected&&!current.disabled)current.click()}
+ list.onclick=()=>{reveal();align()}
+ window.addEventListener('keydown',e=>{
+  if(battle.hidden||el('game').hidden||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select'))return
+  const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+  if(!d)return
+  e.preventDefault();e.stopImmediatePropagation();nav(...d)
+ },true)
+ const observer=new MutationObserver(refresh)
+ observer.observe(battle,{attributes:true,attributeFilter:['hidden']})
+ observer.observe(turns,{childList:true})
+ refresh()
+})()
+</script>
+</body></html>
