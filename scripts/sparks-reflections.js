@@ -27,3 +27,20 @@ window.Reflections=(()=>{
  function lazyThumb(img,src){if(!src)return;const run=()=>thumbSource(src).then(v=>{if(img.isConnected){img.src=v;}});img.decoding='async';img.loading='lazy';if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();run()}},{rootMargin:'150px'});observer.observe(img); }else run();}
  return {publicEdition:true,pairLayout,norm,read,save,clean,roster,publicRecord,readDisplay,optimizedPublic,lazyThumb};
 })();
+
+/*CREW60*/
+;(()=>{
+ const api=window.Reflections
+ if(!api||typeof api.roster!=='function'||!location.pathname.endsWith('/games/SPARKS-ARCADE.html')||new URLSearchParams(location.search).get('side')!=='reverse')return
+ const norm=v=>String(v||'').normalize('NFKC').replace(/\s/g,'')
+ async function ordered(base){
+  const all=await api.roster(base)
+  if(!Array.isArray(all)||!base.length)return all
+  const guest=all.find(c=>c.playable===true&&!c.hiddenParentId&&norm(c.partner))
+  if(!guest)return all
+  const pair=all.find(c=>c!==guest&&c.playable!==true&&[c.first,c.name,c.slug].some(v=>norm(v)===norm(guest.partner)))
+  if(!pair)return all
+  return [pair,guest,...all.filter(c=>c!==guest&&c!==pair)]
+ }
+ window.Reflections={...api,roster:ordered}
+})()

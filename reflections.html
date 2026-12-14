@@ -7247,12 +7247,10 @@ function bindPairActions(g, partner, buttons) {
       const fresh=guests.find(v=>v.id===g.id);
       if(!allowed(fresh)||fresh.name!==g.name||fresh.scenario!==g.scenario)
         throw Error('登録・参戦許可を再確認してください。');
-      if(!selected.includes(g.id)&&!confirm('「'+(g.scenario||'このシナリオ')+'」は通過済みですか？ ネタバレを許可し、今回だけこの二人で出撃しますか？'))return;
-      const nonce=crypto.randomUUID();
-      sessionStorage.setItem('sparks.duo.once', JSON.stringify({
-        nonce,guest:g.id,front:partner.first,until:Date.now()+120000
-      }));
-      location.assign('games/SPARKS-ARCADE.html?game=drive&side=reverse#duo='+nonce);
+      if(!selected.includes(g.id)&&!confirm('「'+(g.scenario||'このシナリオ')+'」は通過済みですか？ ネタバレを許可し、このタブの参戦設定をこの相棒1人に切り替え、ゲームセンターへ進みますか？'))return;
+      if(Reflections.publicEdition)await Reflections.saveSelected([g.id]);
+      else sessionStorage.setItem('sparks.private.lab60',JSON.stringify([g.id]));
+      location.assign('games.html?side=reverse');
     }catch(e){alert('出撃を中止しました。'+e.message)}
   }
   const entries=[];
@@ -7264,7 +7262,7 @@ function bindPairActions(g, partner, buttons) {
     sortie.style.setProperty('--duo-color',color);
     sortie.style.setProperty('--duo-ink',ink);
     sortie.disabled=!eligible;
-    sortie.title=eligible?'OVER MURAIVE / 二人で編成画面へ':'参戦許可のある登録済みの相棒が必要です';
+    sortie.title=eligible?'GAME LAB / この相棒とゲームセンターへ':'参戦許可のある登録済みの相棒が必要です';
     view.after(sortie);
     for(const [b,text] of [[view,'✦ PAIR VIEW / 相棒と並んで鑑賞'],[sortie,'DUO SORTIE / 相棒と出撃']]){
       const label=el('span',text,'pair-label');
@@ -7367,7 +7365,7 @@ header .reflections-home{color:inherit;text-decoration:none;display:block;cursor
 .stage .rail .thumb .thumb-origin:not(.compact){bottom:10%;transform:none;}
 .stage .rail .thumb .thumb-origin[hidden]{display:none;}
 @media(max-width:650px){.stage .rail .thumb .thumb-origin{left:12px;right:7px;font-size:8px}.stage .rail .thumb .thumb-origin.compact{font-size:7px}}
-</style><dialog id="publicRoster" style="width:min(600px,90vw);background:#151619;color:#efe8d7;border:1px solid #c4a46c;padding:24px"><small>REFLECTIONS / EXPANSION PACK</small><h2>相棒と出撃 ✧</h2><p>通過済みのシナリオの相棒だけを選んでください。選択した相棒のシナリオのネタバレを許可することになります。</p><div id="publicRosterList"></div><p id="publicRosterStatus" role="status"></p><button id="publicLaunch">REVERSE GAME LAB ↗</button> <button id="publicClose">閉じる</button></dialog><style>#publicRoster::backdrop{background:#000b}#publicRoster button{background:#e7d8b6;color:#151619;padding:12px;border:0;cursor:pointer}#publicRoster label{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #766649;margin:8px 0}#publicRoster input{width:20px;height:20px;accent-color:#e0bd77}</style><script>(()=>{const $=id=>document.getElementById(id),dlg=$('publicRoster');async function draw(){const d=await Reflections.read();const l=$('publicRosterList');l.replaceChildren();for(const g of d.guests.filter(g=>!g.hiddenParentId||d.selected.includes(g.id)&&d.selected.includes(g.hiddenParentId))){const row=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');c.type='checkbox';c.checked=d.selected.includes(g.id);t.textContent=g.name+' / '+g.scenario;row.append(c,t);l.append(row);if(!g.hiddenParentId&&c.checked&&d.guests.some(a=>a.hiddenParentId===g.id&&!d.selected.includes(a.id))){const extra=document.createElement('button');extra.textContent='追加秘匿の参戦設定';extra.onclick=async()=>{if(!confirm('追加の秘匿情報に関わります。シナリオは通過済みですか？')||!confirm('追加の探索者を参戦させますか？'))return;const x=await Reflections.read();await Reflections.save({selected:[...new Set([...x.selected,...x.guests.filter(a=>a.hiddenParentId===g.id&&a.secretPlayable).map(a=>a.id)])]});await draw()};l.append(extra)}c.onchange=async()=>{try{const latest=await Reflections.read(),ids=new Set(latest.selected);if(c.checked){if(!confirm('「'+g.scenario+'」は通過済みですか？ このシナリオのネタバレを許可しますか？')){c.checked=false;return}ids.add(g.id);if(!g.hiddenParentId){const extra=latest.guests.filter(a=>a.hiddenParentId===g.id&&a.secretPlayable);if(extra.length&&confirm('追加の秘匿情報に関わります。シナリオは通過済みですか？')&&confirm('追加の探索者を参戦させますか？'))extra.forEach(a=>ids.add(a.id))}}else{ids.delete(g.id);latest.guests.filter(a=>a.hiddenParentId===g.id).forEach(a=>ids.delete(a.id))}await Reflections.save({selected:[...ids]});await draw()}catch(e){$('publicRosterStatus').textContent=e.message}}}$('publicRosterStatus').textContent=d.selected.length+' 人参戦中';}window.openReverseGame=async()=>{if(!dlg.open)dlg.showModal();await draw()};const nav=$('rosterNav');nav.textContent='相棒と出撃 ✧';nav.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();window.openReverseGame()},true);$('publicLaunch').onclick=()=>location.href='games.html?side=reverse';$('publicClose').onclick=()=>dlg.close();})();</script><style id="sparks-ui-unify-37">
+</style><dialog id="publicRoster" style="width:min(600px,90vw);background:#151619;color:#efe8d7;border:1px solid #c4a46c;padding:24px"><small>REFLECTIONS / EXPANSION PACK</small><h2>相棒と出撃 ✧</h2><p>通過済みのシナリオの相棒だけを選んでください。選択した相棒のシナリオのネタバレを許可することになります。</p><div id="publicRosterList"></div><p id="publicRosterStatus" role="status"></p><button id="publicLaunch">REVERSE GAME LAB ↗</button> <button id="publicClose">閉じる</button></dialog><style>#publicRoster::backdrop{background:#000b}#publicRoster button{background:#e7d8b6;color:#151619;padding:12px;border:0;cursor:pointer}#publicRoster label{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #766649;margin:8px 0}#publicRoster input{width:20px;height:20px;accent-color:#e0bd77}</style><script>(()=>{const $=id=>document.getElementById(id),dlg=$('publicRoster');async function draw(){const d=await Reflections.read();const l=$('publicRosterList');l.replaceChildren();for(const g of d.guests.filter(g=>!g.hiddenParentId||d.selected.includes(g.id)&&d.selected.includes(g.hiddenParentId))){const row=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');c.type='checkbox';c.checked=d.selected.includes(g.id);t.textContent=g.name+(g.player?' ／ PL '+g.player:'')+' / '+g.scenario;row.append(c,t);l.append(row);if(!g.hiddenParentId&&c.checked&&d.guests.some(a=>a.hiddenParentId===g.id&&!d.selected.includes(a.id))){const extra=document.createElement('button');extra.textContent='追加秘匿の参戦設定';extra.onclick=async()=>{if(!confirm('追加の秘匿情報に関わります。シナリオは通過済みですか？')||!confirm('追加の探索者を参戦させますか？'))return;const x=await Reflections.read();await Reflections.save({selected:[...new Set([...x.selected,...x.guests.filter(a=>a.hiddenParentId===g.id&&a.secretPlayable).map(a=>a.id)])]});await draw()};l.append(extra)}c.onchange=async()=>{try{const latest=await Reflections.read(),ids=new Set(latest.selected);if(c.checked){if(!confirm('「'+g.scenario+'」は通過済みですか？ このシナリオのネタバレを許可しますか？')){c.checked=false;return}ids.add(g.id);if(!g.hiddenParentId){const extra=latest.guests.filter(a=>a.hiddenParentId===g.id&&a.secretPlayable);if(extra.length&&confirm('追加の秘匿情報に関わります。シナリオは通過済みですか？')&&confirm('追加の探索者を参戦させますか？'))extra.forEach(a=>ids.add(a.id))}}else{ids.delete(g.id);latest.guests.filter(a=>a.hiddenParentId===g.id).forEach(a=>ids.delete(a.id))}await Reflections.save({selected:[...ids]});await draw()}catch(e){$('publicRosterStatus').textContent=e.message}}}$('publicRosterStatus').textContent=d.selected.length+' 人参戦中';}window.openReverseGame=async()=>{if(!dlg.open)dlg.showModal();await draw()};const nav=$('rosterNav');nav.textContent='相棒と出撃 ✧';nav.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();window.openReverseGame()},true);$('publicLaunch').onclick=()=>location.href='games.html?side=reverse';$('publicClose').onclick=()=>dlg.close();})();</script><style id="sparks-ui-unify-37">
 /* Keep original header layout. Only shared logo typography remains. */
 body>header>.logo{font-family:Arial,sans-serif!important;font-weight:900!important;font-style:italic!important;letter-spacing:-.045em!important;}
 body>header>.logo b{font-family:inherit!important;font-weight:inherit!important;font-style:inherit!important;}
@@ -7377,3 +7375,11 @@ body>header .header-attention .attention-ja{color:#65666d!important;opacity:1!im
 /* Restore original art-star placement; move only FREE VIEW below the upper-right decoration and slash. */
 @media(min-width:951px) and (min-aspect-ratio:1001/1000){#hero .free-view-controls{top:max(26%, 190px);right:4%;}}
 </style><script src="scripts/sparks-footer.js"></script></body></html>
+<style id="profile60">
+.pf55 .bio55 small::after,.dossier .detailpanel dt::after,.dossier .statrow>strong::after{content:"";display:block;width:clamp(22px,7vw,40px);height:2px;background:var(--accent,var(--dossier-color,#ff9e00));margin:5px 0 2px}
+.pf55 .bio55 small{font-weight:700;letter-spacing:.1em;margin:3.8cqw 0 1.1cqw}
+.pf55 .bio55 small::after{width:8cqw;margin:1cqw 0 0}
+.dossier .statrow>strong::after{width:20px;margin:3px 0}
+</style>
+
+<!--/*CREW60*/-->

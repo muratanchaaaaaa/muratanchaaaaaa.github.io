@@ -126,4 +126,69 @@ for (const type of ['contextmenu', 'dragstart']) {
   });
 }
 </script>
-<script>(()=>{if(new URLSearchParams(location.search).get('side')!=='reverse')return;const fix=a=>{if(!a||!a.getAttribute('href'))return;let u;try{u=new URL(a.getAttribute('href'),document.baseURI)}catch{return}if(u.origin!==location.origin)return;if(/\/index\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/index\.html$/,'reflections.html');}else if(/\/games\.html$|\/games\/[^/]+\.html$/.test(u.pathname)){u.searchParams.set('side','reverse')}else return;if(a.href!==u.href)a.href=u.href};const scan=()=>document.querySelectorAll('a[href]').forEach(fix);scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});})();</script><script>if(new URLSearchParams(location.search).get('side')==='reverse'){const n=document.createElement('div');n.style.cssText='position:sticky;top:0;z-index:20;background:#20182d;color:#e9cd95;padding:12px 4%;border-bottom:1px solid #c4a36d;font:700 14px system-ui';n.textContent='✧ REFLECTIONS / REVERSE GAME LAB — 選択済みの相棒と遊ぶ';const a=document.createElement('a');a.href='reflections.html';a.textContent='　相棒の参戦設定 ↗';a.style.color='#ffe0a5';n.append(a);document.body.prepend(n);}</script></body></html>
+<script>(()=>{if(new URLSearchParams(location.search).get('side')!=='reverse')return;const fix=a=>{if(!a||!a.getAttribute('href'))return;let u;try{u=new URL(a.getAttribute('href'),document.baseURI)}catch{return}if(u.origin!==location.origin)return;if(/\/index\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/index\.html$/,'reflections.html');}else if(/\/games\.html$|\/games\/[^/]+\.html$/.test(u.pathname)){u.searchParams.set('side','reverse')}else return;if(a.href!==u.href)a.href=u.href};const scan=()=>document.querySelectorAll('a[href]').forEach(fix);scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});})();</script><style>
+#crew60{position:relative;z-index:12;background:#191922;color:#f5f2eb;border-block:1px solid #ffffff30;font:13px/1.55 system-ui;padding:10px max(4%,14px);overflow-wrap:anywhere}
+#crew60 button{border:1px solid #e4bb74;border-radius:0;background:#191922;color:#ffdc95;font:bold 13px system-ui;padding:10px 13px;cursor:pointer;min-height:44px}
+#crew60 summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+#crew60 summary::-webkit-details-marker{display:none}
+#crew60 summary b{flex:none;border:1px solid #edc88a;padding:10px;color:#edc88a}
+#crew60 small{display:block;color:#eac47f;letter-spacing:.14em;font:bold 10px/1.7 monospace}
+#crew60 label{display:flex;align-items:center;gap:12px;background:#22232d;padding:10px;border-left:3px solid var(--pl);cursor:pointer}
+#crew60 label:has(:checked){background:#34313a;outline:1px solid #ebc689}
+#crew60 input{width:20px;height:20px;flex:none;accent-color:#f3bb63}
+#crew60 .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;max-height:45vh;overflow:auto;padding:2px}
+#crew60 .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-block:12px}
+#crew60 .apply{background:#efc989;color:#131317}#crew60 a{color:#ddd;text-decoration:underline}
+</style>
+<script src="scripts/sparks-reflections.js?v=crew60"></script>
+<script>
+if(new URLSearchParams(location.search).get('side')==='reverse'){
+ const box=document.createElement('div');box.id='crew60'
+ box.innerHTML='<details><summary><div><small>✦ REFLECTIONS　 /　 GAME LAB</small><span role="status">参戦者を確認中…</span></div><b>＋ 参戦設定</b></summary><p>このタブのゲームに追加する相棒を選択。通過済みでネタバレを許可するシナリオだけ選んでください。</p><div class="members"></div><div class="actions"><button class="apply">選択を反映</button><button class="clear">全解除</button><a href="reflections.html">相棒ページへ ↗</a></div></details>'
+ document.body.prepend(box)
+ const q=s=>box.querySelector(s),list=q('.members'),status=q('[role=status]'),panel=q('details'),apply=q('.apply')
+ let dirty=false,rows=[],busy=false
+ const label=g=>g.name+(g.player?'　/ PL '+g.player:'')
+ panel.ontoggle=()=>{q('summary b').textContent=panel.open?'− 閉じる':'＋ 参戦設定'}
+ function change(){dirty=true;status.textContent='未反映　'+rows.filter(x=>x.input.checked).length+'人　／「選択を反映」で確定'}
+ async function draw(){
+  apply.disabled=true
+  try{
+   const d=await Reflections.read()
+   const all=d.guests.filter(g=>g.playable===true&&g.id&&(!g.hiddenParentId||g.secretPlayable===true&&d.selected.includes(g.id)&&d.selected.includes(g.hiddenParentId)))
+   rows=[];list.replaceChildren()
+   for(const g of all){
+    const l=document.createElement('label'),input=document.createElement('input'),v=document.createElement('span'),sm=document.createElement('small')
+    input.type='checkbox';input.checked=d.selected.includes(g.id)
+    input.onchange=()=>{if(!input.checked)for(const r of rows)if(r.g.hiddenParentId===g.id)r.input.checked=false;for(const r of rows)if(r.g.hiddenParentId===g.id)r.input.disabled=!input.checked;change()}
+    sm.textContent=g.scenario||'シナリオ未設定';v.append(label(g),sm)
+    l.style.setProperty('--pl',/^#[a-f0-9]{6}$/i.test(g.color)?g.color:'#edc88a');l.append(input,v);list.append(l);rows.push({g,input})
+   }
+   const on=rows.filter(r=>r.input.checked)
+   status.textContent=on.length?'参戦 '+on.length+'人　'+on.map(r=>label(r.g)).join('、'):rows.length?'相棒の選択なし':'参戦可能な相棒がいません'
+   apply.disabled=false;dirty=false
+  }catch(e){status.textContent='参戦設定を読み込めませんでした。再読み込みしてください。'}
+ }
+ q('.clear').onclick=()=>{for(const r of rows){r.input.checked=false;r.input.disabled=!!r.g.hiddenParentId}change()}
+ apply.onclick=async()=>{
+  if(busy)return
+  const chosen=rows.filter(r=>r.input.checked)
+  if(chosen.length&&!confirm('次の相棒のシナリオを通過済みで、ネタバレを許可しますか？\n'+chosen.map(({g})=>label(g)+' ／ '+g.scenario).join('\n')))return
+  busy=true;apply.disabled=true
+  try{
+   let d=await Reflections.read()
+   if(chosen.some(({g})=>!d.guests.some(v=>v.playable===true&&['id','scenario','name','player','hiddenParentId','secretPlayable'].every(k=>v[k]===g[k]))))throw Error('登録が変わりました。再読み込みしてください。')
+   const ids=chosen.map(x=>x.g.id)
+   if(Reflections.publicEdition)await Reflections.saveSelected(ids)
+   else sessionStorage.setItem('sparks.private.lab60',JSON.stringify(ids))
+   await draw();panel.open=false
+  }catch(e){status.textContent='未反映　'+e.message;apply.disabled=false}finally{busy=false}
+ }
+ document.addEventListener('click',e=>{if((dirty||busy)&&e.target.closest('a.tile')){e.preventDefault();e.stopImmediatePropagation();panel.open=true;box.scrollIntoView();if(!busy)change()}},true)
+ addEventListener('pageshow',e=>{if(e.persisted)draw()})
+ draw()
+}
+</script>
+</body></html>
+
+<!--/*CREW60*/-->
