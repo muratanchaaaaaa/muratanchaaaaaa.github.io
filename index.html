@@ -6913,7 +6913,7 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
 #hero .sv54 .svbox{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #hero .sv54 .svbox.moving{outline:2px solid var(--accent);cursor:grabbing}
 #hero .sv54 .svbox button,.svgrip{touch-action:none}
-#hero .sv54 .svgrip{display:flex;align-items:center;justify-content:space-between;height:24px;cursor:grab;color:#ccc;font:10px monospace;letter-spacing:.06em}
+#hero .sv54 .svgrip{display:flex;align-items:center;justify-content:space-between;min-height:32px;cursor:grab;color:#ccc;font:10px monospace;letter-spacing:.06em}
 #hero .sv54 .svgrip b{font-weight:400}
 #hero .sv54 button.svreturn{min-height:26px;font-size:10px!important;padding:2px 6px}
 @media(max-width:950px),(max-aspect-ratio:1/1){
@@ -6954,21 +6954,27 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
   if(hold.active||hold.moved)block=performance.now()+450
   hold=null;box.classList.remove('moving')
  }
+ on(box,'touchstart',e=>{if(e.target.closest('.svgrip')&&!e.target.closest('button,input')&&e.cancelable)e.preventDefault()})
+ on(box,'touchmove',e=>{if(hold?.active&&e.cancelable)e.preventDefault()})
  on(box,'contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()})
  on(box,'pointerdown',e=>{
   if(e.target.closest('input')||e.button!==0||hold)return
   block=0
   const b=rect(box)
   hold={id:e.pointerId,x:e.clientX,y:e.clientY,left:b.left,top:b.top}
-  hold.timer=setTimeout(()=>{
+  const grip=e.target.closest('.svgrip')&&!e.target.closest('button')
+  const owner=e.target
+  const activate=()=>{
    if(!hold||hold.moved)return
-   box.setPointerCapture(hold.id);hold.active=true;box.classList.add('moving')
-  },350)
+   try{owner.setPointerCapture(hold.id)}catch{}
+   hold.active=true;box.classList.add('moving')
+  }
+  if(grip){e.preventDefault();activate()}else hold.timer=setTimeout(activate,300)
  })
  on(window,'pointermove',e=>{
   if(!hold||hold.id!==e.pointerId)return
   const dx=e.clientX-hold.x,dy=e.clientY-hold.y
-  if(!hold.active){if(Math.hypot(dx,dy)>7)hold.moved=true;return}
+  if(!hold.active){if(Math.hypot(dx,dy)>15)hold.moved=true;return}
   e.preventDefault()
   const b=rect(h)
   pos={x:(hold.left+dx-b.left)/b.width,y:(hold.top+dy-b.top)/b.height}
@@ -6988,6 +6994,42 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
  const pair=()=>!!p?.active(),ids=()=>pair()?[1,2]:[0],targets=()=>pair()&&sel>0?[sel]:ids(),img=k=>k?p.images[k-1]:im,opts=k=>k?p.arts[k-1]:solo
  const str=x=>String(x).padStart(2,'0'),label=k=>'ART '+str(state.v[k].i+1)+' / '+str(opts(k).length)
  const originalScale=a.style.getPropertyValue('--art-scale')||'1'
+ const cameraName=x=>String(x||'').split('/').pop().split('.')[0]
+ const cameras=window.cams55
+ const pickCam=()=>cameras[cameraName(solo[state.v[0].i]?.image)]
+ const fast=document.createElement('button');fast.className='fast55';fast.type='button';fast.setAttribute('aria-label','全身と寄りを切り替え');root.append(fast)
+ key.setAttribute('aria-label','鑑賞メニュー・構図調整')
+ function camera55(type){
+  if(!mq.matches||!pickCam())return
+  state.v[0]={...unit(),i:state.v[0].i,cam:type}
+  draw()
+ }
+ fast.onclick=()=>{open(false);camera55(state.v[0].cam==='full'?'up':'full')}
+ let entry556=null,last556=null;function setCamera(set,t,r){
+  let cfg=pickCam(),enabled=mq.matches&&!!cfg
+  fast.hidden=!enabled||edit||!box.hidden
+  key.lastChild.hidden=enabled&&!edit&&box.hidden
+  if(enabled){
+   const mode=t.cam||'up', [x,y,w]=cfg[mode],scale=r.width/100
+   fast.innerHTML=mode==='full'?'<b>FULL</b> ⇄ UP':'FULL ⇄ <b>UP</b>'
+   let dy=mode==='full'?(r.height/137):scale
+   let f=mode==='full'?Math.min(scale,dy):scale
+   for(let [prop,value] of Object.entries({position:'absolute',inset:'auto',left:(x*f+(r.width-100*f)/2-a.offsetLeft)+'px',top:(y*f-a.offsetTop)+'px',width:w*f+'px',height:'auto','max-height':'none','max-width':'none',margin:'0',transform:'none','transform-origin':'50% 100%',scale:t.z*t.f+' '+t.z,translate:t.x*scale+'px '+t.y*r.height/100+'px',animation:'none',transition:'none'}))set(prop,value)
+   im.dataset.cam55='1';
+   const play556=last556===null||last556!==mode
+   last556=mode
+   const quiet556=edit||window.self!==window.top||document.body.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion:reduce)').matches
+   if(quiet556||play556){entry556?.cancel();entry556=null}
+   if(play556&&!quiet556){
+    entry556=im.animate([{opacity:0,translate:'-45px 0'},{opacity:1,translate:'0px 0'}],{delay:120,duration:800,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})
+   }
+   if(entry556?.playState==='running')im.style.setProperty('translate','0px 0px')
+   return true
+  }
+  if(im.dataset.cam55){for(let x of ['position','inset','left','top','width','height','max-height','max-width','margin','transform','transform-origin','scale','translate','animation','transition'])im.style.removeProperty(x);delete im.dataset.cam55}
+ }
+ h.camera55={set(i,type){state.v[0]={...unit(),i,cam:type};draw()},draw,art:()=>solo[state.v[0].i]?.image,options:solo}
+ if(mq.matches&&c.first==='AKIHO'){let j=solo.findIndex(x=>cameraName(x.image)==='akiho_02');if(j>=0)state.v[0].i=j}
  let shown=0
  function draw(){
   let v=state.v[0],item=solo[v.i]
@@ -7008,6 +7050,7 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
   for(const k of ids()){
    let o=img(k),s=o.style,t=state.v[k]
    const set=(key,val)=>s.setProperty(key,val,'important')
+   if(!k&&setCamera(set,t,r))continue;
    if(t.z===1&&t.x===0&&t.y===0&&t.f===1){
     for(const key of ['scale','translate','transform','transition','animation','transform-origin'])s.removeProperty(key)
    }else{
@@ -7064,7 +7107,7 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
    if(u>=0&&u<1&&v>=0&&v<1&&(!b.m||b.m.hit(b.rev?1-u:u,v)))return k
   }
  }
- function preset(close){
+ function preset(close){if(mq.matches&&pickCam()){camera55(close?"up":"full");return}
   let list=ids(),b=rect(h),pts=[]
   for(let k of list){
    const {x,y,w,H,m,rev}=bounds(k);if(!w||!H)return
@@ -7080,7 +7123,7 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
  function open(flag){
   root.classList.toggle('opening',flag&&box.hidden);box.hidden=!flag;root.classList.toggle('show',flag);key.setAttribute('aria-expanded',String(flag))
   key.lastChild.textContent=edit?'ADJUST':flag?'CLOSE':'TAP TO EXPLORE'
-  if(flag){menu();size()}
+  draw();if(flag){menu();size()}
  }
  function begin(){resumePair=pair();saved=snap();back=[];forward=[];if(!pair())sel=-1;detail=false;edit=true;h.classList.add('svedit');open(true)}
  function end(cancel){if(cancel)state=saved;edit=false;h.classList.remove('svedit');fields=[];draw();open(false)}
@@ -7094,7 +7137,7 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
   const scroll=box.scrollTop
   box.replaceChildren();fields=[]
   let line
-  const grip=document.createElement('div');grip.className='svgrip';grip.innerHTML='<b>⠿ 長押しで移動</b>'
+  const grip=document.createElement('div');grip.className='svgrip';grip.innerHTML='<b>⠿ ドラッグで移動</b>'
   box.append(grip)
   if(pair()&&edit){
    line=grip;btn('鑑賞へ',()=>{end(false);resumePair=false;open(true)}).className='svreturn'
@@ -7201,7 +7244,37 @@ body:not(.no-motion) .sv54.show .svrow{animation:svin .2s var(--delay) both}
  on(window,'scroll',()=>{if(!box.hidden)size()});ro.observe(h);on(mq,'change',draw)
  draw()
 }
-</script></head>
+</script><style>
+#hero .sv54 .svgrip b{display:flex;align-items:center;align-self:stretch;flex:1;touch-action:none}
+#hero .sv54 .svgrip,#hero .sv54 .svbox button,#hero .sv54 .svgrip *{touch-action:none!important;-webkit-user-select:none;-webkit-touch-callout:none}
+#hero .sv54 .svbox{overscroll-behavior:contain}
+</style><style>
+#hero .sv54 .fast55{position:absolute;bottom:-9px;left:36px;width:99px;min-height:44px;background:none;border:0;white-space:nowrap;font:bold 11px monospace!important;color:#fff;text-shadow:0 1px 4px black}
+#hero .fast55 b{border-bottom:2px solid var(--accent);padding-bottom:3px}
+.pf55{aspect-ratio:100/137;position:relative;container-type:inline-size;overflow:hidden;background:linear-gradient(111deg,transparent 62%,var(--accent) 62%),repeating-linear-gradient(0deg,#1919190b 0 1px,transparent 1px 6%),#f3f0e8;color:#131418;isolation:isolate;width:100%;max-width:460px;margin:0 auto 15px;text-align:left}
+.pf55 img,.roster-art img.c55{position:absolute!important;height:auto!important;max-height:none!important;max-width:none!important;transform:none!important;translate:none!important;scale:none!important;inset:auto!important;left:var(--x55)!important;top:var(--y55)!important;width:var(--w55)!important;margin:0!important}
+.pf55 .bio55{position:absolute;inset:6% auto auto 4%;width:34%;font:bold 3.3cqw/1.2 sans-serif;overflow-wrap:anywhere}
+.bio55 b{display:block;font:italic 1000 7cqw/1 Arial;letter-spacing:-.04em}.bio55 small{display:block;margin:5cqw 0 1cqw;font:2.3cqw monospace}.bio55 strong{display:block;border-bottom:.7cqw solid var(--accent);padding:3cqw 0}
+.pf55 .num55{position:absolute;left:3%;bottom:15%;font:italic bold 24cqw Arial;color:#0001}
+.pf55 .wm55{position:absolute;right:3%;bottom:26%;font:italic bold 6cqw/1 Arial;color:#fff8;text-shadow:0 1px 2px #0006;text-align:right;pointer-events:none}
+.wm55 small{font:1.8cqw monospace;display:block}.pf55 .bar55{position:absolute;bottom:5%;left:4%;width:30%;height:4%;background:repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 3px,#111 3px 6px,transparent 6px 7px)}
+@media(min-width:951px) and (aspect-ratio>1/1){.pf55{display:none}}
+</style><script>
+window.cams55=/*START55*/{"akiho":{"key":"akiho","up":[-34.78,-0.59,160],"full":[16.63,4.92,61.46],"profile":[36.76,4.61,59.32]},"akiho_sifuku01":{"key":"akiho_sifuku01","up":[-34,1,153],"full":[18.78,8.26,54.96],"profile":[43.07,8,47.86]},"akiho_mizugi01":{"key":"akiho_mizugi01","up":[-15,-41,130],"full":[21.35,-4.84,54.72],"profile":[45.5,8,43]},"akiho_mizugi02":{"key":"akiho_mizugi02","up":[-15,-41,130],"full":[21.35,-4.84,54.72],"profile":[45.5,8,43]},"akiho_sifuku02":{"key":"akiho_sifuku02","up":[0,-1,133],"full":[10.51,30.84,74.94],"profile":[36,24.89,62]},"akiho_02":{"key":"akiho_02","up":[-16.56,10.22,126.9],"full":[21.07,10.49,55.04],"profile":[43.03,8,47.93]},"259_2":{"key":"259_2","up":[-14.23,-0.04,137],"full":[22.27,1.89,51.87],"profile":[42.47,3.49,50.06]},"42_3":{"key":"42_3","up":[-23.83,-19.48,162.91],"full":[8.37,-1.12,79.53],"profile":[33.19,-4.55,84.35]},"masashi":{"key":"masashi","up":[-47,-8,176],"full":[-5.15,5.91,99.73],"profile":[15.67,10.17,93.46]},"masashi_01":{"key":"masashi_01","up":[-5,4,123],"full":[8.92,6,78.16],"profile":[36,17.78,62]},"masashi_02":{"key":"masashi_02","up":[-2,1,101],"full":[26.29,6,43.42],"profile":[46.05,8,41.9]},"dan01":{"key":"dan01","up":[-11.86,2.9,121.75],"full":[27.16,3.06,46.03],"profile":[46.03,5.85,44.41]},"dan02":{"key":"dan02","up":[-111,-60,256],"full":[13.99,6,68.02],"profile":[36,11.04,62]},"dan03":{"key":"dan03","up":[-18,3,122],"full":[28.61,6,38.77],"profile":[48.29,8,37.41]},"raikou":{"key":"raikou","up":[-17.16,1.81,138],"full":[20.05,2.42,57.68],"profile":[38.53,4.21,55.65]},"aruto":{"key":"aruto","up":[-64.48,-10.44,256],"full":[5.18,-3.21,95.61],"profile":[29.24,3.01,88.79]},"kai":{"key":"kai","up":[-53.34,-19.61,215.2],"full":[9.25,-4.1,82.73],"profile":[24.02,-1.35,80.13]},"kai_02":{"key":"kai_02","up":[-45,4,182],"full":[11.74,6,72.52],"profile":[36,14.27,62]},"meguru":{"key":"meguru","up":[-26.41,2.64,141],"full":[19.84,3.08,57.82],"profile":[39.89,5.66,55.79]},"masyu":{"key":"masyu","up":[-4.86,5.18,115.42],"full":[25.93,3.03,46.15],"profile":[46.46,4.9,44.54]},"kanade":{"key":"kanade","up":[-82.1,5.15,266],"full":[5.42,7.53,86.07],"profile":[20.9,8.71,84.35]},"mikoto":{"key":"mikoto","up":[-35.63,3.31,152],"full":[20.28,6.93,53.36],"profile":[39.84,4.25,54.2]},"ernest":{"key":"ernest","up":[-15.19,2.27,130.32],"full":[21.76,2.87,53.88],"profile":[41.61,3.54,52]},"taiga":{"key":"taiga","up":[-10.54,0.87,121.6],"full":[26.89,3.17,41.73],"profile":[47.96,5.81,38.25]},"TSUBASA":{"key":"TSUBASA","up":[-59.19,-2.85,251.75],"full":[5.87,5.61,85.61],"profile":[24.88,15.32,76.12]}}/*END55*/;
+function apply55(o,cam,field){if(!cam)return;let [x,y,w]=cam[field];o.style.setProperty('--x55',x+'%');o.style.setProperty('--y55',y/1.37+'%');o.style.setProperty('--w55',w+'%')}
+function sheet55(c,path,n){
+ const card=el('div',undefined,'pf55'),bio=el('div',undefined,'bio55'),im=picture(path,c.name,()=>el('span'),'main')
+ card.style.setProperty('--accent',c.color);let cam=cams55[path.split('/').pop().split('.')[0]]
+ if(!cam)return document.createDocumentFragment()
+ apply55(im,cam,'profile')
+ for(let name of [c.first,c.last]){let l=el('b',String(name||'').toUpperCase());l.style.fontSize=Math.min(9,46/Math.max(1,name?.length||0))+'cqw';bio.append(l)}
+ bio.append(el('strong',c.name))
+ for(let [l,t] of [['AGE',c.profile?.年齢],['HEIGHT',c.profile?.身長],['JOB',c.profile?.職業],['SCENARIO',c.profile?.シナリオ]])if(t)bio.append(el('small',l),document.createTextNode(String(t)))
+ const wm=el('div','SPARKS.','wm55');wm.append(el('small','✦ MURATAN / NO REUPLOAD'),el('small','NO AI TRAINING'))
+ card.append(el('div',String(n+1).padStart(3,'0'),'num55'),im,bio,wm,el('div',undefined,'bar55'));return card
+}
+</script>
+</head>
 <body>
 <header class="spk-common"><div class="logo">SPARKS<b>✦</b><small>むらたんのきらめきたち</small></div><aside class="header-attention" aria-label="ネタバレに関する注意事項"><div class="attention-head">✦ ATTENTION <span class="attention-sub">/ SPOILER WARNING</span></div><div class="attention-ja">本サイトはシナリオのネタバレを含みます。詳細は自己責任でご閲覧ください。</div></aside><nav><button id="aboutNav">サイト案内<small>ABOUT</small></button><button id="profileNav">自己紹介<small>PROFILE</small></button><button class="active" id="selectNav" aria-current="page">探索者<small>INVESTIGATORS</small></button><button id="displayNav">ディスプレイ<small>DISPLAY</small></button><button id="sessionsNav">通過記録<small>SCENARIO LOG</small></button><a href="https://sparks-fragments.muratanchaaaaaa.workers.dev/">断片<small>FRAGMENTS</small></a></nav><div class="controls"><button class="control" id="motionBtn" aria-pressed="true">MOTION <span>ON</span></button></div></header><main class="stage" id="stage"><div class="poster-band" aria-hidden="true"></div><div class="poster-extra" aria-hidden="true"><div class="right-wedge"></div><div class="corner-accent"></div><div class="number-stripe"></div></div><div class="poster-noise" aria-hidden="true"></div><div class="poster-star one" aria-hidden="true">✦</div><div class="poster-star two" aria-hidden="true">✧</div><div class="poster-vertical" aria-hidden="true">INVESTIGATOR ARCHIVE / EVERY LIFE, A DIFFERENT LIGHT</div><div class="gridlines"></div><div class="flareline" aria-hidden="true"></div><div class="rings"></div><div class="spectrum" aria-hidden="true"></div><div class="ghost" id="ghost" aria-hidden="true"></div><div class="spark" aria-hidden="true">✳</div><div class="topline micro"><span>01 / INVESTIGATOR COLLECTION</span><span>EVERY LIFE, A DIFFERENT LIGHT</span></div><section class="info" id="info" aria-live="polite"><div class="profile-sparkle" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M200 0 Q200 300 400 300 Q200 300 200 600 Q200 300 0 300 Q200 300 200 0Z"/></svg></div><div class="file">CHARACTER FILE <span id="fileNo"></span><span class="diamond">◆</span></div><h1 id="name"></h1><h2 id="jp"></h2><div class="tags"><span id="role"></span><span id="world"></span></div><div class="ho-card"><div class="scenario-kicker"><span aria-hidden="true">✳</span> SCENARIO / WORLD RECORD <span class="scenario-code">///</span></div><div class="ho-scenario" id="hoScenario"></div><div class="handout-row"><small>HANDOUT</small><strong id="ho"></strong></div></div><div class="label">WORDS / 01</div><p class="quote" id="quote"></p><div class="desc" id="desc" tabindex="0"></div><div class="quick-expressions" id="quickExpressions" hidden><div class="label">✳ EXPRESSION / 表情差分</div><div class="quick-strip" id="quickStrip"></div></div><button class="profile" id="profile"><span><small>MEET THE CHARACTER</small>VIEW PROFILE<span class="profile-warning">✦ ネタバレの可能性あり / 閲覧注意</span></span><i>↗</i></button></section><div class="indexmark">INVESTIGATOR<strong id="mark"></strong>— ARCHIVE</div><div class="hero" id="hero"></div><aside class="rail"><div class="signal-ornament signal-left" aria-hidden="true"><b>SPK / 01</b>INVESTIGATOR INDEX<br>ORIGINAL CHARACTER FILES<div class="signal-bars"><i></i><i></i><i></i><i></i></div>CHROMATIC ARCHIVE</div><div class="select-caption"><b>✳</b> SELECT INVESTIGATOR</div><div class="arrows"><button id="prev" aria-label="前のキャラクター">⌃</button><button id="next" aria-label="次のキャラクター">⌄</button></div><div class="thumbs" id="thumbs"></div><button class="all" id="all"><span class="all-ja">✦ 探索者一覧 <span aria-hidden="true">↗</span></span><small>VIEW ALL CHARACTERS</small></button><div class="signal-ornament signal-bottom" aria-hidden="true"><b>SPARKS.</b>VISUAL COLLECTION<div class="barcode"></div>ORIGINAL INVESTIGATOR RECORD</div></aside><div class="signal-ornament signal-top" aria-hidden="true">SPK / VISUAL DATABASE<br>COLLECTION — 01</div><div class="signal-ornament signal-edge" aria-hidden="true">EVERY LIFE / A DIFFERENT LIGHT — SPARKS ARCHIVE</div><div class="bottommark">SPARKS — EVERY LIFE, A DIFFERENT LIGHT</div><div class="hint">← / → / ↑ / ↓ KEY TO SWITCH · WHEEL</div></main><div class="site-bottom-dock" id="siteBottomDock"><section class="rights-strip" aria-label="著作権・画像利用について"><div class="rights-mark" aria-hidden="true">©</div><div class="rights-copy"><strong>ARTWORK / RIGHTS RESERVED</strong><small>SPARKS — ORIGINAL ARTWORK ARCHIVE</small></div><div class="rights-rules"><b>NO REUPLOAD / NO UNAUTHORIZED USE / NO AI TRAINING</b><span>掲載イラストの無断転載・無断利用・AI学習への使用を禁止します。</span></div><div class="rights-barcode" aria-hidden="true"></div></section><footer><span>MURATAN’S SPARKS / ORIGINAL CHARACTER ARCHIVE</span><span>● STILL EXPLORING</span></footer></div><dialog id="modal"><button class="close" id="close" aria-label="閉じる">✕</button><div class="modalbody" id="modalbody"></div></dialog><dialog id="expressionPopup" aria-labelledby="expressionTitle" aria-describedby="expressionHint"><div class="expression-popup-head"><div><small>✳ EXPRESSION / PREVIEW</small><strong id="expressionTitle"></strong></div><button class="expression-popup-close" type="button" aria-label="閉じる" autofocus>×</button></div><div id="expressionImage"></div><div class="expression-popup-foot" id="expressionHint">CLICK ANYWHERE TO CLOSE / クリック・タップで閉じる</div></dialog><script>/* image-only interaction protection */
 for(const type of ['contextmenu','dragstart']) document.addEventListener(type,e=>{if(e.target instanceof Element && e.target.closest('img')) e.preventDefault();},true);
@@ -7272,7 +7345,7 @@ function build(){characters.forEach((c,i)=>{const b=el('button',undefined,'thumb
  body.replaceChildren(el('div','/// CHARACTER INTELLIGENCE  /  '+pad(current+1),'dossier-kicker'));
  const head=el('div',undefined,'detailhead');
  head.append(el('div',c.first+' '+c.last,'detailname'),el('h2',c.name),el('p',(c.profile?.['シナリオ']||'ORIGINAL')+' / '+(c.profile?.['HO']||c.ho||'HO 未設定')));
- body.append(head);
+ body.append(sheet55(c,$('hero').camera55?.art()||c.image||'',current),head);
  const tabs=el('div',undefined,'detailtabs'), panel=el('section',undefined,'detailpanel');
  body.append(tabs,panel);
  const empty=()=>panel.append(el('p','まだ情報が登録されていません。','empty'));
@@ -7305,7 +7378,7 @@ function all(){
  head.append(el('div','✳ INVESTIGATOR DATABASE / SPARKS','label'),el('h2','ALL CAST'),el('div','キャラクター一覧 / SELECT YOUR INVESTIGATOR','roster-sub'));
  const filter=el('select'),count=el('div',undefined,'roster-count');filter.setAttribute('aria-label','シナリオで絞り込む');filter.append(new Option('すべてのシナリオ',''));[...new Set(characters.map(c=>c.profile?.['シナリオ']).filter(Boolean))].forEach(w=>filter.append(new Option(w,w)));
  tools.append(filter,count);body.replaceChildren(head,tools,g);
- characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');const bgName=el('span',String(c.first||c.name||'').toUpperCase(),'roster-bg-name');bgName.setAttribute('aria-hidden','true');bgName.style.setProperty('--roster-name-size',Math.min(27,180/Math.max(1,Array.from(bgName.textContent).length))+'cqw');const bgStar=el('span',undefined,'roster-bg-star');bgStar.setAttribute('aria-hidden','true');bgStar.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q57 38 100 50Q57 62 50 100Q43 62 0 50Q43 38 50 0Z" fill="white" opacity=".16"/></svg>';const slashes=el('span',undefined,'roster-bg-slashes');slashes.setAttribute('aria-hidden','true');art.append(bgStar,bgName,slashes,picture(c.image||c.thumbnail,c.name,()=>placeholder(c),'thumb'),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
+ characters.forEach((c,i)=>{const b=el('button',undefined,'roster-card'),art=el('div',undefined,'roster-art'),text=el('div',undefined,'roster-text'),meta=el('div',undefined,'roster-meta'),action=el('div',undefined,'roster-action');b.type='button';b.style.setProperty('--card-color',c.color||'#ff334a');b.classList.toggle('is-current',i===current);b.setAttribute('aria-label',c.name+' を選択');const bgName=el('span',String(c.first||c.name||'').toUpperCase(),'roster-bg-name');bgName.setAttribute('aria-hidden','true');bgName.style.setProperty('--roster-name-size',Math.min(27,180/Math.max(1,Array.from(bgName.textContent).length))+'cqw');const bgStar=el('span',undefined,'roster-bg-star');bgStar.setAttribute('aria-hidden','true');bgStar.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q57 38 100 50Q57 62 50 100Q43 62 0 50Q43 38 50 0Z" fill="white" opacity=".16"/></svg>';const slashes=el('span',undefined,'roster-bg-slashes');slashes.setAttribute('aria-hidden','true');art.append(bgStar,bgName,slashes,picture(c.image||c.thumbnail,c.name,()=>placeholder(c),'thumb'),el('span',pad(i+1),'roster-number'),el('span','✳','roster-mark'));text.append(el('div',[c.first,c.last].filter(Boolean).join(' '),'roster-en'),el('strong',c.name,'roster-jp'));meta.append(el('span',c.profile?.['シナリオ']||'ORIGINAL','cast-scenario'),el('span',c.profile?.['HO']||c.ho||'HO 未設定','cast-ho'));action.append(el('span',i===current?'CURRENT INVESTIGATOR':'SELECT INVESTIGATOR'),el('b','↗'));text.append(meta,action);if(matchMedia('(max-width:950px),(max-aspect-ratio:1/1)').matches){const o=art.querySelector('img'),path=c.first==='AKIHO'?c.costumes.find(x=>x.image.endsWith('/akiho_02.png'))?.image||c.image:c.image,cam=cams55[path?.split('/').pop().split('.')[0]];if(o&&cam){art.style.setProperty('aspect-ratio','100/137','important');art.style.setProperty('height','auto','important');o.src=spkDisplayPath(path,'main');o.classList.add('c55');apply55(o,cam,'up')}}b.append(art,text);b.onclick=()=>{modal.close();render(i)};g.append(b)});
  function apply(){let n=0;[...g.children].forEach((b,i)=>{b.hidden=!!filter.value&&characters[i].profile?.['シナリオ']!==filter.value;if(!b.hidden)n++});count.textContent=pad(n)+' / '+pad(characters.length)+' INVESTIGATORS'}filter.onchange=apply;apply();showModal(false,true)
 }$('prev').onclick=()=>render(current-1);$('next').onclick=()=>render(current+1);$('profile').onclick=profile;$('all').onclick=all;$('selectNav').onclick=()=>{if(modal.open)modal.close()};$('aboutNav').onclick=()=>{$('modalbody').innerHTML='<article class="about-editorial"><p class="ab-kicker">00 / SITE INFORMATION — SPARKS ARCHIVE</p><h2 class="ab-title"><strong>ABOUT</strong><span>サイト案内</span><i aria-hidden="true"></i></h2><p class="ab-lead">むらたんのきらめきたち ✦</p><p>TRPGの探索者・イラスト・セッション記録をまとめた個人アーカイブです。</p><div class="ab-links"><a href="profile.html"><b>01 / PROFILE</b><small>自己紹介・プレイスタイル</small></a><a href="index.html"><b>02 / INVESTIGATORS</b><small>探索者紹介・探索者一覧</small></a><a href="display.html"><b>03 / DISPLAY</b><small>探索者ディスプレイ・作品展示</small></a><a href="sessions.html"><b>04 / SCENARIO LOG</b><small>通過記録・セッション予定</small></a></div><section class="ab-section"><h3>HOW TO VIEW</h3><p>探索者は矢印キー・ホイール・サムネイルで切り替えられます。VIEW PROFILEから詳細をご覧いただけます。</p></section><section class="ab-section"><h3>SPOILER WARNING / ネタバレ注意</h3><p>掲載内容にはシナリオのネタバレが含まれる場合があります。詳細の閲覧はご自身の責任でお願いいたします。</p></section><section class="ab-section"><h3>ARTWORK / RIGHTS RESERVED</h3><p>掲載イラストの著作権は各権利者に帰属します。無断転載・無断利用・AI学習への使用を禁止します。</p></section><div class="ab-end">SPARKS / EVERY LIFE, A DIFFERENT LIGHT. <button type="button" class="secret-star" aria-label="星">✦</button></div></article>';showModal()};$('close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(modal.open||$('expressionPopup').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();render(current+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))}});$('stage').addEventListener('wheel',e=>{if(matchMedia('(max-width:950px), (max-aspect-ratio: 1/1)').matches||e.target.closest('.desc,.thumbs,.quick-expressions')||e.ctrlKey||modal.open||$('expressionPopup').open)return;if(Math.abs(e.deltaY)<5&&Math.abs(e.deltaX)<5)return;e.preventDefault();if(Date.now()-lastWheel<420)return;lastWheel=Date.now();render(current+((Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});function setMotion(){document.body.classList.toggle('no-motion',!motion);$('motionBtn').setAttribute('aria-pressed',String(motion));$('motionBtn').querySelector('span').textContent=motion?'ON':'OFF'}$('motionBtn').onclick=()=>{motion=!motion;setMotion()};$("displayNav").onclick=()=>location.href="display.html";$("sessionsNav").onclick=()=>location.href="sessions.html";$("profileNav").onclick=()=>location.href="profile.html";setMotion();build();if(new URLSearchParams(location.search).get("about")==="1")$("aboutNav").click();
 </script>
