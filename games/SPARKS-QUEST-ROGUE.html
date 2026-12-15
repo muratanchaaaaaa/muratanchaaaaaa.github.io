@@ -472,40 +472,80 @@ sheet.textContent=`
 #pt66[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #pt66::backdrop{background:#09071bbd;backdrop-filter:blur(6px)}
 #pt66 *{box-sizing:border-box}
-#pt66 .phead{background:#242034;color:#ffdc94;padding:14px 4%;letter-spacing:2px;font:bold 14px monospace;border-bottom:1px solid #716151;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#pt66 .stream{overflow:auto;overscroll-behavior:contain;padding:12px 4% 22px;background:radial-gradient(ellipse at top right,#372746,transparent 80%)}
-#pt66 .speech{display:grid;grid-template-columns:clamp(58px,12vw,96px) 1fr;gap:12px;padding:12px 0;align-items:start}
-#pt66 .speech:last-of-type .words{background:#383145}
-#pt66 .words{background:#242131;border-left:3px solid var(--ink);padding:10px 14px;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
-#pt66 .who{font-size:14px;color:#fff0d5;display:block;margin:0 0 5px}
-#pt66 .portrait{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--ink);background:#100e1c;color:#ffdb96;overflow:hidden}
-#pt66 .portrait>*{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
-#pt66 .note{white-space:pre-wrap;color:#e4d5ff;padding:10px 0;overflow-wrap:anywhere;font-size:14px}
-#pt66 .choice{padding:9px 12px;background:#443527;color:#ffdf9b}
-#pt66 .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:7px;padding:12px 4%;max-height:40dvh;overflow:auto;border-top:1px solid #635577}
+#pt66 .pt-phead{background:#242034;color:#ffdc94;padding:14px 4%;letter-spacing:2px;font:bold 14px monospace;border-bottom:1px solid #716151;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pt66 .pt-stream{overflow:auto;overscroll-behavior:contain;padding:12px 4% 22px;background:radial-gradient(ellipse at top right,#372746,transparent 80%)}
+#pt66 .pt-speech{display:grid;grid-template-columns:clamp(58px,12vw,96px) 1fr;gap:12px;padding:12px 0;align-items:start}
+#pt66 .pt-speech:last-of-type .pt-words{background:#383145}
+#pt66 .pt-words{background:#242131;border-left:3px solid var(--ink);padding:10px 14px;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#pt66 .pt-who{font-size:14px;color:#fff0d5;display:block;margin:0 0 5px}
+#pt66 .pt-portrait{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--ink);background:#100e1c;color:#ffdb96;overflow:hidden}
+#pt66 .pt-portrait>*{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+#pt66 .pt-note{white-space:pre-wrap;color:#e4d5ff;padding:10px 0;overflow-wrap:anywhere;font-size:14px}
+#pt66 .pt-choice{padding:9px 12px;background:#443527;color:#ffdf9b}
+#pt66 .pt-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:7px;padding:12px 4%;max-height:40dvh;overflow:auto;border-top:1px solid #635577}
 #pt66 button{font:600 14px/1.4 system-ui;color:#ffe6af;background:#282237;border:1px solid #726488;padding:10px;min-height:44px;white-space:normal}
 #pt66 button:hover,#pt66 button:focus-visible{background:#f3d08e;color:#211928}
-#pt66 .phead button{font-size:12px;min-width:82px;padding:6px}
-@media(max-width:560px){#pt66{width:100vw;height:100dvh}#pt66 .phead{padding:8px 3%;font-size:12px}#pt66 .speech{gap:8px}#pt66 .options{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+#pt66 .pt-phead button{font-size:12px;min-width:82px;padding:6px}
+@media(max-width:560px){#pt66{width:100vw;height:100dvh}#pt66 .pt-phead{padding:8px 3%;font-size:12px}#pt66 .pt-speech{gap:8px}#pt66 .pt-options{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
 `
+sheet.textContent+=`
+#pt66{container-type:size;--fg:clamp(42px,10cqw,76px)}
+#pt66 .pt-speech{grid-template-columns:var(--fg) minmax(0,1fr);gap:10px;padding:5px 0}
+#pt66 .pt-portrait{width:var(--fg);height:var(--fg);position:relative;min-width:0;contain:strict}
+#pt66 .pt-portrait>*{position:relative;container-type:size;min-width:0;min-height:0}
+#pt66 .pt-portrait img.pt-square{width:100%!important;height:100%!important;transform:none!important;inset:0!important;object-fit:contain!important}
+#pt66[data-map]{position:fixed;inset:auto;margin:0;background:#151321}
+#pt66[data-map]::backdrop{background:transparent;backdrop-filter:none}
+#pt66 .pt-stream{padding:6px 2%;min-height:0}
+#pt66 .pt-note{padding:3px 0}
+#pt66 .pt-options{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 2%;gap:4px;max-height:42cqh}
+#pt66 .pt-options button:only-child{grid-column:1/-1}
+#pt66 .pt-phead{padding:4px 2%}
+#pt66 .pt-phead button{min-height:30px}
+#pt66 .pt-words{padding:5px 9px}
+#pt66 .pt-who{margin:0}
+body:has(#pt66[data-map][open]) #eventActions{visibility:hidden}
+@container (max-height:380px){
+#pt66 .pt-phead{font: bold 11px monospace;letter-spacing:1px;padding:1px 2%}
+#pt66 .pt-phead button{min-width:60px;min-height:24px;padding:1px}
+#pt66 .pt-options{padding:3px;gap:2px}
+#pt66 .pt-options button{font:600 12px/1.2 system-ui;padding:2px;min-height:32px}
+#pt66 .pt-stream{padding:2px 2%;font:13px/1.35 system-ui;--fg:40px}
+#pt66 .pt-note,#pt66 .pt-who{font-size:12px;padding:0}
+#pt66 .pt-speech{padding:2px 0;gap:5px}
+#pt66 .pt-words{padding:2px 5px}
+}
+`
+function fitMap(){
+ if(!dlg.open||!dlg.hasAttribute('data-map'))return
+ const field=$('field'),r=field.getBoundingClientRect()
+ if(getComputedStyle(field).objectFit==='contain'){
+ const ratio=Math.min(r.width/field.width,r.height/field.height),w=field.width*ratio,h=field.height*ratio
+ r.x+=(r.width-w)/2;r.y+=(r.height-h)/2;r.width=w;r.height=h
+ }
+ Object.assign(dlg.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})
+}
+new ResizeObserver(fitMap).observe($('field'))
+window.addEventListener('scroll',fitMap,true)
+window.addEventListener('resize',fitMap)
 const dlg=make(document.body,'dialog');dlg.id='pt66';dlg.setAttribute('aria-label','冒険の記録')
-const head=make(dlg,'div','','phead'),cap=make(head,'span'),stream=make(dlg,'div','','stream'),ops=make(dlg,'div','','options')
+const head=make(dlg,'div','','pt-phead'),cap=make(head,'span'),stream=make(dlg,'div','','pt-stream'),ops=make(dlg,'div','','pt-options')
 const actions=$('eventActions'),book=[],pending=[]
 let sceneMode=false,answer=false,choosing=false,prev=''
 function entry(c,text){return {c,text:String(text),step:steps}}
 function note(s){if(s)book.push(entry(null,s))}
 function portrait(p,c,text){
- const box=make(p,'div',name(c).slice(0,1),'portrait')
+ const box=make(p,'div',name(c).slice(0,1),'pt-portrait')
  const tags=/笑|はは|へへ|嬉しい|よかった/.test(text)?/笑顔|微笑/:/納得できない|怒|許せ/.test(text)?/怒/:/怖い|心配|大丈夫か/.test(text)?/不安|心配/:null
  const face=tags&&c.expressions?.find?.(x=>tags.test(x.name)&&x.image)
  const fallback=()=>{try{const pic=c.image&&SparksGameArt.custom(c,'rogue.chat')?SparksGameArt.slot(c,'rogue.chat'):c.image&&window.SparksImageMaster?SparksImageMaster.slot(c,'face'):sprite(c,100,100);box.replaceChildren(pic)}catch{box.textContent=name(c).slice(0,1)}}
  if(!face){fallback();return}
- try{const variant=SparksImageMaster.slot({...c,image:face.image},'face');variant.querySelector('img')?.addEventListener('error',fallback,{once:true});box.replaceChildren(variant)}catch{fallback()}
+ try{const variant=SparksImageMaster.slot({...c,image:face.image},'face');variant.querySelector('img')?.addEventListener('error',fallback,{once:true});const im=variant.querySelector('img');if(im){const frame=()=>{if(im.naturalWidth&&Math.abs(im.naturalWidth/im.naturalHeight-1)<.035)im.classList.add('pt-square')};im.addEventListener('load',frame);frame()}box.replaceChildren(variant)}catch{fallback()}
 }
 function row(e){
- if(!e.c){make(stream,'div',e.text,e.text.startsWith('▶')?'choice':'note');return}
- const el=make(stream,'div','','speech');el.style.setProperty('--ink',color(e.c));portrait(el,e.c,e.text)
- const w=make(el,'div','','words');make(w,'b',name(e.c),'who');w.append(document.createTextNode(e.text))
+ if(!e.c){make(stream,'div',e.text,e.text.startsWith('▶')?'pt-choice':'pt-note');return}
+ const el=make(stream,'div','','pt-speech');el.style.setProperty('--ink',color(e.c));portrait(el,e.c,e.text)
+ const w=make(el,'div','','pt-words');make(w,'b',name(e.c),'pt-who');w.append(document.createTextNode(e.text))
 }
 function btn(p,s,fn){let b=make(p,'button',s);b.type='button';b.onclick=fn;return b}
 btn(head,'TXT 保存',()=>{
@@ -515,9 +555,13 @@ btn(head,'TXT 保存',()=>{
 function renderBook(){
  stream.replaceChildren();ops.replaceChildren()
  cap.textContent=sceneMode?'✦ PARTY TALK　/　'+steps+' STEPS':'✦ ADVENTURE LOG'
- if(!sceneMode)make(stream,'div','このタブで記録した会話です。再読込前にTXTで保存できます。','note')
+ if(!sceneMode)make(stream,'div','このタブで記録した会話です。再読込前にTXTで保存できます。','pt-note')
  if(sceneMode)book.slice(prev).forEach(row);else book.forEach(row)
- if(!dlg.open)dlg.showModal()
+ if(!dlg.open){
+ dlg.toggleAttribute('data-map',sceneMode);dlg.removeAttribute('style')
+ if(sceneMode){const m=$('field'),r=m.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)m.scrollIntoView({block:'center',behavior:'instant'})}
+ dlg.showModal();fitMap();requestAnimationFrame(fitMap)
+ }
  if(sceneMode&&eventPending){
   for(const src of actions.querySelectorAll('button')){
    const b=btn(ops,src.textContent,()=>{
@@ -531,7 +575,9 @@ function renderBook(){
    });b.disabled=src.disabled
   }
  }else btn(ops,sceneMode?'✦ 冒険に戻る':'閉じる',()=>dlg.close())
- stream.scrollTop=answer?stream.scrollHeight:0
+ stream.scrollTop=0
+ if(sceneMode){const lines=stream.querySelectorAll('.pt-speech'),line=lines[answer?-1+lines.length:0]
+ if(line){const r=line.getBoundingClientRect(),v=stream.getBoundingClientRect();stream.scrollTop=Math.max(0,Math.min(r.top-v.top,r.bottom-v.bottom+3))}else if(answer)stream.scrollTop=stream.scrollHeight}
 }
 dlg.oncancel=e=>{if(sceneMode&&eventPending)e.preventDefault()}
 dlg.onclose=()=>{sceneMode=false;answer=false}
