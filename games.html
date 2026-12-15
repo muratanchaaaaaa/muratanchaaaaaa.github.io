@@ -140,7 +140,7 @@ for (const type of ['contextmenu', 'dragstart']) {
 #crew60 .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-block:12px}
 #crew60 .apply{background:#efc989;color:#131317}#crew60 a{color:#ddd;text-decoration:underline}
 </style>
-<script src="scripts/sparks-reflections.js?v=crew60"></script>
+<script src="scripts/sparks-reflections.js?v=duo63"></script>
 <script>
 if(new URLSearchParams(location.search).get('side')==='reverse'){
  const box=document.createElement('div');box.id='crew60'
@@ -179,7 +179,14 @@ if(new URLSearchParams(location.search).get('side')==='reverse'){
    let d=await Reflections.read()
    if(chosen.some(({g})=>!d.guests.some(v=>v.playable===true&&['id','scenario','name','player','hiddenParentId','secretPlayable'].every(k=>v[k]===g[k]))))throw Error('登録が変わりました。再読み込みしてください。')
    const ids=chosen.map(x=>x.g.id)
-   if(Reflections.publicEdition)await Reflections.saveSelected(ids)
+   if(Reflections.publicEdition)await (async ids63=>{
+  const api63=window.Reflections
+  if(typeof api63.save==='function')await api63.save({selected:ids63})
+  else if(typeof api63.saveSelected==='function')await api63.saveSelected(ids63)
+  else throw Error('参戦設定を保存できません。ページを再読み込みしてください。')
+  const check63=(await api63.read()).selected
+  if(!Array.isArray(check63)||check63.length!==ids63.length||!ids63.every(id=>check63.includes(id)))throw Error('参戦設定が反映されませんでした。相棒の参戦許可を再確認してください。')
+ })(ids)/*DUO63*/
    else sessionStorage.setItem('sparks.private.lab60',JSON.stringify(ids))
    await draw();panel.open=false
   }catch(e){status.textContent='未反映　'+e.message;apply.disabled=false}finally{busy=false}
