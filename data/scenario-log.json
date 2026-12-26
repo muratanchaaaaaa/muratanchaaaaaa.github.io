@@ -930,18 +930,18 @@
   },
   {
     "title": "火車×ドライブ",
-    "status": "通過中",
+    "status": "通過済み",
     "pcType": "新規",
     "format": "2PL",
-    "ho": "HO1",
-    "start": "2026-12-01",
-    "end": "2026-12-31",
-    "ending": "",
-    "url": "",
+    "ho": "HO1 白バイ隊員",
+    "start": "2026-12-02",
+    "end": "2026-12-25",
+    "ending": "END B",
+    "url": "https://neco-haco.booth.pm/items/8038095",
     "report": "",
     "system": "クトゥルフ神話TRPG",
     "character": "",
-    "favorite": false,
+    "favorite": true,
     "members": [
       {
         "role": "KP",
@@ -953,7 +953,8 @@
         "character": "魂"
       }
     ],
-    "comment": ""
+    "comment": "",
+    "reportImage": "reports/火車ドラ.png"
   },
   {
     "title": "シリウスの篝火",
