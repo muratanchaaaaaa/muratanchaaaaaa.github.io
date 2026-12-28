@@ -1,4 +1,25 @@
-<!doctype html><html lang=ja><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MURATAN SURVIVORS</title><style>
+<!doctype html><html lang=ja><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MURATAN SURVIVORS</title><script>
+window.flowArt02=(()=>{
+ const read=file=>{
+  const req=new XMLHttpRequest();
+  req.open('GET',new URL('../data/'+file+'.json',location.href),false);
+  req.send(); if(req.status!==200)throw Error('offline');
+  return JSON.parse(req.responseText)
+ };
+ try{
+  const ids={"c0": "sp_82c72c048aad5dc2b6ecf1971b40b53c", "c1": "sp_7fc7659f271059108c5588843997a780", "c6": "sp_4e0074131bbc5f5f946626dac34ec8d1", "c9": "sp_55dca1cf241e5daba8dd2fce580e62f0", "c10": "sp_73b4b46858ba5f90abdd156210c2be59", "c11": "sp_b77f876a925459d187149a7ffc6e0dde", "c2": "sp_055b12acab4d56d6b96cca65ff79e338", "c4": "sp_f3d5bed06ac8581ebcb279a2d8b4f71f", "c3": "sp_749da879751b5c998858838e7a3a57e8", "c15": "sp_773f70cb3f3b57e293136b4c1512c313", "c5": "sp_389db986c98b57e499027f3f85543ca9", "masashi": "sp_9027e018cfff581bb75f0bd1a935601c", "c8": "sp_bbfeb0f2697d5c2b8a62fbab9b793e95"},roster=read('characters'),art=read('sparks-game-art');
+  const people=new Map(roster.filter(x=>x.sparkId&&!x.private&&!x.secret&&!x.hiddenParentId&&!x.guest).map(x=>[x.sparkId,x]));
+  const path=s=>typeof s==='string'&&/^images\/(?!.*\.\.)[^\\?#:]+$/i.test(s)?new URL('../'+s,location.href).href:'';
+  return function(id,role){
+   const c=people.get(ids[id]);if(!c)return;
+   const src=path(c.image)||path(c.thumbnail);if(!src)return;
+   const pose=art[c.name.normalize('NFKC').replace(/\s/g,'')]?.[role]||c.imageMaster?.face;
+   return {src,pose,thumb:path(c.thumbnail)||src}
+  }
+ }catch{return ()=>null}
+})();
+</script>
+<style>
 *{box-sizing:border-box}body{margin:0;background:#10111a;color:#f7f5ff;font:15px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(24px,5vw,48px);letter-spacing:-2px;margin:4px 0}small,.muted{color:#a7a9be}button,select{font:inherit;color:inherit;background:#242638;border:1px solid #494d69;border-radius:8px;padding:10px;cursor:pointer}button:hover{border-color:#f7d657}button:disabled{opacity:.4;cursor:default}.primary{background:#f7d657;color:#14151d;font-weight:900;border:0}.layout{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:20px}.panel{background:#191b29;padding:14px;border:1px solid #303349;border-radius:12px}.roster{display:grid;gap:5px;max-height:540px;overflow:auto}.fighter{display:flex;align-items:center;gap:8px;text-align:left;padding:8px}.fighter.active{border-color:#f7d657;background:#353345}.avatar{width:34px;height:40px;object-fit:cover;object-position:top;border-radius:4px}.fallback{display:grid;place-items:center;width:34px;height:40px;font-weight:bold;color:#12131d}.arena{position:relative;overflow:hidden;border-radius:10px;background:#15172b}canvas{display:block;width:100%;touch-action:none}#overlay{position:absolute;inset:0;background:#10111aee;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;overflow:auto}#overlay[hidden]{display:none}#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.choice{text-align:left;min-height:90px}.choice strong{display:block;color:#f7d657;margin-bottom:5px}.bar{height:7px;background:#34364b;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#b29bff}.hp i{background:#6ce4a6}.hud{display:flex;justify-content:space-between;font-weight:bold;margin:8px 0;gap:8px}.inventory{display:flex;flex-wrap:nowrap;gap:6px;margin-top:10px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.chip{background:#292c40;padding:6px 9px;border-radius:5px;font-size:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}h2{margin:5px 0 10px}#info{min-height:70px} @media(max-width:700px){main{padding:10px}.layout{grid-template-columns:1fr}.roster{grid-template-columns:repeat(2,1fr);max-height:155px}.panel{padding:9px}#choices{gap:4px}.choice{font-size:11px;padding:6px;min-height:58px}#overlay{padding:5px;justify-content:flex-start}#overlay h2{font-size:17px;margin:4px} .hud{font-size:12px}}
 
 body{background:#080a10;color:#f4f6ff}main{max-width:1360px;padding:18px}header{border-bottom:1px solid #343b50;padding-bottom:14px}h1{font-weight:1000;letter-spacing:-1.6px}header small{letter-spacing:2px;color:#f7d657}.layout{grid-template-columns:230px minmax(0,1fr);gap:12px}.panel{background:#10141e;border-color:#293346;border-radius:6px}.arena{border:1px solid #39465a;background:#080b12;border-radius:4px}.hud{font-weight:900;letter-spacing:1px}.hud #clock{color:#fff;font-size:1.35em}.hud #kills{color:#ffcf62}.bar{background:#222b3b}.bar i{background:#63e7ff;box-shadow:0 0 9px #63e7ff}.hp i{background:#79f0a5;box-shadow:0 0 8px #79f0a5}.fighter{border-radius:4px;background:#151b27}.fighter.active{background:#242a35;border-color:#f7d657}.inventory .chip{border:1px solid #4b5974;background:#1b2434;border-radius:4px;color:#f0f5ff;padding:8px 12px;flex:0 0 auto;white-space:nowrap}#overlay{background:#080b12ed}.choice{border-radius:5px;background:#182131;border-color:#465675}.choice:hover{background:#26344a}.legend{display:flex;gap:16px;flex-wrap:wrap;color:#b3c1d5;font-size:12px;margin:8px 0}.legend b{font-size:16px;margin-right:4px}.legend .blue{color:#49efff}.legend .pink{color:#ff83dc}.legend .gold{color:#ffcf58}@media(max-width:740px){main{padding:8px}.layout{grid-template-columns:1fr}.roster{max-height:170px}.legend{gap:10px}.hud #clock{font-size:1em}}
@@ -561,17 +582,31 @@ c.image='guest_'+c.id;arts[c.image]=faces[c.image]=img
 }
 const W={pulse:['衝撃波','hero','円形範囲攻撃',1.1,105,24,'area','星光爆裂'],shot:['精密弾','precision','遠距離の精密攻撃',.7,330,26,'crit','極光射撃'],orbit:['衛星軌道','orbital','周囲への高速範囲攻撃',.42,85,12,'amount','星環'],combo:['鬼神無双','combo','近距離の時間差3連撃',.9,95,18,'amount','鬼神連撃'],dash:['紅蓮機動','drive','移動中の近接範囲攻撃',.48,78,24,'speed','紅蓮疾走'],slash:['大太刀','heavy','広範囲の重斬撃',1.7,150,65,'haste','天断大太刀'],chain:['連鎖雷','chain','近くの敵へ順に伝う。強化で連鎖＋1',1.05,240,22,'power','雷霆万丈'],nova:['流星','nova','離れた敵を中心に爆発',1.5,360,32,'area','星墜'],guard:['守護輪','guard','近距離の敵を押し返す',1.2,90,18,'armor','絶対防衛']};
 for(const c of roster){const p=CharacterCore.get(c);if(p&&Object.hasOwn(W,p.weapon))c.weapon=p.weapon;}
-const starts691={"c10":"slash","c9":"dash"};for(const c of roster){if(!JunWild.is(c)&&Object.hasOwn(W,starts691[c.id]))c.weapon=starts691[c.id]}
+const starts691={"c10":"slash","c1":"orbit","c6":"nova","c9":"dash"};for(const c of roster){if(!JunWild.is(c)&&Object.hasOwn(W,starts691[c.id]))c.weapon=starts691[c.id]}
 const P={power:['筋力','全攻撃 +15%'],haste:['迅速','攻撃間隔 -10%'],area:['広域','範囲 +15%'],amount:['多重','攻撃回数増加'],speed:['俊敏','移動 +10%'],crit:['精密','会心率 +8%'],armor:['防御','被ダメージ軽減'],magnet:['磁石','回収範囲拡大'],regen:['再生','毎秒HP回復']};
 const $=id=>document.getElementById(id), cv=$('cv'), ctx=cv.getContext('2d'), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);let selected=roster[0],s=null,raf=0,keys={},joy=null,sound=false,ac=null;let best={};try{best=JSON.parse(localStorage.getItem('kirameki-public-v1')||'{}')}catch{};
-function stat(c){let q=c.status;return {hp:65+3*(q.CON??12)+1.5*(q.SIZ??12),speed:110+4*(q.DEX??12),power:.75+(q.STR??12)/40,crit:.04+(q.INT??12)/150,magnet:55+(q.EDU??12)*2}}
+const skills70=[["神鳥谷亜琉斗","",2,"",0,90]];function sk70(c){return skills70.find(v=>v[0]===String(c?.name||c?.first||"").replace(/\s/g,""))||["","",2,"",0,100]}
+function stat(c){let q=c.status;return {hp:65+3*(q.CON??12)+1.5*(q.SIZ??12),speed:110+4*(q.DEX??12),power:(.75+(q.STR??12)/40)*sk70(c)[5]/100,crit:.04+(q.INT??12)/150,magnet:55+(q.EDU??12)*2}}
 function profileOf(c){return (typeof characters!=='undefined'?characters:[]).find(x=>x.name.replace(/\s/g,'')===c.name.replace(/\s/g,''))||{}}
 const sourceScenarios={"宝木暁星":"傀逅","道祖土壱成":"かいぶつたちとマホラカルト","神鳥谷将嗣":"光彩奪目","幸岡暖":"救世主","宇都宮頼功":"東京ゴーストマティカ","神鳥谷亜琉斗":"快刀乱魔","九石櫂":"OTHELLO-The Dee of Nara-","板荷巡":"THESEUS","マティアス・フォン・アルテン":"Paranormal Crime","閑馬奏":"鰯と柊","葛生尊":"渡る世間は殺人鬼ばかり","アーネスト・アークライト":"OVER STARS","桃園・A・大河":"ドロップアウトディスパイア","鵤木翼":"火車×ドライブ"};
 function scenario(c){return c.profile?.['シナリオ']||profileOf(c).profile?.['シナリオ']||sourceScenarios[String(c.name||'').replace(/\s/g,'')]||'未登録'}
 function trait(c){if(JunWild.is(c))return 'HELLO, UNKNOWN! / 出撃ごとに初期武器を抽選。攻撃威力が変動し、撃破時15%で経験値＋4';return ({c8:'8ヒットごとに威力2倍',c5:'撃破数に応じて火力上昇（最大65%）',c15:'撃破数に応じて火力上昇（最大80%）',c0:'HP35%未満で火力1.5倍',c2:'撃破時15%で追加経験値+4'})[c.id]||'初期武器と基礎能力による適性'}
 function labelType(c){if(JunWild.is(c))return JunWild.type;return ({pulse:'POWER',shot:'PRECISION',orbit:'ORBIT',combo:'COMBO',dash:'MOBILITY',slash:'HEAVY',chain:'CHAIN',nova:'BLAST',guard:'GUARD'})[c.weapon]||'FIGHTER'}
 function elem(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function portrait(c,p,role='surv.select'){if(SparksGameArt.custom(c,role))return SparksGameArt.slot(c,role);if(c.image&&c.imageMaster?.[p])return SparksImageMaster.slot(c,p);let e=elem('img','avatar');if(c.image)SparksGameLight.set(e,c.image,'face');else return elem('span','fallback',c.name[0]);e.alt='';return e}
+function portrait(c,p,role='surv.select'){
+ const live=!c.guest&&window.flowArt02(c.id,role);
+ if(live){
+  const frame=elem('span','im-slot'),image=elem('img');
+  frame.style.cssText='position:relative;display:block;overflow:hidden;flex-shrink:0';
+  image.alt='';frame.append(image);
+  const pose=live.pose;
+  if(pose&&[pose.x,pose.y,pose.zoom].every(Number.isFinite)){
+   image.style.cssText='position:absolute;max-width:none;width:auto;height:'+pose.zoom*100+'%;left:50%;top:50%;transform:translate('+-pose.x+'%,'+-pose.y+'%)'
+  }else image.style.cssText='width:100%;height:100%;object-fit:cover';
+  image.onerror=()=>{image.onerror=null;image.style.cssText='width:100%;height:100%;object-fit:cover';image.src=faces[c.image]||live.thumb};
+  image.src=live.src;return frame;
+ }
+ if(SparksGameArt.custom(c,role))return SparksGameArt.slot(c,role);if(c.image&&c.imageMaster?.[p])return SparksImageMaster.slot(c,p);let e=elem('img','avatar');if(c.image)SparksGameLight.set(e,c.image,'face');else return elem('span','fallback',c.name[0]);e.alt='';return e}
 function selectProfile(c){
  const v=stat(c),wild=JunWild.is(c),a=W[c.weapon],panel=$('selectProfile');
  const metrics=elem('div','sp-metrics');
@@ -591,7 +626,7 @@ function beep(f=330){if(!sound)return;try{ac??=new AudioContext();let o=ac.creat
 function start(){lastDesk="";cut.hidden=true;cv.width=540;cv.height=620;window.scrollTo(0,0);stop68();requestAnimationFrame(fit68);$('pause').textContent='Ⅱ 停止';cancelAnimationFrame(raf);if(detailBox.open)detailBox.close();if(JunWild.is(selected))selected={...selected,weapon:JunWild.pick(Object.keys(W))};$('heroBust').src=arts[selected.image];$('heroBust').className=selected.id==='c0'?'aki':'';$('survName').textContent=selected.name;$('comicHud').style.setProperty('--who',selected.color);let v=stat(selected),d=+$('difficulty').value;s={c:selected,...v,max:v.hp,x:cv.width/2,y:cv.height/2,trail:[],dust:[],nextBox:7,nextBurst:12,wave:0,snacks:[],ate:0,yum:-10,t:0,last:performance.now(),en:[],gems:[],fx:[],pending:[],xp:0,lv:1,kills:0,spawn:0,arms:[{id:selected.weapon,lv:1,cd:0}],pass:{},d,end:d===.9?60:d===.8?120:180,boss:false,bossDead:false,paused:false,ended:false,rolling:false,rerolls:3,ban:0,comboHits:0,bonus:0};keys={};joy=null;$('overlay').hidden=true;$('inventory').replaceChildren();$('resonance').textContent='RESONANCE / 武器の組み合わせで発動';document.body.classList.add('in-run');syncCrew();raf=requestAnimationFrame(frame)}
 function overlay(title,desc,buttons){$('overlay').hidden=false;$('overlay').classList.remove('result-overlay','level-overlay','treasure');$('overlay').replaceChildren();let h=document.createElement('h2');h.textContent=title;let p=document.createElement('p');p.textContent=desc;p.style.margin='4px 0 12px';let box=document.createElement('div');box.id='choices';for(let item of buttons){let b=document.createElement('button');b.className='choice'+(item[0].startsWith('✦')?' rare':'');let t=document.createElement('strong');t.textContent=item[0];b.append(t,document.createTextNode(item[1]));if(item[3])b.dataset.arm=item[3];b.dataset.role=item[4]||(item[3]?'攻撃':'回復');b.onclick=item[2];box.append(b)}if(title.startsWith('LEVEL UP')){h.textContent='LEVEL UP!  Lv.'+s.lv;let head=elem('div','level-head');let copy=elem('div','level-copy');copy.append(h,p);head.append(copy);let reroll=[...box.children].find(b=>b.querySelector('strong')?.textContent.startsWith('REROLL'));if(reroll){reroll.classList.add('reroll-choice');reroll.textContent='↻ 引き直す ×'+s.rerolls;head.append(reroll)}banners683(box);box.style.setProperty('--choice-count',Math.max(1,box.children.length));$('overlay').classList.add('level-overlay');$('overlay').append(head,box)}else $('overlay').append(h,p,box)}
 function resume(){stop68();if(!s||s.ended)return;$('pause').textContent='Ⅱ 停止';s.paused=false;s.rolling=false;s.last=performance.now();$('overlay').hidden=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-const portraits69={"pulse":"c0","shot":"c15","orbit":"c6","combo":"c8","dash":"c9","slash":"c10","chain":"c11","nova":"","guard":"masashi","kit":"c4"};const kit69={name:'携帯救急セット',owner:'マシュー',skill:'応急手当',note:'大きさ順に並んだ絆創膏。いちばん小さな一枚には、笑っている犬の絵がついている。'};
+const mode70={"pulse":"self","shot":"self","orbit":"self","combo":"self","dash":"self","slash":"self","chain":"self","nova":"self","guard":"self","kit":"fixed"};const portraits69={"pulse":"c0","shot":"c15","orbit":"c3","combo":"c8","dash":"c9","slash":"c10","chain":"c11","nova":"c6","guard":"masashi","kit":"c4"};const kit69={name:'携帯救急セット',owner:'マシュー',skill:'応急手当',note:'大きさ順に並んだ絆創膏。いちばん小さな一枚には、笑っている犬の絵がついている。'};
 function gear69(opts){
  if(!s.kit69)opts.push(['携帯救急セット','マシュー / HP30%以下で一度＋24',()=>s.kit69=1,null,'回復']);
  if(!s.aid69)opts.push(['応急手当','ドーナツ回復 5→10・再生量＋25%・救急セット＋12',()=>{s.aid69=true},null,'回復'])
@@ -906,7 +941,7 @@ function banners683(box){
  const title=b.firstChild,desc=b.lastChild.textContent,txt=title.textContent;
  const id=b.dataset.arm;
  
- const who=portraits69[txt===kit69.name?'kit':id];const owner=who?roster.find(c=>c.id===who):null;
+ const key70=txt===kit69.name?'kit':id,who=portraits69[key70],rule70=mode70[key70];const owner=rule70==='off'?null:rule70==='self'&&id&&s.c.weapon===id&&!JunWild.is(s.c)?s.c:who?roster.find(c=>c.id===who):null;
  const kind=b.dataset.role||'回復';
  const [edge,ink]={'攻撃':['#ff716c','#ffb0a5'],'補助':['#62b3ff','#b1dcff'],'回復':['#52dfac','#a4ffda']}[kind];
  b.classList.add('party-banner-frame');b.dataset.sign=kind==='攻撃'?'✹':kind==='補助'?'★':'♥';
@@ -966,7 +1001,7 @@ const tiny=pieces[s.c.id];if(tiny?.naturalWidth){
 const mv=Math.hypot(s.x-(s.pX??s.x),s.y-(s.pY??s.y))>.01;s.pX=s.x;s.pY=s.y
 ctx.save();ctx.translate(s.x,s.y);ctx.fillStyle='#06051b88';ctx.beginPath();ctx.ellipse(0,18,24,7,0,0,7);ctx.fill()
 ctx.translate(0,-6-(mv?Math.abs(Math.sin(s.t*13))*5:0));ctx.rotate(Math.sin(s.t*(mv?13:3))*(mv?.12:.035))
-ctx.shadowColor='white';ctx.shadowBlur=4;ctx.drawImage(tiny,-35,-35,70,70);ctx.restore()
+ctx.shadowColor='white';ctx.shadowBlur=4;/* MINI_ART_V1 */{const a=castData[s.c.id]?.miniArt||{x:0,y:0,z:1};ctx.drawImage(tiny,a.x-35*a.z,a.y-35*a.z,70*a.z,70*a.z)};ctx.restore()
 }else{ctx.save();ctx.translate(s.x,s.y);ctx.shadowBlur=14;ctx.shadowColor='#65faff';circle(0,0,23,'#bafaff');ctx.shadowBlur=0;circle(0,0,20,s.c.color);ctx.clip();ctx.drawImage(icons[roster.findIndex(c=>c.id===s.c.id)],-20,-20,40,40);ctx.restore()}
 ctx.fillStyle='#79ffae';ctx.fillRect(s.x-21,s.y+27,42*Math.max(0,s.hp/s.max),4)
 let b=s.en.find(e=>e.kind==='boss');ctx.fillStyle=b?'#ff89c6':'#ffdd85';ctx.font='bold 15px monospace';ctx.fillText(b?'✦ BOSS  /  ECLIPSE':'✦ BURST  /  '+(s.nextBurst-s.kills),14,24);if(b)ctx.fillRect(190,15,330*b.hp/b.max,7)
@@ -1017,7 +1052,7 @@ const tiny=pieces[s.c.id];if(tiny?.naturalWidth){
 const mv=Math.hypot(s.x-(s.pX??s.x),s.y-(s.pY??s.y))>.01;s.pX=s.x;s.pY=s.y
 ctx.save();ctx.translate(s.x,s.y);ctx.fillStyle='#06051b88';ctx.beginPath();ctx.ellipse(0,18,24,7,0,0,7);ctx.fill()
 ctx.translate(0,-6-(mv?Math.abs(Math.sin(s.t*13))*5:0));ctx.rotate(Math.sin(s.t*(mv?13:3))*(mv?.12:.035))
-ctx.shadowColor='white';ctx.shadowBlur=4;ctx.drawImage(tiny,-35,-35,70,70);ctx.restore()
+ctx.shadowColor='white';ctx.shadowBlur=4;/* MINI_ART_V1 */{const a=castData[s.c.id]?.miniArt||{x:0,y:0,z:1};ctx.drawImage(tiny,a.x-35*a.z,a.y-35*a.z,70*a.z,70*a.z)};ctx.restore()
 }else{ctx.save();ctx.translate(s.x,s.y);ctx.shadowBlur=14;ctx.shadowColor='#65faff';circle(0,0,23,'#bafaff');ctx.shadowBlur=0;circle(0,0,20,s.c.color);ctx.clip();ctx.drawImage(icons[roster.findIndex(c=>c.id===s.c.id)],-20,-20,40,40);ctx.restore()}
 ctx.fillStyle='#79ffae';ctx.fillRect(s.x-21,s.y+27,42*Math.max(0,s.hp/s.max),4)
 let b=s.en.find(e=>e.kind==='boss');ctx.fillStyle=b?'#ff89c6':'#ffdd85';ctx.font='bold 15px monospace';return;ctx.fillText(b?'✦ BOSS  /  ECLIPSE':'✦ BURST  /  '+(s.nextBurst-s.kills),14,24);if(b)ctx.fillRect(190,15,330*b.hp/b.max,7)

@@ -98,15 +98,6 @@
     "width": 52,
     "mobileWidth": 85
   },
-  "HITOTONOYA": {
-    "src": "images/masashi.png",
-    "x": 29,
-    "y": 11,
-    "zoom": 2.75,
-    "opacity": 0.35,
-    "width": 52,
-    "mobileWidth": 85
-  },
   "ISSEI": {
     "src": "images/259_2.png",
     "x": 50,
