@@ -374,6 +374,101 @@
     "sparkId": "sp_be6bcdce1f8e505da9239781a9a102af"
   },
   {
+    "first": "William",
+    "last": "Capricornus",
+    "name": "ウィリアム・カプリコルヌス",
+    "quote": "「じいちゃんの七光りにかけて！！！」",
+    "description": "フルネームは「Albert William Capricornus」。名乗りはウィリアム。\n偉大な名探偵の祖父に憧れる、好奇心旺盛な探偵見習い。謎を前にすると目を輝かせ、張り切って先陣を切るお調子者。\n本来は穏やかな性格で、他人の才能や意見を素直に認められるが、事件や優秀な探偵たちを前にするとまだ少し背伸びをしている。",
+    "image": "images/art-a87fa8ee-363a-4cd3-9e76-ed8180c4b19f.png",
+    "thumbnail": "",
+    "color": "#E6C78A",
+    "profile": {
+      "年齢": "19",
+      "職業": "探偵見習い",
+      "身長": "180",
+      "シナリオ": "十二星座館殺人事件",
+      "HO": "山羊座",
+      "読み仮名": "アルバート ウィリアム カプリコルヌス",
+      "性別": "男"
+    },
+    "personality": {
+      "MBTI": "ENFP",
+      "アライメント": "7w6",
+      "エニアグラム": "Neutral Good"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 13,
+      "CON": 7,
+      "POW": 14,
+      "DEX": 11,
+      "APP": 14,
+      "SIZ": 15,
+      "INT": 15,
+      "EDU": 13
+    },
+    "expressions": [],
+    "costumes": [],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "sheetStats": {},
+    "skills": [],
+    "thumbX": 32.08973043161113,
+    "thumbY": -1.534185771851849,
+    "thumbZoom": 1.88,
+    "artScale": 1.0000000000000002,
+    "sparkId": "sp_d9c486ae896942c6a5abe4331dd44b10",
+    "sheetId": "13203082",
+    "slug": "https://x.com/muratrpg/status/2008872641143431216?EC=zykIfef_1LD1wFLJjBI&s=20",
+    "imageMaster": {
+      "card": {
+        "x": 36.75416028406774,
+        "y": 20.180943575019413,
+        "zoom": 2.7
+      },
+      "crew": {
+        "x": 36.420536034711276,
+        "y": 11.858480447252706,
+        "zoom": 5
+      },
+      "cutin": {
+        "x": 31.439032781388562,
+        "y": 19.949209611496414,
+        "zoom": 2.7
+      },
+      "face": {
+        "x": 37.14596661454326,
+        "y": 11.925556450100402,
+        "zoom": 5
+      },
+      "bust": {
+        "x": 34.093717733301666,
+        "y": 19.484871169995476,
+        "zoom": 2.7
+      },
+      "knee": {
+        "x": 33.897360313825516,
+        "y": 34.81743658114604,
+        "zoom": 1.45
+      },
+      "thumb": {
+        "x": 37.980628600085396,
+        "y": 12.493636850559753,
+        "zoom": 4.134761493711442
+      }
+    },
+    "posterPose": {
+      "mobile": {
+        "z": 349.4,
+        "x": 36.9,
+        "y": 28.1
+      }
+    },
+    "thumbBaseZoom": 1.62
+  },
+  {
     "first": "RAIKOU",
     "last": "UTSUNOMIYA",
     "name": "宇都宮 頼功",
@@ -555,10 +650,10 @@
     "world": "",
     "sheetStats": {},
     "skills": [],
-    "thumbX": 10.1203992817135,
-    "thumbY": 2.890239112690268,
-    "thumbBaseZoom": 1.1000000000000008,
-    "thumbZoom": 1.1,
+    "thumbX": 21.389231469348495,
+    "thumbY": -0.033456353949481155,
+    "thumbBaseZoom": 1.3,
+    "thumbZoom": 1.33,
     "sheetId": "14353700",
     "slug": "https://x.com/muratrpg/status/2066941782995431675?9W=eiL9bW86eulU85Jnj9A&s=20",
     "sparkId": "sp_b374cb61f48e4cf399472f89dd8e0549",
@@ -569,9 +664,9 @@
         "y": -29.3
       },
       "pc": {
-        "z": 116.2,
-        "x": 13.8,
-        "y": -15.6
+        "z": 105.1,
+        "x": 9.2,
+        "y": -13.3
       }
     },
     "imageMaster": {
@@ -769,13 +864,13 @@
     "world": "",
     "sheetStats": {},
     "skills": [],
-    "artScale": 1.0000000000000004,
-    "thumbX": 0.25876587401168616,
-    "thumbY": 7.109399881960835,
-    "thumbBaseZoom": 1.1,
+    "artScale": 0.97,
+    "thumbX": -0.1646233634387676,
+    "thumbY": -4.410065381512558,
+    "thumbBaseZoom": 1.05,
     "sheetId": "14750399",
     "sparkId": "sp_8d6d8ebe2f7d4724b66f44f2f787445e",
-    "thumbZoom": 0.9311298864167777,
+    "thumbZoom": 1.1,
     "posterPose": {
       "pc": {
         "z": 90.5,
