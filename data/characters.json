@@ -633,7 +633,7 @@
       "年齢": "17",
       "職業": "高校生",
       "身長": "150",
-      "シナリオ": "Zodiac schoolall",
+      "シナリオ": "Zodiac school",
       "HO": "子"
     },
     "personality": {
@@ -667,7 +667,19 @@
     "thumbBaseZoom": 1.1,
     "sheetId": "14750399",
     "sparkId": "sp_8d6d8ebe2f7d4724b66f44f2f787445e",
-    "thumbZoom": 0.9311298864167777
+    "thumbZoom": 0.9311298864167777,
+    "posterPose": {
+      "pc": {
+        "z": 90.5,
+        "x": -0.6,
+        "y": 6.9
+      },
+      "mobile": {
+        "z": 234.2,
+        "x": 0.5,
+        "y": 15.9
+      }
+    }
   },
   {
     "first": "MEGURU",
