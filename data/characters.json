@@ -718,6 +718,56 @@
     }
   },
   {
+    "first": "ITSUKI",
+    "last": "HOSOYA",
+    "name": "細谷 樹生",
+    "quote": "「この世にはグレーで良いことが沢山だ。お前みたいな真っ直ぐな奴、俺は好きだが……強くなれ、少年」",
+    "description": "酒カスヤニカスパチカス、医師になる夢に破れ、気ままな生活を送る元医者の卵。卑屈で根暗、軽口ばかりのいい加減な男だが、知識欲は旺盛。人間が大好きで男女構わずセクハラをする、ドスケベ。",
+    "image": "images/art-a404283e-d365-4ab0-9c70-151a000367f8.png",
+    "thumbnail": "",
+    "color": "#081f4d",
+    "profile": {
+      "年齢": "28",
+      "職業": "フリーター",
+      "身長": "183",
+      "シナリオ": "壊胎",
+      "読み仮名": "ほそや　いつき",
+      "性別": "男"
+    },
+    "personality": {
+      "MBTI": "INTP",
+      "アライメント": "Neutral Good",
+      "エニアグラム": "9w8"
+    },
+    "statusMax": 20,
+    "status": {
+      "STR": 14,
+      "CON": 12,
+      "POW": 13,
+      "DEX": 9,
+      "APP": 8,
+      "SIZ": 15,
+      "INT": 16,
+      "EDU": 17
+    },
+    "expressions": [],
+    "costumes": [],
+    "relationships": [],
+    "gallery": [],
+    "secret": "",
+    "world": "",
+    "sheetStats": {},
+    "skills": [],
+    "thumbX": -11.421817154872624,
+    "thumbY": -2.9157147566488124,
+    "thumbZoom": 1.25,
+    "thumbBaseZoom": 1.12,
+    "artScale": 1,
+    "sheetId": "12988718",
+    "slug": "https://x.com/muratrpg/status/2060683323685634276?9W=nEyRO8UVR8xJ4IAN9Sg&s=20",
+    "sparkId": "sp_ce0a7334a2884d1886e19cf45f053d0f"
+  },
+  {
     "first": "KAI",
     "last": "KUSEKI",
     "name": "九石 櫂",
