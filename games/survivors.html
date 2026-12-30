@@ -222,9 +222,23 @@ html body.in-run #motion68 #rate68{transform:rotate(5deg)}
 html body.in-run .battle-hud{border-bottom:3px solid #ffcc00}
 #roster:before{display:none}
 @media(max-height:700px){body:not(.in-run) #hero{height:126px}body:not(.in-run) #start{min-height:64px}#guide{margin:8px 0}.in-run .arena{width:min(100%,calc((100svh - 252px)*.871))}}
-</style><script type="application/json" id="burstCast">{"c0":{"name":"宝木 暁星","lines":["俺に任せろ！！","よーーし！俺が道を切り開く！","曙光、今の見てたか！？へへ！"]},"c1":{"name":"九石 櫂","lines":["動いたらいたた～なるで","なんや、寂しかってん？","よう狙って……"]},"c6":{"name":"アーネスト・アークライト","lines":["相棒、背中は預けたよ","どいてもらおうかな","君たちがいると星が見えないんだよ"]},"c9":{"name":"鵤木 翼","lines":["そこまでだ！ 停まれ！！","魂、もう一丁行くぞ！！","追いつけねえと思ったか！"]},"c10":{"name":"神鳥谷 亜琉斗","lines":["待たせたなァ！！！","どけよオラアアア！","こっからが本番ッスよ！！"]},"c11":{"name":"宇都宮 頼功","lines":["はいよ、まとめて一発","ばーっちり、そこだね","ちょいと痺れるぜ！"]},"c2":{"name":"板荷 巡","lines":["さーて、何が出るかなっ！","今の、狙ってたッスよ！？","ほらね！ 俺、運いいんで！"]},"c4":{"name":"マティアス・フォン・アルテン","lines":["耳、ふさいでてね。","大丈夫、もう出ておいで。","終わったらドーナツだね！"]},"c3":{"name":"閑馬 奏","lines":["……ごめんね、通して。","宗真、こっちにおいで。","君には触らせないよ。"]},"c15":{"name":"葛生 尊","lines":["少々、失礼いたします。","では、お話はここまでで。","……ええ。必要ですので。"]},"c5":{"name":"桃園・A・大河","lines":["……そこ。動かないで。","これ、別料金だからな。","兄さん、もう帰っていい？"]},"masashi":{"name":"神鳥谷 将嗣","lines":["あーあ、腰いってぇ……","おいおい、勘弁しろよ。","ったく、世話焼かせんな。"]},"c8":{"name":"道祖土 壱成","lines":["数で勝てると思うかよ！","まだ立てんだろ、来いよ！","歯ァ食いしばれ！！"]}}</script><script src="scripts/sparks-reverse-link.js"></script><script>const castData=JSON.parse(document.getElementById('burstCast').textContent),pieces={};
+</style><script type="application/json" id="burstCast">{"c0":{"name":"宝木 暁星","lines":["俺に任せろ！！","よーーし！俺が道を切り開く！","曙光、今の見てたか！？へへ！"]},"c1":{"name":"九石 櫂","lines":["動いたらいたた～なるで","なんや、寂しかってん？","よう狙って……"]},"c6":{"name":"アーネスト・アークライト","lines":["相棒、背中は預けたよ","どいてもらおうかな","君たちがいると星が見えないんだよ"]},"c9":{"name":"鵤木 翼","lines":["そこまでだ！ 停まれ！！","魂、もう一丁行くぞ！！","追いつけねえと思ったか！"]},"c10":{"name":"神鳥谷 亜琉斗","lines":["待たせたなァ！！！","どけよオラアアア！","こっからが本番ッスよ！！"]},"c11":{"name":"宇都宮 頼功","lines":["はいよ、まとめて一発","ばーっちり、そこだね","ちょいと痺れるぜ！"]},"c2":{"name":"板荷 巡","lines":["さーて、何が出るかなっ！","今の、狙ってたッスよ！？","ほらね！ 俺、運いいんで！"]},"c4":{"name":"マティアス・フォン・アルテン","lines":["耳、ふさいでてね。","大丈夫、もう出ておいで。","終わったらドーナツだね！"]},"c3":{"name":"閑馬 奏","lines":["……ごめんね、通して。","宗真、こっちにおいで。","君には触らせないよ。"]},"c15":{"name":"葛生 尊","lines":["少々、失礼いたします。","では、お話はここまでで。","……ええ。必要ですので。"]},"c5":{"name":"桃園・A・大河","lines":["……そこ。動かないで。","これ、別料金だからな。","兄さん、もう帰っていい？"]},"masashi":{"name":"神鳥谷 将嗣","lines":["あーあ、腰いってぇ……","おいおい、勘弁しろよ。","ったく、世話焼かせんな。"]},"c8":{"name":"道祖土 壱成","lines":["数で勝てると思うかよ！","まだ立てんだろ、来いよ！","歯ァ食いしばれ！！"]}}</script><script>/* SD_MASTER_GAME_RECONNECT */
+function readSharedSD(){
+ try {
+  const req=new XMLHttpRequest();
+  const url=new URL('../scripts/sparks-reverse-link.js',location.href);
+  url.searchParams.set('sd_refresh',String(Date.now()));
+  req.open('GET',url.href,false);req.send();
+  if(req.status!==200 && !(req.status===0&&req.responseText))throw Error('SD HTTP '+req.status);
+  const match=req.responseText.match(/\/\* SD_MASTER_DATA_BEGIN \*\/\s*window\.SPARKS_SD_MASTER\s*=\s*([\s\S]*?);\s*\/\* SD_MASTER_DATA_END \*\//);
+  if(!match)throw Error('SD registry missing');
+  return JSON.parse(match[1]);
+ }catch(e){console.warn('SD MASTER read failed',e);return window.SPARKS_SD_MASTER||{};}
+}
+window.SPARKS_SD_MASTER=readSharedSD();
+const castData=JSON.parse(document.getElementById('burstCast').textContent),pieces={};
 const sdLegacyIds={"c0": "sp_82c72c048aad5dc2b6ecf1971b40b53c", "c1": "sp_7fc7659f271059108c5588843997a780", "c6": "sp_4e0074131bbc5f5f946626dac34ec8d1", "c9": "sp_55dca1cf241e5daba8dd2fce580e62f0", "c10": "sp_73b4b46858ba5f90abdd156210c2be59", "c11": "sp_b77f876a925459d187149a7ffc6e0dde", "c2": "sp_055b12acab4d56d6b96cca65ff79e338", "c4": "sp_f3d5bed06ac8581ebcb279a2d8b4f71f", "c3": "sp_749da879751b5c998858838e7a3a57e8", "c15": "sp_773f70cb3f3b57e293136b4c1512c313", "c5": "sp_389db986c98b57e499027f3f85543ca9", "masashi": "sp_9027e018cfff581bb75f0bd1a935601c", "c8": "sp_bbfeb0f2697d5c2b8a62fbab9b793e95"};
-for(const [id,sd] of Object.entries(window.SPARKS_SD_MASTER||{})){if(!sd.mini)continue;const legacy=Object.keys(sdLegacyIds).find(k=>sdLegacyIds[k]===id)||id;Object.assign(castData[legacy]||(castData[legacy]={}),sd)}
+for(const [id,sd] of Object.entries(window.SPARKS_SD_MASTER||{})){if(!sd.mini)continue;const legacy=Object.keys(sdLegacyIds).find(k=>sdLegacyIds[k]===id)||id;for(const key of new Set([id,legacy]))Object.assign(castData[key]||(castData[key]={}),sd)}
 for(const [id,entry] of Object.entries(castData))if(entry.mini){pieces[id]=new Image();pieces[id].src=entry.mini}
 const previousLine={}
 function speak(c){
