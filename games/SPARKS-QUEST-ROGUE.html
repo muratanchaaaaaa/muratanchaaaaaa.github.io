@@ -210,7 +210,7 @@ window.party67=(c,sub)=>{
  try{const s=localStorage.getItem('sparks.cutin.ms');if(s!==null&&[0,750,1500].includes(+s))ms662=+s}catch{}
  if(!ms662)return
  const E=t=>document.createElement(t)
- const facePic=c=>window.SparksGameArt?.custom(c,'mura.card')?SparksGameArt.slot(c,'mura.card','arc-face-frame'):SparksImageMaster.slot(c,'card','arc-face-frame')
+ const facePic=c=>window.SparksGameArt?.custom(c,'rogue.cutin')?SparksGameArt.slot(c,'rogue.cutin','arc-face-frame'):SparksImageMaster.slot(c,'card','arc-face-frame')
  if(!ms662)return;
  document.getElementById('jp662')?.remove();document.querySelectorAll('[data-cut59]').forEach(x=>x.style.display='none');
  const box=E('div','');box.id='jp662';box.setAttribute('role','status');
